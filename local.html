@@ -1,0 +1,4496 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>高级语言程序设计 · 作业答案与代码</title>
+<meta name="description" content="雨课堂与头歌作业答案、完整 C 代码，一键复制">
+<style>
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:70px}
+body{margin:0;font:15px/1.65 -apple-system,BlinkMacSystemFont,"Segoe UI","Microsoft YaHei",sans-serif;background:#eef1f7;color:#1c2230}
+a{color:inherit}
+.hero{background:linear-gradient(135deg,#16233d,#2d4a7c 55%,#3d6ba8);color:#fff;padding:34px 28px 30px}
+.hero h1{margin:0 0 8px;font-size:26px;letter-spacing:.5px}
+.hero p{margin:3px 0;font-size:13px;opacity:.88}
+.jumpbar{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.94);backdrop-filter:blur(8px);border-bottom:1px solid #dde3ef;padding:10px 20px;display:flex;gap:8px;overflow-x:auto}
+.pill{flex:0 0 auto;font-size:13px;text-decoration:none;padding:6px 13px;border-radius:999px;background:#eef2fa;color:#28406b;border:1px solid #dbe4f4;white-space:nowrap}
+.pill:hover{background:#dfe8fa}
+.pill em{font-style:normal;color:#7b87a3;font-size:11px;margin-left:4px}
+.layout{display:grid;grid-template-columns:236px minmax(0,1fr);gap:22px;max-width:1360px;margin:0 auto;padding:22px 20px 80px;align-items:start}
+.side{position:sticky;top:64px;max-height:calc(100vh - 84px);overflow:auto;background:#fff;border:1px solid #e0e6f1;border-radius:14px;padding:14px 10px;box-shadow:0 2px 10px rgba(20,32,60,.05)}
+.navgrp{margin-bottom:12px}
+.navttl{font-size:11px;letter-spacing:.12em;color:#8b97b0;padding:6px 10px 4px;text-transform:uppercase}
+.navlink{display:flex;justify-content:space-between;gap:8px;align-items:center;text-decoration:none;font-size:13.5px;color:#33405c;padding:7px 10px;border-radius:8px;border-left:3px solid transparent}
+.navlink:hover{background:#f2f6fd}
+.navlink em{font-style:normal;font-size:11px;color:#8b97b0;background:#f0f3fa;border-radius:999px;padding:1px 7px}
+.navlink.on{background:#e9f0fd;border-left-color:#3d6ba8;color:#1b4c8f;font-weight:600}
+.main{min-width:0}
+.sec{background:#fff;border:1px solid #e0e6f1;border-radius:16px;padding:20px 22px 24px;margin-bottom:20px;box-shadow:0 2px 10px rgba(20,32,60,.05)}
+.sechd{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:6px}
+.sechd h2{margin:0;font-size:20px}
+.sechd h2 small{display:block;font-weight:400;color:#7b87a3;font-size:12px;margin-top:3px}
+.badge{font-size:12px;color:#116b3f;background:#e6f7ee;border:1px solid #c3e8d4;padding:3px 11px;border-radius:999px}
+.top{margin-left:auto;font-size:12px;color:#5a6a8c;text-decoration:none;border:1px solid #dbe4f4;border-radius:8px;padding:4px 10px}
+.top:hover{background:#f2f6fd}
+.note{font-size:12.5px;color:#8a5a00;background:#fff8e8;border:1px solid #ffe2ab;border-radius:9px;padding:8px 12px;margin:8px 0 4px}
+.card{border:1px solid #e6ebf4;border-radius:12px;padding:12px 14px;margin:12px 0;background:#fcfdff}
+.card:target{border-color:#3d6ba8;box-shadow:0 0 0 3px #dbe7fb}
+.cardhd{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:8px}
+.qno{text-decoration:none;font-weight:700;font-size:13px;color:#28406b;background:#eaf0fb;padding:2px 10px;border-radius:7px}
+.qno:hover{background:#dce7fb}
+.pts{font-size:12px;color:#8b97b0}
+.ttl{font-size:13px;color:#47517a;flex:1 1 220px;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ans{font-size:13px;color:#0f6b3d;background:#e6f7ee;border:1px solid #c3e8d4;padding:2px 10px;border-radius:7px}
+.ans b{font-family:ui-monospace,Consolas,monospace;font-size:14px}
+.acts{margin-left:auto;display:flex;gap:6px}
+button.cp{font:inherit;font-size:12px;padding:5px 11px;border-radius:8px;border:1px solid #cbd7ea;background:#fff;color:#28406b;cursor:pointer;transition:.15s}
+button.cp:hover{background:#eef3fc;border-color:#a9bfe2}
+button.cp.ghost{color:#7b87a3}
+button.cp.ok{background:#e6f7ee;border-color:#c3e8d4;color:#0f6b3d}
+pre.stmt{margin:6px 0 8px;padding:11px 13px;background:#f6f8fd;border:1px solid #e6ebf4;border-radius:9px;font:13px/1.55 ui-monospace,Consolas,"Cascadia Mono",monospace;white-space:pre-wrap;word-break:break-word;max-height:330px;overflow:auto}
+pre.stmt.small{max-height:190px;font-size:12.5px;color:#3b4560}
+.codehd{font-size:12px;color:#7b87a3;margin:10px 0 4px;display:flex;gap:6px;align-items:center}
+.codehd span{background:#e8eefb;color:#28406b;border-radius:5px;padding:1px 7px;font-size:11px}
+pre.src{margin:0;padding:13px 15px;background:#171d2b;color:#e6edf8;border-radius:10px;font:13px/1.62 ui-monospace,Consolas,"Cascadia Mono",monospace;white-space:pre;overflow:auto;max-height:560px}
+ul.opts{list-style:none;padding:0;margin:6px 0 0;display:grid;gap:5px}
+ul.opts li{font-size:13.5px;background:#f3f6fd;border:1px solid #e6ebf4;border-radius:8px;padding:6px 11px;display:flex;gap:8px}
+ul.opts i{font-style:normal;font-weight:700;color:#28406b;flex:0 0 18px}
+.sc{font-size:12px;padding:2px 9px;border-radius:7px;border:1px solid;white-space:nowrap}
+.sc.ok{color:#0f6b3d;background:#e6f7ee;border-color:#c3e8d4}
+.sc.bad{color:#a3221a;background:#fdeceb;border-color:#f5c6c2}
+.fixbox{margin:4px 0 10px;padding:10px 13px;background:#fdf1f0;border:1px solid #f6cdc8;border-left:4px solid #d94a3d;border-radius:9px;font-size:13px;color:#5c2119;line-height:1.75}
+.fixbox b{color:#a3221a;margin-right:8px}
+.fixbox code{background:#fff;border:1px solid #f0cfcb;border-radius:5px;padding:1px 6px;font-family:ui-monospace,Consolas,monospace}
+.hint{margin:4px 0 10px;padding:9px 13px;background:#f5f8ff;border:1px solid #dbe6fa;border-left:4px solid #3d6ba8;border-radius:9px;font-size:12.5px;color:#33405c;line-height:1.7}
+.hint code{background:#fff;border:1px solid #dbe6fa;border-radius:5px;padding:1px 6px;font-family:ui-monospace,Consolas,monospace}
+.banner{max-width:1360px;margin:18px auto -4px;padding:0 20px}
+.banner .in{background:#fffdf5;border:1px solid #f2dfae;border-left:4px solid #d99b1f;border-radius:12px;padding:13px 16px}
+.banner h3{margin:0 0 8px;font-size:14px;color:#8a5a00}
+.banner ul{margin:0;padding-left:20px;font-size:13px;color:#4a3a1a;line-height:1.9}
+.banner a{color:#1b4c8f;text-decoration:none;border-bottom:1px dashed #9db6d8}
+.banner code{background:#fff;border:1px solid #eddfba;border-radius:5px;padding:1px 6px;font-family:ui-monospace,Consolas,monospace;font-size:12px}
+.banner .old{color:#a3221a;text-decoration:line-through}
+.banner .new{color:#0f6b3d;font-weight:600}
+#totop{position:fixed;right:22px;bottom:22px;width:44px;height:44px;border-radius:50%;border:1px solid #cbd7ea;background:#fff;color:#28406b;font-size:18px;cursor:pointer;box-shadow:0 6px 18px rgba(20,32,60,.16);display:none}
+#totop.show{display:block}
+footer{max-width:1360px;margin:0 auto;padding:0 20px 50px;color:#7b87a3;font-size:12px}
+@media (max-width:900px){.layout{grid-template-columns:1fr}.side{position:static;max-height:none}.acts{margin-left:0}}
+@media print{.jumpbar,.side,.top,#totop,button.cp{display:none}.layout{display:block}}
+</style></head>
+<body id="top">
+<div class="hero">
+  <h1>高级语言程序设计 · 作业答案与代码</h1>
+  <p>课程：高级语言程序设计（2026秋-数据261;数据262）· 邱少明 / 周士华</p>
+  <p>共 8 个分类 / 113 道题 · 答案已与服务端答案键逐一核对 · 每题右侧「复制」按钮，左侧目录可直达任意小节</p>
+</div>
+<div class="jumpbar"><a class="pill" href="#yt-mc11">选择题作业 <em>11</em></a><a class="pill" href="#yt-fb14">填空题作业 <em>14</em></a><a class="pill" href="#yt-mc39">第6章 选择题 <em>39</em></a><a class="pill" href="#yt-fb23">第6章 填空题 <em>23</em></a><a class="pill" href="#edu-6">习题六 函数 <em>9</em></a><a class="pill" href="#edu-sy4">实验4 一维数组 <em>1</em></a><a class="pill" href="#edu-sy5">实验5 二维数组 <em>3</em></a><a class="pill" href="#pg">程序设计作业 <em>13</em></a></div>
+<div class="banner"><div class="in">
+  <h3>已按服务端答案键逐题核对 · 共 6 处修正</h3>
+  <ul><li><a href="#q-yt-mc39-21">单选 21</a>：<span class="old">D</span> → <span class="new">B</span>（已得分 2.5/2.5）</li><li><a href="#q-yt-fb23-3">第6章填空 3</a>：<span class="old">begin/2-1,times+1</span> → <span class="new">(begin+1)*2,times+1</span>（平台判 0 分）</li><li><a href="#q-yt-fb23-21">第6章填空 21</a>：<span class="old">main</span> → <span class="new">int main()</span>（平台判 0 分）</li><li><a href="#q-yt-fb23-22">第6章填空 22</a>：<span class="old">main</span> → <span class="new">main函数</span>（已得分 4.5/4.5）</li><li><a href="#q-yt-fb23-17">第6章填空 17</a>：<span class="old">float add(float a,float b)</span> → <span class="new">float add (float a,float b)</span>（两种写法均判对）</li><li><a href="#q-yt-fb14-11">填空 11</a>：<span class="old">i==8</span> → <span class="new">i&gt;=8</span>（已得分 7.5/7.5）</li></ul>
+</div></div>
+<div class="layout">
+  <aside class="side"><div class="navgrp"><div class="navttl">雨课堂</div><a class="navlink" href="#yt-mc11" data-sec="yt-mc11"><span>选择题作业</span><em>11</em></a><a class="navlink" href="#yt-fb14" data-sec="yt-fb14"><span>填空题作业</span><em>14</em></a><a class="navlink" href="#yt-mc39" data-sec="yt-mc39"><span>第6章 选择题</span><em>39</em></a><a class="navlink" href="#yt-fb23" data-sec="yt-fb23"><span>第6章 填空题</span><em>23</em></a></div><div class="navgrp"><div class="navttl">头歌</div><a class="navlink" href="#edu-6" data-sec="edu-6"><span>习题六 函数</span><em>9</em></a><a class="navlink" href="#edu-sy4" data-sec="edu-sy4"><span>实验4 一维数组</span><em>1</em></a><a class="navlink" href="#edu-sy5" data-sec="edu-sy5"><span>实验5 二维数组</span><em>3</em></a></div><div class="navgrp"><div class="navttl">雨课堂</div><a class="navlink" href="#pg" data-sec="pg"><span>程序设计作业</span><em>13</em></a></div></aside>
+  <main class="main"><section class="sec" id="yt-mc11">
+  <div class="sechd">
+    <h2>选择题作业<small>11 题 · 每题 9/9.5 分 · 已提交 100/100</small></h2>
+    <span class="badge">11/11 全对</span>
+    <a class="top" href="#top">↑ 顶部</a>
+  </div>
+  
+  <article class="card" id="q-yt-mc11-1">
+  <div class="cardhd">
+    <a class="qno" href="#q-yt-mc11-1">Q1</a>
+    <span class="pts">9 分</span>
+    <span class="ans">答案 <b>C</b></span><span class="sc ok">✓ 9/9</span>
+    <span class="acts">
+      <button class="cp" data-copy="C" data-label="复制答案">复制答案</button>
+      <button class="cp ghost" data-copy="有已排好的的字符串a，下面的程序是将字符串s中的每个字符按升序的规律插入到a中。请选择填空。
+#include &lt;stdio.h&gt;
+#include &lt;string.h&gt;
+int main()
+{
+ char a[20]=&quot;cehiknqtw&quot;;
+ char s[]=&quot;fbla&quot;;
+ int i,k,j;
+ for(k=0;s[k]!=&#x27;\0&#x27;;k++)
+ {
+ j=0;
+ while(s[k]&gt;=a[j]&amp;&amp;a[j]!=&#x27;\0&#x27;)
+ j++;
+ for( )
+ a[i+1]=a[i];
+ a[j]=s[k];
+ }
+ puts(a);
+ return 0;
+}" data-label="复制题干">复制题干</button>
+    </span>
+  </div>
+  
+  <pre class="stmt">有已排好的的字符串a，下面的程序是将字符串s中的每个字符按升序的规律插入到a中。请选择填空。
+#include &lt;stdio.h&gt;
+#include &lt;string.h&gt;
+int main()
+{
+ char a[20]=&quot;cehiknqtw&quot;;
+ char s[]=&quot;fbla&quot;;
+ int i,k,j;
+ for(k=0;s[k]!=&#x27;\0&#x27;;k++)
+ {
+ j=0;
+ while(s[k]&gt;=a[j]&amp;&amp;a[j]!=&#x27;\0&#x27;)
+ j++;
+ for( )
+ a[i+1]=a[i];
+ a[j]=s[k];
+ }
+ puts(a);
+ return 0;
+}</pre>
+  <ul class="opts"><li class="opt"><i>A</i><span>i=strlen(a)+k;i&gt;=j;i--</span></li><li class="opt"><i>B</i><span>i=j;i&lt;=strlen(a)+k;i++</span></li><li class="opt"><i>C</i><span>i=strlen(a);i&gt;=j;i--</span></li><li class="opt"><i>D</i><span>i=j;i&lt;=strlen(a),i++</span></li></ul>
+</article><article class="card" id="q-yt-mc11-2">
+  <div class="cardhd">
+    <a class="qno" href="#q-yt-mc11-2">Q2</a>
+    <span class="pts">9 分</span>
+    <span class="ans">答案 <b>B</b></span><span class="sc ok">✓ 9/9</span>
+    <span class="acts">
+      <button class="cp" data-copy="B" data-label="复制答案">复制答案</button>
+      <button class="cp ghost" data-copy="下面程序段的运行结果是________。
+char a[7]=&quot;abcdef&quot;;
+char b[4]=&quot;ABC&quot;;
+strcpy(a,b);
+printf(&quot;%c&quot;,a[5]);" data-label="复制题干">复制题干</button>
+    </span>
+  </div>
+  
+  <pre class="stmt">下面程序段的运行结果是________。
+char a[7]=&quot;abcdef&quot;;
+char b[4]=&quot;ABC&quot;;
+strcpy(a,b);
+printf(&quot;%c&quot;,a[5]);</pre>
+  <ul class="opts"><li class="opt"><i>A</i><span>空格</span></li><li class="opt"><i>B</i><span>f</span></li><li class="opt"><i>C</i><span>e</span></li><li class="opt"><i>D</i><span>\0</span></li></ul>
+</article><article class="card" id="q-yt-mc11-3">
+  <div class="cardhd">
+    <a class="qno" href="#q-yt-mc11-3">Q3</a>
+    <span class="pts">9 分</span>
+    <span class="ans">答案 <b>B</b></span><span class="sc ok">✓ 9/9</span>
+    <span class="acts">
+      <button class="cp" data-copy="B" data-label="复制答案">复制答案</button>
+      <button class="cp ghost" data-copy="有以下程序
+#include &lt;stdio.h&gt;
+#include &lt;string.h&gt;
+int main()
+{
+ char a[]={&#x27;a&#x27;,&#x27;b&#x27;,&#x27;c&#x27;,&#x27;d&#x27;,&#x27;e&#x27;,&#x27;f&#x27;,&#x27;g&#x27;,&#x27;h&#x27;,&#x27;\0&#x27;};
+ int i,j;
+ i=sizeof(a);
+ j=strlen(a);
+ printf(&quot;%d,%d\n&quot;,i,j);
+ return 0;
+}
+程序运行后的输出结果是________。" data-label="复制题干">复制题干</button>
+    </span>
+  </div>
+  
+  <pre class="stmt">有以下程序
+#include &lt;stdio.h&gt;
+#include &lt;string.h&gt;
+int main()
+{
+ char a[]={&#x27;a&#x27;,&#x27;b&#x27;,&#x27;c&#x27;,&#x27;d&#x27;,&#x27;e&#x27;,&#x27;f&#x27;,&#x27;g&#x27;,&#x27;h&#x27;,&#x27;\0&#x27;};
+ int i,j;
+ i=sizeof(a);
+ j=strlen(a);
+ printf(&quot;%d,%d\n&quot;,i,j);
+ return 0;
+}
+程序运行后的输出结果是________。</pre>
+  <ul class="opts"><li class="opt"><i>A</i><span>9,9</span></li><li class="opt"><i>B</i><span>9,8</span></li><li class="opt"><i>C</i><span>1,8</span></li><li class="opt"><i>D</i><span>8,9</span></li></ul>
+</article><article class="card" id="q-yt-mc11-4">
+  <div class="cardhd">
+    <a class="qno" href="#q-yt-mc11-4">Q4</a>
+    <span class="pts">9 分</span>
+    <span class="ans">答案 <b>D</b></span><span class="sc ok">✓ 9/9</span>
+    <span class="acts">
+      <button class="cp" data-copy="D" data-label="复制答案">复制答案</button>
+      <button class="cp ghost" data-copy="当运行以下程序是，从键盘输入:AhaMA Aha&lt;CR&gt;(&lt;CR&gt;代表回车)，以下程序的运行结果是________。
+#include &lt;stdio.h&gt;
+int main()
+{
+ char s[80],c=&#x27;a&#x27;;
+ int i=0;
+ scanf(&quot;%s&quot;,s);
+ while(s[i]!=&#x27;\0&#x27;)
+ {
+ if(s[i]==c)
+ s[i]=s[i]-32;
+ else if(s[i]==c-32)
+ s[i]=s[i]+32;
+ i++;
+ }
+ puts(s);
+ return 0;
+}" data-label="复制题干">复制题干</button>
+    </span>
+  </div>
+  
+  <pre class="stmt">当运行以下程序是，从键盘输入:AhaMA Aha&lt;CR&gt;(&lt;CR&gt;代表回车)，以下程序的运行结果是________。
+#include &lt;stdio.h&gt;
+int main()
+{
+ char s[80],c=&#x27;a&#x27;;
+ int i=0;
+ scanf(&quot;%s&quot;,s);
+ while(s[i]!=&#x27;\0&#x27;)
+ {
+ if(s[i]==c)
+ s[i]=s[i]-32;
+ else if(s[i]==c-32)
+ s[i]=s[i]+32;
+ i++;
+ }
+ puts(s);
+ return 0;
+}</pre>
+  <ul class="opts"><li class="opt"><i>A</i><span>ahAMa ahA</span></li><li class="opt"><i>B</i><span>AhAMa</span></li><li class="opt"><i>C</i><span>AhAMa ahA</span></li><li class="opt"><i>D</i><span>ahAMa</span></li></ul>
+</article><article class="card" id="q-yt-mc11-5">
+  <div class="cardhd">
+    <a class="qno" href="#q-yt-mc11-5">Q5</a>
+    <span class="pts">9 分</span>
+    <span class="ans">答案 <b>B</b></span><span class="sc ok">✓ 9/9</span>
+    <span class="acts">
+      <button class="cp" data-copy="B" data-label="复制答案">复制答案</button>
+      <button class="cp ghost" data-copy="下面描述正确的是________。" data-label="复制题干">复制题干</button>
+    </span>
+  </div>
+  
+  <pre class="stmt">下面描述正确的是________。</pre>
+  <ul class="opts"><li class="opt"><i>A</i><span>两个字符串所包含的字符个数相同时，才能比较字符串</span></li><li class="opt"><i>B</i><span>字符串&quot;That&quot;小于字符串&quot;The&quot;</span></li><li class="opt"><i>C</i><span>字符串&quot;STOP &quot;与&quot;STOP&quot;相等</span></li><li class="opt"><i>D</i><span>字符串字符个数多的字符串比字符个数少的字符串大</span></li></ul>
+</article><article class="card" id="q-yt-mc11-6">
+  <div class="cardhd">
+    <a class="qno" href="#q-yt-mc11-6">Q6</a>
+    <span class="pts">9 分</span>
+    <span class="ans">答案 <b>A</b></span><span class="sc ok">✓ 9/9</span>
+    <span class="acts">
+      <button class="cp" data-copy="A" data-label="复制答案">复制答案</button>
+      <button class="cp ghost" data-copy="有以下程序
+#include &lt;stdio.h&gt;
+#include &lt;string.h&gt;
+int main()
+{
+ char s[]=&quot;\n123\\&quot;;
+ printf(&quot;%ld,%ld\n &quot;,strlen(s),sizeof(s));
+ return 0;
+}
+执行后输出结果是________。" data-label="复制题干">复制题干</button>
+    </span>
+  </div>
+  
+  <pre class="stmt">有以下程序
+#include &lt;stdio.h&gt;
+#include &lt;string.h&gt;
+int main()
+{
+ char s[]=&quot;\n123\\&quot;;
+ printf(&quot;%ld,%ld\n &quot;,strlen(s),sizeof(s));
+ return 0;
+}
+执行后输出结果是________。</pre>
+  <ul class="opts"><li class="opt"><i>A</i><span>5,6</span></li><li class="opt"><i>B</i><span>6,7</span></li><li class="opt"><i>C</i><span>赋初值的字符串有错</span></li><li class="opt"><i>D</i><span>6,6</span></li></ul>
+</article><article class="card" id="q-yt-mc11-7">
+  <div class="cardhd">
+    <a class="qno" href="#q-yt-mc11-7">Q7</a>
+    <span class="pts">9 分</span>
+    <span class="ans">答案 <b>B</b></span><span class="sc ok">✓ 9/9</span>
+    <span class="acts">
+      <button class="cp" data-copy="B" data-label="复制答案">复制答案</button>
+      <button class="cp ghost" data-copy="若二维数组a有m列,则计算任一元素a[i][j]在数组中位置的公式为________。(假设a[0][0]位于数组的第一位置上。)" data-label="复制题干">复制题干</button>
+    </span>
+  </div>
+  
+  <pre class="stmt">若二维数组a有m列,则计算任一元素a[i][j]在数组中位置的公式为________。(假设a[0][0]位于数组的第一位置上。)</pre>
+  <ul class="opts"><li class="opt"><i>A</i><span>i*m+j</span></li><li class="opt"><i>B</i><span>i*m+j+1</span></li><li class="opt"><i>C</i><span>i*m+j-1</span></li><li class="opt"><i>D</i><span>j*m+i</span></li></ul>
+</article><article class="card" id="q-yt-mc11-8">
+  <div class="cardhd">
+    <a class="qno" href="#q-yt-mc11-8">Q8</a>
+    <span class="pts">9 分</span>
+    <span class="ans">答案 <b>C</b></span><span class="sc ok">✓ 9/9</span>
+    <span class="acts">
+      <button class="cp" data-copy="C" data-label="复制答案">复制答案</button>
+      <button class="cp ghost" data-copy="有以下程序
+#include &lt;stdio.h&gt;
+int main()
+{
+ int aa[4][4]={{1,2,3,4},{5,6,7,8},{3,9,10,2},{4,2,9,6}};
+ int i,s=0;
+ for(i=0;i&lt;4;i++)
+ s+=aa[i][1];
+ printf(&quot;%d\n&quot;,s);
+ return 0;
+}
+程序运行后的输出结果是________。" data-label="复制题干">复制题干</button>
+    </span>
+  </div>
+  
+  <pre class="stmt">有以下程序
+#include &lt;stdio.h&gt;
+int main()
+{
+ int aa[4][4]={{1,2,3,4},{5,6,7,8},{3,9,10,2},{4,2,9,6}};
+ int i,s=0;
+ for(i=0;i&lt;4;i++)
+ s+=aa[i][1];
+ printf(&quot;%d\n&quot;,s);
+ return 0;
+}
+程序运行后的输出结果是________。</pre>
+  <ul class="opts"><li class="opt"><i>A</i><span>11</span></li><li class="opt"><i>B</i><span>13</span></li><li class="opt"><i>C</i><span>19</span></li><li class="opt"><i>D</i><span>20</span></li></ul>
+</article><article class="card" id="q-yt-mc11-9">
+  <div class="cardhd">
+    <a class="qno" href="#q-yt-mc11-9">Q9</a>
+    <span class="pts">9 分</span>
+    <span class="ans">答案 <b>B</b></span><span class="sc ok">✓ 9/9</span>
+    <span class="acts">
+      <button class="cp" data-copy="B" data-label="复制答案">复制答案</button>
+      <button class="cp ghost" data-copy="以下能正确定义数组并正确赋初值的语句是________。" data-label="复制题干">复制题干</button>
+    </span>
+  </div>
+  
+  <pre class="stmt">以下能正确定义数组并正确赋初值的语句是________。</pre>
+  <ul class="opts"><li class="opt"><i>A</i><span>int N=5,b[N][N];</span></li><li class="opt"><i>B</i><span>int d[3][2]={{1,2},{34}};</span></li><li class="opt"><i>C</i><span>int c[2][]={{1,2},{3,4}};</span></li><li class="opt"><i>D</i><span>int a[1][2]={{1},{3}};</span></li></ul>
+</article><article class="card" id="q-yt-mc11-10">
+  <div class="cardhd">
+    <a class="qno" href="#q-yt-mc11-10">Q10</a>
+    <span class="pts">9.5 分</span>
+    <span class="ans">答案 <b>B</b></span><span class="sc ok">✓ 9.5/9.5</span>
+    <span class="acts">
+      <button class="cp" data-copy="B" data-label="复制答案">复制答案</button>
+      <button class="cp ghost" data-copy="下面程序_____。(每行程序前面的数字表示行号)
+1 int main()
+2 {
+3 int a[3]={0};
+4 int i;
+5 for(i=0;i&lt;3;i++) 
+6 scanf(&quot;%d&quot;,&amp;a[i]);
+7 for(i=1;i&lt;4;i++) 
+8 a[0]=a[0]+a[i];
+9 printf(&quot;%d\n&quot;,a[0]);
+10 return 0;
+11 }" data-label="复制题干">复制题干</button>
+    </span>
+  </div>
+  
+  <pre class="stmt">下面程序_____。(每行程序前面的数字表示行号)
+1 int main()
+2 {
+3 int a[3]={0};
+4 int i;
+5 for(i=0;i&lt;3;i++) 
+6 scanf(&quot;%d&quot;,&amp;a[i]);
+7 for(i=1;i&lt;4;i++) 
+8 a[0]=a[0]+a[i];
+9 printf(&quot;%d\n&quot;,a[0]);
+10 return 0;
+11 }</pre>
+  <ul class="opts"><li class="opt"><i>A</i><span>没有错误</span></li><li class="opt"><i>B</i><span>第6行有错误</span></li><li class="opt"><i>C</i><span>第7行有错误</span></li><li class="opt"><i>D</i><span>第3行有错误</span></li></ul>
+</article><article class="card" id="q-yt-mc11-11">
+  <div class="cardhd">
+    <a class="qno" href="#q-yt-mc11-11">Q11</a>
+    <span class="pts">9.5 分</span>
+    <span class="ans">答案 <b>B</b></span><span class="sc ok">✓ 9.5/9.5</span>
+    <span class="acts">
+      <button class="cp" data-copy="B" data-label="复制答案">复制答案</button>
+      <button class="cp ghost" data-copy="以下对一维整形数组的正确说明是____。" data-label="复制题干">复制题干</button>
+    </span>
+  </div>
+  
+  <pre class="stmt">以下对一维整形数组的正确说明是____。</pre>
+  <ul class="opts"><li class="opt"><i>A</i><span>int a(n);</span></li><li class="opt"><i>B</i><span>#define SIZE 10  int a[SIZE];</span></li><li class="opt"><i>C</i><span>int n;  scanf(&quot;%d&quot;,&amp;n);  int a[n];</span></li><li class="opt"><i>D</i><span>int n=10,a[n];</span></li></ul>
+</article>
+</section><section class="sec" id="yt-fb14">
+  <div class="sechd">
+    <h2>填空题作业<small>14 题 · 每题 7/7.5 分 · 已提交 100/100</small></h2>
+    <span class="badge">14/14 全对</span>
+    <a class="top" href="#top">↑ 顶部</a>
+  </div>
+  
+  <article class="card" id="q-yt-fb14-1">
+  <div class="cardhd">
+    <a class="qno" href="#q-yt-fb14-1">Q1</a>
+    <span class="pts">7 分</span>
+    <span class="ans">填空 <b>aabcd</b></span><span class="sc ok">✓ 7/7</span>
+    <span class="acts">
+      <button class="cp" data-copy="aabcd" data-label="复制答案">复制答案</button>
+      <button class="cp ghost" data-copy="下面程序的运行结果是[填空1]。
+#include &lt;stdio.h&gt;
+int main()
+{
+ int i=5;
+ char c[6]=&quot;abcd&quot;;
+ do
+ c[i]=c[i-1];
+ while(--i&gt;0);
+ puts(c);
+ return 0;
+}" data-label="复制题干">复制题干</button>
+    </span>
+  </div>
+  
+  <pre class="stmt">下面程序的运行结果是[填空1]。
+#include &lt;stdio.h&gt;
+int main()
+{
+ int i=5;
+ char c[6]=&quot;abcd&quot;;
+ do
+ c[i]=c[i-1];
+ while(--i&gt;0);
+ puts(c);
+ return 0;
+}</pre>
+</article><article class="card" id="q-yt-fb14-2">
+  <div class="cardhd">
+    <a class="qno" href="#q-yt-fb14-2">Q2</a>
+    <span class="pts">7 分</span>
+    <span class="ans">填空 <b>4</b></span><span class="sc ok">✓ 7/7</span>
+    <span class="acts">
+      <button class="cp" data-copy="4" data-label="复制答案">复制答案</button>
+      <button class="cp ghost" data-copy="下面程序的运行结果是[填空1]。
+#include &lt;stdio.h&gt;
+int main()
+{
+ int i,r;
+ char s1[80]=&quot;bus&quot;;
+ char s2[80]=&quot;book&quot;;
+ for(i=r=0;s1[i]!=&#x27;\0&#x27;&amp;&amp;s2[i]!=&#x27;\0&#x27;;i++)
+ if(s1[i]==s2[i])
+ i++;
+ else
+ {
+ r=s1[i]-s2[i];
+ break;
+ }
+ printf(&quot;%d&quot;,r);
+ return 0;
+}" data-label="复制题干">复制题干</button>
+    </span>
+  </div>
+  
+  <pre class="stmt">下面程序的运行结果是[填空1]。
+#include &lt;stdio.h&gt;
+int main()
+{
+ int i,r;
+ char s1[80]=&quot;bus&quot;;
+ char s2[80]=&quot;book&quot;;
+ for(i=r=0;s1[i]!=&#x27;\0&#x27;&amp;&amp;s2[i]!=&#x27;\0&#x27;;i++)
+ if(s1[i]==s2[i])
+ i++;
+ else
+ {
+ r=s1[i]-s2[i];
+ break;
+ }
+ printf(&quot;%d&quot;,r);
+ return 0;
+}</pre>
+</article><article class="card" id="q-yt-fb14-3">
+  <div class="cardhd">
+    <a class="qno" href="#q-yt-fb14-3">Q3</a>
+    <span class="pts">7 分</span>
+    <span class="ans">填空 <b>Sun:3,Moon:4,</b></span><span class="sc ok">✓ 7/7</span>
+    <span class="acts">
+      <button class="cp" data-copy="Sun:3,Moon:4," data-label="复制答案">复制答案</button>
+      <button class="cp ghost" data-copy="下面程序的运行结果是[填空1]。
+#include &lt;stdio.h&gt;
+int main()
+{
+ char a[2][6]={&quot;Sun&quot;,&quot;Moon&quot;};
+ int i,j,len[2];
+ for(i=0;i&lt;2;i++)
+ {
+ for(j=0;j&lt;6;j++)
+ if(a[i][j]==&#x27;\0&#x27;)
+ {
+ len[i]=j;
+ break;
+ }
+ printf(&quot;%s:%d,&quot;,a[i],len[i]);
+ }
+ return 0;
+}" data-label="复制题干">复制题干</button>
+    </span>
+  </div>
+  
+  <pre class="stmt">下面程序的运行结果是[填空1]。
+#include &lt;stdio.h&gt;
+int main()
+{
+ char a[2][6]={&quot;Sun&quot;,&quot;Moon&quot;};
+ int i,j,len[2];
+ for(i=0;i&lt;2;i++)
+ {
+ for(j=0;j&lt;6;j++)
+ if(a[i][j]==&#x27;\0&#x27;)
+ {
+ len[i]=j;
+ break;
+ }
+ printf(&quot;%s:%d,&quot;,a[i],len[i]);
+ }
+ return 0;
+}</pre>
+</article><article class="card" id="q-yt-fb14-4">
+  <div class="cardhd">
+    <a class="qno" href="#q-yt-fb14-4">Q4</a>
+    <span class="pts">7 分</span>
+    <span class="ans">填空 <b>t*M</b></span><span class="sc ok">✓ 7/7</span>
+    <span class="acts">
+      <button class="cp" data-copy="t*M" data-label="复制答案">复制答案</button>
+      <button class="cp ghost" data-copy="下面程序段的运行结果是[填空1] 。
+#include &lt;stdio.h&gt;
+int main()
+{
+ int i;
+ char a[]=&quot;Time&quot;,b[]=&quot;Tom&quot;;
+ for(i=0;a[i]!=&#x27;\0&#x27;&amp;&amp;b[i]!=&#x27;\0&#x27;;i++)
+ if(a[i]==b[i])
+ if(a[i]&gt;=&#x27;a&#x27;&amp;&amp;a[i]&lt;=&#x27;z&#x27;)
+ printf(&quot;%c&quot;,a[i]-32);
+ else printf(&quot;%c&quot;,a[i]+32);
+ else printf(&quot;*&quot;);
+ return 0;
+}" data-label="复制题干">复制题干</button>
+    </span>
+  </div>
+  
+  <pre class="stmt">下面程序段的运行结果是[填空1] 。
+#include &lt;stdio.h&gt;
+int main()
+{
+ int i;
+ char a[]=&quot;Time&quot;,b[]=&quot;Tom&quot;;
+ for(i=0;a[i]!=&#x27;\0&#x27;&amp;&amp;b[i]!=&#x27;\0&#x27;;i++)
+ if(a[i]==b[i])
+ if(a[i]&gt;=&#x27;a&#x27;&amp;&amp;a[i]&lt;=&#x27;z&#x27;)
+ printf(&quot;%c&quot;,a[i]-32);
+ else printf(&quot;%c&quot;,a[i]+32);
+ else printf(&quot;*&quot;);
+ return 0;
+}</pre>
+</article><article class="card" id="q-yt-fb14-5">
+  <div class="cardhd">
+    <a class="qno" href="#q-yt-fb14-5">Q5</a>
+    <span class="pts">7 分</span>
+    <span class="ans">填空 <b>PAGE</b></span><span class="sc ok">✓ 7/7</span>
+    <span class="acts">
+      <button class="cp" data-copy="PAGE" data-label="复制答案">复制答案</button>
+      <button class="cp ghost" data-copy="当运行以下程序时，从键盘输入(&lt;CR&gt;表示回车):
+BOOK&lt;CR&gt;
+CUT&lt;CR&gt;
+GAME&lt;CR&gt;
+PAGE&lt;CR&gt;
+则下面程序的运行结果是[填空1]。
+#include &lt;stdio.h&gt;
+#include &lt;string.h&gt;
+int main()
+{
+ int i;
+ char str[10],temp[10]=&quot;Control&quot;;
+ for(i=0;i&lt;4;i++)
+ {
+ gets(str);
+ if(strcmp(temp,str)&lt;0)
+ strcpy(temp,str);
+ }
+ puts(temp);
+ return 0;
+}" data-label="复制题干">复制题干</button>
+    </span>
+  </div>
+  
+  <pre class="stmt">当运行以下程序时，从键盘输入(&lt;CR&gt;表示回车):
+BOOK&lt;CR&gt;
+CUT&lt;CR&gt;
+GAME&lt;CR&gt;
+PAGE&lt;CR&gt;
+则下面程序的运行结果是[填空1]。
+#include &lt;stdio.h&gt;
+#include &lt;string.h&gt;
+int main()
+{
+ int i;
+ char str[10],temp[10]=&quot;Control&quot;;
+ for(i=0;i&lt;4;i++)
+ {
+ gets(str);
+ if(strcmp(temp,str)&lt;0)
+ strcpy(temp,str);
+ }
+ puts(temp);
+ return 0;
+}</pre>
+</article><article class="card" id="q-yt-fb14-6">
+  <div class="cardhd">
+    <a class="qno" href="#q-yt-fb14-6">Q6</a>
+    <span class="pts">7 分</span>
+    <span class="ans">填空 <b>min=-2,row=2,col=1</b></span><span class="sc ok">✓ 7/7</span>
+    <span class="acts">
+      <button class="cp" data-copy="min=-2,row=2,col=1" data-label="复制答案">复制答案</button>
+      <button class="cp ghost" data-copy="以下程序运行后的输出结果是[填空1]。
+#include &lt;stdio.h&gt;
+int main()
+{
+ int i,j,row,col,min;
+ int a[3][4]={{1,2,3,4},{9,8,7,6},{-1,-2,0,5}};
+ min=a[0][0];
+ for(i=0;i&lt;3;i++)
+ for(j=0;j&lt;4;j++)
+ if(a[i][j]&lt;min)
+ {
+ min=a[i][j];
+ row=i;
+ col=j;
+ }
+ printf(&quot;min=%d,row=%d,col=%d&quot;,min,row,col);
+ return 0;
+}" data-label="复制题干">复制题干</button>
+    </span>
+  </div>
+  
+  <pre class="stmt">以下程序运行后的输出结果是[填空1]。
+#include &lt;stdio.h&gt;
+int main()
+{
+ int i,j,row,col,min;
+ int a[3][4]={{1,2,3,4},{9,8,7,6},{-1,-2,0,5}};
+ min=a[0][0];
+ for(i=0;i&lt;3;i++)
+ for(j=0;j&lt;4;j++)
+ if(a[i][j]&lt;min)
+ {
+ min=a[i][j];
+ row=i;
+ col=j;
+ }
+ printf(&quot;min=%d,row=%d,col=%d&quot;,min,row,col);
+ return 0;
+}</pre>
+</article><article class="card" id="q-yt-fb14-7">
+  <div class="cardhd">
+    <a class="qno" href="#q-yt-fb14-7">Q7</a>
+    <span class="pts">7 分</span>
+    <span class="ans">填空 <b>6</b></span><span class="sc ok">✓ 7/7</span>
+    <span class="acts">
+      <button class="cp" data-copy="6" data-label="复制答案">复制答案</button>
+      <button class="cp ghost" data-copy="若有定义：int a[3][4]={{1,2},{0},{4,6,8,10}};则初始化后，a[1][2]得到的初值是0，a[2][1]得到的初值是[填空1]。" data-label="复制题干">复制题干</button>
+    </span>
+  </div>
+  
+  <pre class="stmt">若有定义：int a[3][4]={{1,2},{0},{4,6,8,10}};则初始化后，a[1][2]得到的初值是0，a[2][1]得到的初值是[填空1]。</pre>
+</article><article class="card" id="q-yt-fb14-8">
+  <div class="cardhd">
+    <a class="qno" href="#q-yt-fb14-8">Q8</a>
+    <span class="pts">7 分</span>
+    <span class="ans">填空 <b>92</b></span><span class="sc ok">✓ 7/7</span>
+    <span class="acts">
+      <button class="cp" data-copy="92" data-label="复制答案">复制答案</button>
+      <button class="cp ghost" data-copy="以下程序运行后的输出结果是[填空1]。
+int main()
+{ 
+int a[4][4]={{1,2,3,4},{5,6,7,8},{11,12,13,14},{15,16,17,18}};
+ int i=0,j=0,s=0;
+　 while(i++&lt;4)
+　 {
+　　 if(i==2||i==4) 
+continue;
+　　 j=0;
+　　 do
+{
+s+=a[i][j];
+j++;
+} while(j&lt;4);
+　 }
+　 printf(&quot;%d\n&quot;,s);
+ return 0;
+}" data-label="复制题干">复制题干</button>
+    </span>
+  </div>
+  
+  <pre class="stmt">以下程序运行后的输出结果是[填空1]。
+int main()
+{ 
+int a[4][4]={{1,2,3,4},{5,6,7,8},{11,12,13,14},{15,16,17,18}};
+ int i=0,j=0,s=0;
+　 while(i++&lt;4)
+　 {
+　　 if(i==2||i==4) 
+continue;
+　　 j=0;
+　　 do
+{
+s+=a[i][j];
+j++;
+} while(j&lt;4);
+　 }
+　 printf(&quot;%d\n&quot;,s);
+ return 0;
+}</pre>
+</article><article class="card" id="q-yt-fb14-9">
+  <div class="cardhd">
+    <a class="qno" href="#q-yt-fb14-9">Q9</a>
+    <span class="pts">7 分</span>
+    <span class="ans">填空 <b>4</b></span><span class="sc ok">✓ 7/7</span>
+    <span class="acts">
+      <button class="cp" data-copy="4" data-label="复制答案">复制答案</button>
+      <button class="cp ghost" data-copy="若有定义:double x[3][5];则x在数组中行下标的下限为0，列下标的上限为[填空1]。" data-label="复制题干">复制题干</button>
+    </span>
+  </div>
+  
+  <pre class="stmt">若有定义:double x[3][5];则x在数组中行下标的下限为0，列下标的上限为[填空1]。</pre>
+</article><article class="card" id="q-yt-fb14-10">
+  <div class="cardhd">
+    <a class="qno" href="#q-yt-fb14-10">Q10</a>
+    <span class="pts">7 分</span>
+    <span class="ans">填空 <b>The number is:5,The average is:5.00</b></span><span class="sc ok">✓ 7/7</span>
+    <span class="acts">
+      <button class="cp" data-copy="The number is:5,The average is:5.00" data-label="复制答案">复制答案</button>
+      <button class="cp ghost" data-copy="下面程序段的运行结果是[填空1]。
+#include &lt;stdio.h&gt;
+int main()
+{
+ int a[10]={1,2,3,4,5,6,7,8,9,10};
+ int k,s,i;
+ float ave;
+ for(k=s=i=0;i&lt;10;i++)
+ {
+ if(a[i]%2==0)
+ continue;
+ s+=a[i];
+ k++;
+ }
+ if(k!=0)
+ {
+ ave=s/k;
+ printf(&quot;The number is:%d,The average is:%.2f&quot;,k,ave);
+ }
+ return 0;
+}" data-label="复制题干">复制题干</button>
+    </span>
+  </div>
+  
+  <pre class="stmt">下面程序段的运行结果是[填空1]。
+#include &lt;stdio.h&gt;
+int main()
+{
+ int a[10]={1,2,3,4,5,6,7,8,9,10};
+ int k,s,i;
+ float ave;
+ for(k=s=i=0;i&lt;10;i++)
+ {
+ if(a[i]%2==0)
+ continue;
+ s+=a[i];
+ k++;
+ }
+ if(k!=0)
+ {
+ ave=s/k;
+ printf(&quot;The number is:%d,The average is:%.2f&quot;,k,ave);
+ }
+ return 0;
+}</pre>
+</article><article class="card" id="q-yt-fb14-11">
+  <div class="cardhd">
+    <a class="qno" href="#q-yt-fb14-11">Q11</a>
+    <span class="pts">7.5 分</span>
+    <span class="ans">填空 <b>i&gt;=8</b></span><span class="sc ok">✓ 7.5/7.5</span>
+    <span class="acts">
+      <button class="cp" data-copy="i&gt;=8" data-label="复制答案">复制答案</button>
+      <button class="cp ghost" data-copy="下面程序用“顺序查找法”查找数组a中是否存在某一关键字。请填空。
+#include &lt;stdio.h&gt;
+int main()
+{
+ int a[8]={25,57,48,37,12,92,86,33};
+ int i,x;
+ scanf(&quot;%d&quot;,&amp;x);
+ for(i=0;i&lt;8;i++)
+ if(x==a[i])
+ {
+ printf(&quot;Found! The index is :%d\n&quot;,i);
+ break;
+ }
+ if( [填空1])
+ printf(&quot;Can&#x27;t found!&quot;);
+ return 0;
+}" data-label="复制题干">复制题干</button>
+    </span>
+  </div>
+  <div class="hint">平台键写作 <code>i>=8</code>；语义等价的 <code>i==8</code> 在本平台会被判错，本题实际按 <code>i>=8</code> 提交，得分 7.5/7.5。</div>
+  <pre class="stmt">下面程序用“顺序查找法”查找数组a中是否存在某一关键字。请填空。
+#include &lt;stdio.h&gt;
+int main()
+{
+ int a[8]={25,57,48,37,12,92,86,33};
+ int i,x;
+ scanf(&quot;%d&quot;,&amp;x);
+ for(i=0;i&lt;8;i++)
+ if(x==a[i])
+ {
+ printf(&quot;Found! The index is :%d\n&quot;,i);
+ break;
+ }
+ if( [填空1])
+ printf(&quot;Can&#x27;t found!&quot;);
+ return 0;
+}</pre>
+</article><article class="card" id="q-yt-fb14-12">
+  <div class="cardhd">
+    <a class="qno" href="#q-yt-fb14-12">Q12</a>
+    <span class="pts">7.5 分</span>
+    <span class="ans">填空 <b>1000</b></span><span class="sc ok">✓ 7.5/7.5</span>
+    <span class="acts">
+      <button class="cp" data-copy="1000" data-label="复制答案">复制答案</button>
+      <button class="cp ghost" data-copy="当从键盘输入8并回车后，以下程序运行后的输出结果是[填空1]。
+#include &lt;stdio.h&gt;
+int main()
+{
+ int x,y,i,a[8],j,u;
+ scanf(&quot;%d&quot;,&amp;x);
+ y=x;
+ i=0;
+ do
+ {
+ u=y/2;
+ a[i]=y%2;
+ i++;
+ y=u;
+ }while(y&gt;=1);
+ for(j=i-1;j&gt;=0;j--)
+ printf(&quot;%d&quot;,a[j]);
+ return 0;
+}" data-label="复制题干">复制题干</button>
+    </span>
+  </div>
+  
+  <pre class="stmt">当从键盘输入8并回车后，以下程序运行后的输出结果是[填空1]。
+#include &lt;stdio.h&gt;
+int main()
+{
+ int x,y,i,a[8],j,u;
+ scanf(&quot;%d&quot;,&amp;x);
+ y=x;
+ i=0;
+ do
+ {
+ u=y/2;
+ a[i]=y%2;
+ i++;
+ y=u;
+ }while(y&gt;=1);
+ for(j=i-1;j&gt;=0;j--)
+ printf(&quot;%d&quot;,a[j]);
+ return 0;
+}</pre>
+</article><article class="card" id="q-yt-fb14-13">
+  <div class="cardhd">
+    <a class="qno" href="#q-yt-fb14-13">Q13</a>
+    <span class="pts">7.5 分</span>
+    <span class="ans">填空 <b>a[k]=min</b></span><span class="sc ok">✓ 7.5/7.5</span>
+    <span class="acts">
+      <button class="cp" data-copy="a[k]=min" data-label="复制答案">复制答案</button>
+      <button class="cp ghost" data-copy="下面程序的功能是输入5个整数，找出最大数和最小数所在的位置，并把二者对调，然后输出调后的5个数。请填空。
+int main()
+{ 
+int a[5],max,min,i,j,k;
+ for(i=0;i&lt;5;i++)
+ scanf(&quot;%d&quot;,&amp;a[i]);
+ min=a[0];
+ for(i=1;i&lt;5;i++)
+ if(a[i]&lt;min) 
+{
+min=a[i];
+j=i;
+}
+ max=a[0];
+ for(i=1;i&lt;5;i++)
+ if(a[i]&gt;max)
+{ 
+max=a[i];
+k=i;
+}
+ a[j]=max; 
+[填空1];
+ printf(&quot;\nThe position of min is:%3d\n&quot;,k);
+ printf(&quot;The position of max is:%3d\n&quot;,j);
+ for(i=0;i&lt;5;i++)
+ printf(&quot;%5d&quot;,a[i]);
+ return 0;
+}" data-label="复制题干">复制题干</button>
+    </span>
+  </div>
+  
+  <pre class="stmt">下面程序的功能是输入5个整数，找出最大数和最小数所在的位置，并把二者对调，然后输出调后的5个数。请填空。
+int main()
+{ 
+int a[5],max,min,i,j,k;
+ for(i=0;i&lt;5;i++)
+ scanf(&quot;%d&quot;,&amp;a[i]);
+ min=a[0];
+ for(i=1;i&lt;5;i++)
+ if(a[i]&lt;min) 
+{
+min=a[i];
+j=i;
+}
+ max=a[0];
+ for(i=1;i&lt;5;i++)
+ if(a[i]&gt;max)
+{ 
+max=a[i];
+k=i;
+}
+ a[j]=max; 
+[填空1];
+ printf(&quot;\nThe position of min is:%3d\n&quot;,k);
+ printf(&quot;The position of max is:%3d\n&quot;,j);
+ for(i=0;i&lt;5;i++)
+ printf(&quot;%5d&quot;,a[i]);
+ return 0;
+}</pre>
+</article><article class="card" id="q-yt-fb14-14">
+  <div class="cardhd">
+    <a class="qno" href="#q-yt-fb14-14">Q14</a>
+    <span class="pts">7.5 分</span>
+    <span class="ans">填空 <b>24</b></span><span class="sc ok">✓ 7.5/7.5</span>
+    <span class="acts">
+      <button class="cp" data-copy="24" data-label="复制答案">复制答案</button>
+      <button class="cp ghost" data-copy="以下程序运行后的输出结果是[填空1]。
+int main()
+{ 
+int p[7]={11,13,14,15,16,17,18};
+ int i=0,j=0;
+　 while(i&lt;7 &amp;&amp; p[i]%2==1)
+j+=p[i++];
+　 printf(&quot;%d\n&quot;,j);
+ return 0;
+}" data-label="复制题干">复制题干</button>
+    </span>
+  </div>
+  
+  <pre class="stmt">以下程序运行后的输出结果是[填空1]。
+int main()
+{ 
+int p[7]={11,13,14,15,16,17,18};
+ int i=0,j=0;
+　 while(i&lt;7 &amp;&amp; p[i]%2==1)
+j+=p[i++];
+　 printf(&quot;%d\n&quot;,j);
+ return 0;
+}</pre>
+</article>
+</section><section class="sec" id="yt-mc39">
+  <div class="sechd">
+    <h2>第6章 选择题<small>39 题 · 2.5/3 分 · 已提交 100/100</small></h2>
+    <span class="badge">39/39 全对</span>
+    <a class="top" href="#top">↑ 顶部</a>
+  </div>
+  
+  <article class="card" id="q-yt-mc39-1">
+  <div class="cardhd">
+    <a class="qno" href="#q-yt-mc39-1">Q1</a>
+    <span class="pts">2.5 分</span>
+    <span class="ans">答案 <b>A</b></span><span class="sc ok">✓ 2.5/2.5</span>
+    <span class="acts">
+      <button class="cp" data-copy="A" data-label="复制答案">复制答案</button>
+      <button class="cp ghost" data-copy="以下程序的输出的结果是________。
+int x=3;
+void incre()
+{ 
+static int x=1;
+ x*=x+1;
+ printf(&quot; %d&quot;,x);
+}
+int main()
+{ 
+int i;
+ for (i=1;i&lt;x;i++) 
+incre();
+ return 0;
+}" data-label="复制题干">复制题干</button>
+    </span>
+  </div>
+  
+  <pre class="stmt">以下程序的输出的结果是________。
+int x=3;
+void incre()
+{ 
+static int x=1;
+ x*=x+1;
+ printf(&quot; %d&quot;,x);
+}
+int main()
+{ 
+int i;
+ for (i=1;i&lt;x;i++) 
+incre();
+ return 0;
+}</pre>
+  <ul class="opts"><li class="opt"><i>A</i><span>2 6</span></li><li class="opt"><i>B</i><span>2 2</span></li><li class="opt"><i>C</i><span>3 3</span></li><li class="opt"><i>D</i><span>2 5</span></li></ul>
+</article><article class="card" id="q-yt-mc39-2">
+  <div class="cardhd">
+    <a class="qno" href="#q-yt-mc39-2">Q2</a>
+    <span class="pts">2.5 分</span>
+    <span class="ans">答案 <b>D</b></span><span class="sc ok">✓ 2.5/2.5</span>
+    <span class="acts">
+      <button class="cp" data-copy="D" data-label="复制答案">复制答案</button>
+      <button class="cp ghost" data-copy="以下程序的正确运行结果是________。
+#include &lt;stdio.h&gt;
+int func(int a,int b)
+{ 
+static int m=0,i=2;
+ i+=m+1;
+ m=i+a+b;
+ return(m);
+}
+int main()
+{ 
+int k=4,m=1,p;
+ p=func(k,m);
+printf(&quot;%d,&quot;,p);
+ p=func(k,m);
+printf(&quot;%d\n&quot;,p);
+ return 0;
+}" data-label="复制题干">复制题干</button>
+    </span>
+  </div>
+  
+  <pre class="stmt">以下程序的正确运行结果是________。
+#include &lt;stdio.h&gt;
+int func(int a,int b)
+{ 
+static int m=0,i=2;
+ i+=m+1;
+ m=i+a+b;
+ return(m);
+}
+int main()
+{ 
+int k=4,m=1,p;
+ p=func(k,m);
+printf(&quot;%d,&quot;,p);
+ p=func(k,m);
+printf(&quot;%d\n&quot;,p);
+ return 0;
+}</pre>
+  <ul class="opts"><li class="opt"><i>A</i><span>8,8</span></li><li class="opt"><i>B</i><span>8,16</span></li><li class="opt"><i>C</i><span>8,20</span></li><li class="opt"><i>D</i><span>8,17</span></li></ul>
+</article><article class="card" id="q-yt-mc39-3">
+  <div class="cardhd">
+    <a class="qno" href="#q-yt-mc39-3">Q3</a>
+    <span class="pts">2.5 分</span>
+    <span class="ans">答案 <b>C</b></span><span class="sc ok">✓ 2.5/2.5</span>
+    <span class="acts">
+      <button class="cp" data-copy="C" data-label="复制答案">复制答案</button>
+      <button class="cp ghost" data-copy="以下程序的输出结果是________。
+第一个源文件：
+void f(int a,int b)
+{
+ int t;
+ t=a;
+ a=b;
+ b=t;
+}
+第二个源文件：
+#include &lt;stdio.h&gt;
+extern void f(int a,int b);
+int main()
+{
+ int x=1,y=3,z=2;
+ if(x&gt;y)
+ f(x,y);
+ else if(y&gt;z)
+ f(x,z);
+ else
+ f(x,z);
+ printf(&quot;x=%d,y=%d,z=%d\n&quot;,x,y,z);
+ return 0;
+}" data-label="复制题干">复制题干</button>
+    </span>
+  </div>
+  
+  <pre class="stmt">以下程序的输出结果是________。
+第一个源文件：
+void f(int a,int b)
+{
+ int t;
+ t=a;
+ a=b;
+ b=t;
+}
+第二个源文件：
+#include &lt;stdio.h&gt;
+extern void f(int a,int b);
+int main()
+{
+ int x=1,y=3,z=2;
+ if(x&gt;y)
+ f(x,y);
+ else if(y&gt;z)
+ f(x,z);
+ else
+ f(x,z);
+ printf(&quot;x=%d,y=%d,z=%d\n&quot;,x,y,z);
+ return 0;
+}</pre>
+  <ul class="opts"><li class="opt"><i>A</i><span>x=1,y=2,z=3</span></li><li class="opt"><i>B</i><span>x=2,y=3,z=1</span></li><li class="opt"><i>C</i><span>x=1,y=3,z=2</span></li><li class="opt"><i>D</i><span>x=3,y=2,z=1</span></li></ul>
+</article><article class="card" id="q-yt-mc39-4">
+  <div class="cardhd">
+    <a class="qno" href="#q-yt-mc39-4">Q4</a>
+    <span class="pts">2.5 分</span>
+    <span class="ans">答案 <b>C</b></span><span class="sc ok">✓ 2.5/2.5</span>
+    <span class="acts">
+      <button class="cp" data-copy="C" data-label="复制答案">复制答案</button>
+      <button class="cp ghost" data-copy="下面程序的运行结果是________。
+第一个源文件：
+int add(int x,int y)
+{
+ return x+y;
+}
+第二个源文件：
+#include&lt;stdio.h&gt;
+extern int add(int x,int y);
+int main()
+{
+ printf(&quot;sum=%d\n&quot;,add(1,2));
+ return 0;
+}" data-label="复制题干">复制题干</button>
+    </span>
+  </div>
+  
+  <pre class="stmt">下面程序的运行结果是________。
+第一个源文件：
+int add(int x,int y)
+{
+ return x+y;
+}
+第二个源文件：
+#include&lt;stdio.h&gt;
+extern int add(int x,int y);
+int main()
+{
+ printf(&quot;sum=%d\n&quot;,add(1,2));
+ return 0;
+}</pre>
+  <ul class="opts"><li class="opt"><i>A</i><span>sum=1</span></li><li class="opt"><i>B</i><span>sum=2</span></li><li class="opt"><i>C</i><span>sum=3</span></li><li class="opt"><i>D</i><span>sum=4</span></li></ul>
+</article><article class="card" id="q-yt-mc39-5">
+  <div class="cardhd">
+    <a class="qno" href="#q-yt-mc39-5">Q5</a>
+    <span class="pts">2.5 分</span>
+    <span class="ans">答案 <b>A</b></span><span class="sc ok">✓ 2.5/2.5</span>
+    <span class="acts">
+      <button class="cp" data-copy="A" data-label="复制答案">复制答案</button>
+      <button class="cp ghost" data-copy="在C语言中，声明外部函数需要添加的关键字是________。" data-label="复制题干">复制题干</button>
+    </span>
+  </div>
+  
+  <pre class="stmt">在C语言中，声明外部函数需要添加的关键字是________。</pre>
+  <ul class="opts"><li class="opt"><i>A</i><span>extern</span></li><li class="opt"><i>B</i><span>static</span></li><li class="opt"><i>C</i><span>this</span></li><li class="opt"><i>D</i><span>auto</span></li></ul>
+</article><article class="card" id="q-yt-mc39-6">
+  <div class="cardhd">
+    <a class="qno" href="#q-yt-mc39-6">Q6</a>
+    <span class="pts">2.5 分</span>
+    <span class="ans">答案 <b>D</b></span><span class="sc ok">✓ 2.5/2.5</span>
+    <span class="acts">
+      <button class="cp" data-copy="D" data-label="复制答案">复制答案</button>
+      <button class="cp ghost" data-copy="下列叙述中正确的是________。" data-label="复制题干">复制题干</button>
+    </span>
+  </div>
+  
+  <pre class="stmt">下列叙述中正确的是________。</pre>
+  <ul class="opts"><li class="opt"><i>A</i><span>下列叙述中正确的是________。</span></li><li class="opt"><i>B</i><span>C语言的子程序有过程和函数两种</span></li><li class="opt"><i>C</i><span>C语言的函数可以嵌套定义</span></li><li class="opt"><i>D</i><span>C语言默认所有函数都是外部函数</span></li></ul>
+</article><article class="card" id="q-yt-mc39-7">
+  <div class="cardhd">
+    <a class="qno" href="#q-yt-mc39-7">Q7</a>
+    <span class="pts">2.5 分</span>
+    <span class="ans">答案 <b>D</b></span><span class="sc ok">✓ 2.5/2.5</span>
+    <span class="acts">
+      <button class="cp" data-copy="D" data-label="复制答案">复制答案</button>
+      <button class="cp ghost" data-copy="若在一个C源程序文件中定义了一个允许其他源文件引用的浮点型外部变量a，则在另一文件中可使用的引用说明是________。" data-label="复制题干">复制题干</button>
+    </span>
+  </div>
+  
+  <pre class="stmt">若在一个C源程序文件中定义了一个允许其他源文件引用的浮点型外部变量a，则在另一文件中可使用的引用说明是________。</pre>
+  <ul class="opts"><li class="opt"><i>A</i><span>extern static float a;</span></li><li class="opt"><i>B</i><span>float a;</span></li><li class="opt"><i>C</i><span>extern auto float a;</span></li><li class="opt"><i>D</i><span>extern float a;</span></li></ul>
+</article><article class="card" id="q-yt-mc39-8">
+  <div class="cardhd">
+    <a class="qno" href="#q-yt-mc39-8">Q8</a>
+    <span class="pts">2.5 分</span>
+    <span class="ans">答案 <b>C</b></span><span class="sc ok">✓ 2.5/2.5</span>
+    <span class="acts">
+      <button class="cp" data-copy="C" data-label="复制答案">复制答案</button>
+      <button class="cp ghost" data-copy="如果一个函数位于C程序文件的上部，在该函数体内说明语句后的复合语句中定义了一个变量，则该变量________。" data-label="复制题干">复制题干</button>
+    </span>
+  </div>
+  
+  <pre class="stmt">如果一个函数位于C程序文件的上部，在该函数体内说明语句后的复合语句中定义了一个变量，则该变量________。</pre>
+  <ul class="opts"><li class="opt"><i>A</i><span>为全局变量，在本程序文件范围内有效</span></li><li class="opt"><i>B</i><span>为局部变量，只在函数内有效</span></li><li class="opt"><i>C</i><span>为局部变量，只在该复合语句中有效</span></li><li class="opt"><i>D</i><span>定义无效，为非法变量</span></li></ul>
+</article><article class="card" id="q-yt-mc39-9">
+  <div class="cardhd">
+    <a class="qno" href="#q-yt-mc39-9">Q9</a>
+    <span class="pts">2.5 分</span>
+    <span class="ans">答案 <b>A</b></span><span class="sc ok">✓ 2.5/2.5</span>
+    <span class="acts">
+      <button class="cp" data-copy="A" data-label="复制答案">复制答案</button>
+      <button class="cp ghost" data-copy="以下程序正确的运行结果是________。
+#include &lt;stdio.h&gt; 
+void func(int p);
+int d=1;
+int main()
+{
+ int a=3;
+ func(a);
+ d+=a++;
+ printf(&quot;%d\n&quot;,d);
+ return 0;
+} 
+void func(int p)
+{
+ int d=5;
+ d+=p++;
+ printf(&quot;%d&quot;,d);
+}" data-label="复制题干">复制题干</button>
+    </span>
+  </div>
+  
+  <pre class="stmt">以下程序正确的运行结果是________。
+#include &lt;stdio.h&gt; 
+void func(int p);
+int d=1;
+int main()
+{
+ int a=3;
+ func(a);
+ d+=a++;
+ printf(&quot;%d\n&quot;,d);
+ return 0;
+} 
+void func(int p)
+{
+ int d=5;
+ d+=p++;
+ printf(&quot;%d&quot;,d);
+}</pre>
+  <ul class="opts"><li class="opt"><i>A</i><span>84</span></li><li class="opt"><i>B</i><span>99</span></li><li class="opt"><i>C</i><span>95</span></li><li class="opt"><i>D</i><span>44</span></li></ul>
+</article><article class="card" id="q-yt-mc39-10">
+  <div class="cardhd">
+    <a class="qno" href="#q-yt-mc39-10">Q10</a>
+    <span class="pts">2.5 分</span>
+    <span class="ans">答案 <b>C</b></span><span class="sc ok">✓ 2.5/2.5</span>
+    <span class="acts">
+      <button class="cp" data-copy="C" data-label="复制答案">复制答案</button>
+      <button class="cp ghost" data-copy="若有如下程序段，其中s、a、b、c均已定义为整型变量，且a、c均已赋值（c大于1）
+s=a; 
+for(b=1;b&lt;=c;b++) 
+s=s+1;
+则与上述程序段功能等价的赋值语句是________。" data-label="复制题干">复制题干</button>
+    </span>
+  </div>
+  
+  <pre class="stmt">若有如下程序段，其中s、a、b、c均已定义为整型变量，且a、c均已赋值（c大于1）
+s=a; 
+for(b=1;b&lt;=c;b++) 
+s=s+1;
+则与上述程序段功能等价的赋值语句是________。</pre>
+  <ul class="opts"><li class="opt"><i>A</i><span>s=a+b;</span></li><li class="opt"><i>B</i><span>s=s+c;</span></li><li class="opt"><i>C</i><span>s=a+c;</span></li><li class="opt"><i>D</i><span>s=b+c;</span></li></ul>
+</article><article class="card" id="q-yt-mc39-11">
+  <div class="cardhd">
+    <a class="qno" href="#q-yt-mc39-11">Q11</a>
+    <span class="pts">2.5 分</span>
+    <span class="ans">答案 <b>A</b></span><span class="sc ok">✓ 2.5/2.5</span>
+    <span class="acts">
+      <button class="cp" data-copy="A" data-label="复制答案">复制答案</button>
+      <button class="cp ghost" data-copy="已有以下数组定义和f函数调用语句,则在函数的说明中,对形参数组array的正确定义方式为____。
+ int a[3][4];
+ f(a);" data-label="复制题干">复制题干</button>
+    </span>
+  </div>
+  
+  <pre class="stmt">已有以下数组定义和f函数调用语句,则在函数的说明中,对形参数组array的正确定义方式为____。
+ int a[3][4];
+ f(a);</pre>
+  <ul class="opts"><li class="opt"><i>A</i><span>f(int array[][4])</span></li><li class="opt"><i>B</i><span>f(int array[3][])</span></li><li class="opt"><i>C</i><span>f(int array[][6])</span></li><li class="opt"><i>D</i><span>f(int array[2][5])</span></li></ul>
+</article><article class="card" id="q-yt-mc39-12">
+  <div class="cardhd">
+    <a class="qno" href="#q-yt-mc39-12">Q12</a>
+    <span class="pts">2.5 分</span>
+    <span class="ans">答案 <b>B</b></span><span class="sc ok">✓ 2.5/2.5</span>
+    <span class="acts">
+      <button class="cp" data-copy="B" data-label="复制答案">复制答案</button>
+      <button class="cp ghost" data-copy="以下不正确的叙述是____。" data-label="复制题干">复制题干</button>
+    </span>
+  </div>
+  
+  <pre class="stmt">以下不正确的叙述是____。</pre>
+  <ul class="opts"><li class="opt"><i>A</i><span>在C程序中,逗号运算符的优先级最低</span></li><li class="opt"><i>B</i><span>当从键盘输入数据时,对于整型变量只能输入整型数值,对于浮点型变量只能输入浮点型数值。</span></li><li class="opt"><i>C</i><span>若a和b类型相同,在计算了赋值表达式a=b后b中的值将放入a中,而b中的值不变。</span></li><li class="opt"><i>D</i><span>在C程序中,APH和aph是两个不同的变量</span></li></ul>
+</article><article class="card" id="q-yt-mc39-13">
+  <div class="cardhd">
+    <a class="qno" href="#q-yt-mc39-13">Q13</a>
+    <span class="pts">2.5 分</span>
+    <span class="ans">答案 <b>C</b></span><span class="sc ok">✓ 2.5/2.5</span>
+    <span class="acts">
+      <button class="cp" data-copy="C" data-label="复制答案">复制答案</button>
+      <button class="cp ghost" data-copy="以下不正确的说法是:C语言规定____。" data-label="复制题干">复制题干</button>
+    </span>
+  </div>
+  
+  <pre class="stmt">以下不正确的说法是:C语言规定____。</pre>
+  <ul class="opts"><li class="opt"><i>A</i><span>实参可以是常量、变量或表达式</span></li><li class="opt"><i>B</i><span>实参可以为任意类型,只要与形参类型兼容即可</span></li><li class="opt"><i>C</i><span>形参可以是常量、变量或表达式</span></li><li class="opt"><i>D</i><span>形参应与其对应的实参类型一致</span></li></ul>
+</article><article class="card" id="q-yt-mc39-14">
+  <div class="cardhd">
+    <a class="qno" href="#q-yt-mc39-14">Q14</a>
+    <span class="pts">2.5 分</span>
+    <span class="ans">答案 <b>B</b></span><span class="sc ok">✓ 2.5/2.5</span>
+    <span class="acts">
+      <button class="cp" data-copy="B" data-label="复制答案">复制答案</button>
+      <button class="cp ghost" data-copy="以下不正确的说法是____。" data-label="复制题干">复制题干</button>
+    </span>
+  </div>
+  
+  <pre class="stmt">以下不正确的说法是____。</pre>
+  <ul class="opts"><li class="opt"><i>A</i><span>在不同函数中可以使用相同名字的变量</span></li><li class="opt"><i>B</i><span>在函数内的复合语句中定义的变量在本函数范围内有效</span></li><li class="opt"><i>C</i><span>在函数内定义的变量只在本函数范围内有效</span></li><li class="opt"><i>D</i><span>形式参数是局部变量</span></li></ul>
+</article><article class="card" id="q-yt-mc39-15">
+  <div class="cardhd">
+    <a class="qno" href="#q-yt-mc39-15">Q15</a>
+    <span class="pts">2.5 分</span>
+    <span class="ans">答案 <b>A</b></span><span class="sc ok">✓ 2.5/2.5</span>
+    <span class="acts">
+      <button class="cp" data-copy="A" data-label="复制答案">复制答案</button>
+      <button class="cp ghost" data-copy="以下叙述中正确的是____。" data-label="复制题干">复制题干</button>
+    </span>
+  </div>
+  
+  <pre class="stmt">以下叙述中正确的是____。</pre>
+  <ul class="opts"><li class="opt"><i>A</i><span>局部变量说明为static存储类型,其生存期将得到延长</span></li><li class="opt"><i>B</i><span>形参可以使用的存储类型说明符与局部变量完全相同</span></li><li class="opt"><i>C</i><span>全局变量说明为static存储类型,其作用域将被扩大</span></li><li class="opt"><i>D</i><span>任何存储类型的变量在未赋初值时,其值都是不确定的</span></li></ul>
+</article><article class="card" id="q-yt-mc39-16">
+  <div class="cardhd">
+    <a class="qno" href="#q-yt-mc39-16">Q16</a>
+    <span class="pts">2.5 分</span>
+    <span class="ans">答案 <b>D</b></span><span class="sc ok">✓ 2.5/2.5</span>
+    <span class="acts">
+      <button class="cp" data-copy="D" data-label="复制答案">复制答案</button>
+      <button class="cp ghost" data-copy="C语言规定,函数返回值类型是由____。" data-label="复制题干">复制题干</button>
+    </span>
+  </div>
+  
+  <pre class="stmt">C语言规定,函数返回值类型是由____。</pre>
+  <ul class="opts"><li class="opt"><i>A</i><span>return语句中的表达式类型决定</span></li><li class="opt"><i>B</i><span>调用该函数时的主调函数类型决定</span></li><li class="opt"><i>C</i><span>调用该函数时系统临时决定</span></li><li class="opt"><i>D</i><span>定义函数时指定的函数类型决定</span></li></ul>
+</article><article class="card" id="q-yt-mc39-17">
+  <div class="cardhd">
+    <a class="qno" href="#q-yt-mc39-17">Q17</a>
+    <span class="pts">2.5 分</span>
+    <span class="ans">答案 <b>A</b></span><span class="sc ok">✓ 2.5/2.5</span>
+    <span class="acts">
+      <button class="cp" data-copy="A" data-label="复制答案">复制答案</button>
+      <button class="cp ghost" data-copy="关于函数参数,说法正确的是____。" data-label="复制题干">复制题干</button>
+    </span>
+  </div>
+  
+  <pre class="stmt">关于函数参数,说法正确的是____。</pre>
+  <ul class="opts"><li class="opt"><i>A</i><span>实参与其对应的形参各自占用独立的内存单元</span></li><li class="opt"><i>B</i><span>实参与其对应的实参共同占用一个内存单元</span></li><li class="opt"><i>C</i><span>只有实参和形参同名时才占用一个内存单元</span></li><li class="opt"><i>D</i><span>形参是虚拟的,不占用内存单元</span></li></ul>
+</article><article class="card" id="q-yt-mc39-18">
+  <div class="cardhd">
+    <a class="qno" href="#q-yt-mc39-18">Q18</a>
+    <span class="pts">2.5 分</span>
+    <span class="ans">答案 <b>C</b></span><span class="sc ok">✓ 2.5/2.5</span>
+    <span class="acts">
+      <button class="cp" data-copy="C" data-label="复制答案">复制答案</button>
+      <button class="cp ghost" data-copy="C语言规定:简单变量做实参时,它和对应形参之间的数据传递方式是____。" data-label="复制题干">复制题干</button>
+    </span>
+  </div>
+  
+  <pre class="stmt">C语言规定:简单变量做实参时,它和对应形参之间的数据传递方式是____。</pre>
+  <ul class="opts"><li class="opt"><i>A</i><span>地址传递</span></li><li class="opt"><i>B</i><span>由实参传给形参,再由形参传回给实参</span></li><li class="opt"><i>C</i><span>单向值传递</span></li><li class="opt"><i>D</i><span>由用户指定传递方式</span></li></ul>
+</article><article class="card" id="q-yt-mc39-19">
+  <div class="cardhd">
+    <a class="qno" href="#q-yt-mc39-19">Q19</a>
+    <span class="pts">2.5 分</span>
+    <span class="ans">答案 <b>A</b></span><span class="sc ok">✓ 2.5/2.5</span>
+    <span class="acts">
+      <button class="cp" data-copy="A" data-label="复制答案">复制答案</button>
+      <button class="cp ghost" data-copy="以下对二维数组a的正确说明是____。" data-label="复制题干">复制题干</button>
+    </span>
+  </div>
+  
+  <pre class="stmt">以下对二维数组a的正确说明是____。</pre>
+  <ul class="opts"><li class="opt"><i>A</i><span>double a[1][4];</span></li><li class="opt"><i>B</i><span>float a(3,4);</span></li><li class="opt"><i>C</i><span>int a[3][];</span></li><li class="opt"><i>D</i><span>float a(3)(4);</span></li></ul>
+</article><article class="card" id="q-yt-mc39-20">
+  <div class="cardhd">
+    <a class="qno" href="#q-yt-mc39-20">Q20</a>
+    <span class="pts">2.5 分</span>
+    <span class="ans">答案 <b>C</b></span><span class="sc ok">✓ 2.5/2.5</span>
+    <span class="acts">
+      <button class="cp" data-copy="C" data-label="复制答案">复制答案</button>
+      <button class="cp ghost" data-copy="以下能对二维数组a进行初始化的语句是____。" data-label="复制题干">复制题干</button>
+    </span>
+  </div>
+  
+  <pre class="stmt">以下能对二维数组a进行初始化的语句是____。</pre>
+  <ul class="opts"><li class="opt"><i>A</i><span>int a[2][]={{1,0,1},{5,2,3}}</span></li><li class="opt"><i>B</i><span>int a[2][4]={{1,2,3},{4,5},{6}}</span></li><li class="opt"><i>C</i><span>int a[][3]={{1,2,3},{4,5,6}}</span></li><li class="opt"><i>D</i><span>int a[][3]={{1,0,1},{},{1,1}}</span></li></ul>
+</article><article class="card" id="q-yt-mc39-21">
+  <div class="cardhd">
+    <a class="qno" href="#q-yt-mc39-21">Q21</a>
+    <span class="pts">2.5 分</span>
+    <span class="ans">答案 <b>B</b></span><span class="sc ok">✓ 2.5/2.5</span>
+    <span class="acts">
+      <button class="cp" data-copy="B" data-label="复制答案">复制答案</button>
+      <button class="cp ghost" data-copy="求1+2+3+...+n的值，则下面程序空白处应该填的是________。
+int sum(int a,int n)
+{
+ if(n==a)
+ return a;
+ return a+sum(______);
+}" data-label="复制题干">复制题干</button>
+    </span>
+  </div>
+  <div class="hint">平台键为 <b>B</b>（<code>a+1,n</code>）：<code>sum</code> 求 a + (a+1) + … + n，递归步是 <code>a + sum(a+1, n)</code>；选 D（<code>a+1,n+1</code>）会让 a 与 n 同步增长，永远碰不到终止条件。</div>
+  <pre class="stmt">求1+2+3+...+n的值，则下面程序空白处应该填的是________。
+int sum(int a,int n)
+{
+ if(n==a)
+ return a;
+ return a+sum(______);
+}</pre>
+  <ul class="opts"><li class="opt"><i>A</i><span>a,n</span></li><li class="opt"><i>B</i><span>a+1,n</span></li><li class="opt"><i>C</i><span>a,n+1</span></li><li class="opt"><i>D</i><span>a+1,n+1</span></li></ul>
+</article><article class="card" id="q-yt-mc39-22">
+  <div class="cardhd">
+    <a class="qno" href="#q-yt-mc39-22">Q22</a>
+    <span class="pts">2.5 分</span>
+    <span class="ans">答案 <b>B</b></span><span class="sc ok">✓ 2.5/2.5</span>
+    <span class="acts">
+      <button class="cp" data-copy="B" data-label="复制答案">复制答案</button>
+      <button class="cp ghost" data-copy="以下程序的输出结果是________。
+#include &lt;stdio.h&gt;
+int f(int n);
+int main()
+{
+ int i,j=0;
+ for(i=1;i&lt;3;i++)
+ j+=f(i);
+ printf(&quot;%d\n&quot;,j);
+ return 0;
+}
+int f(int n)
+{
+ if(n==1)
+ return 1;
+ else
+ return f(n-1)+1;
+}" data-label="复制题干">复制题干</button>
+    </span>
+  </div>
+  
+  <pre class="stmt">以下程序的输出结果是________。
+#include &lt;stdio.h&gt;
+int f(int n);
+int main()
+{
+ int i,j=0;
+ for(i=1;i&lt;3;i++)
+ j+=f(i);
+ printf(&quot;%d\n&quot;,j);
+ return 0;
+}
+int f(int n)
+{
+ if(n==1)
+ return 1;
+ else
+ return f(n-1)+1;
+}</pre>
+  <ul class="opts"><li class="opt"><i>A</i><span>4</span></li><li class="opt"><i>B</i><span>3</span></li><li class="opt"><i>C</i><span>2</span></li><li class="opt"><i>D</i><span>1</span></li></ul>
+</article><article class="card" id="q-yt-mc39-23">
+  <div class="cardhd">
+    <a class="qno" href="#q-yt-mc39-23">Q23</a>
+    <span class="pts">2.5 分</span>
+    <span class="ans">答案 <b>A</b></span><span class="sc ok">✓ 2.5/2.5</span>
+    <span class="acts">
+      <button class="cp" data-copy="A" data-label="复制答案">复制答案</button>
+      <button class="cp ghost" data-copy="以下程序正确的运行结果是______。
+#include &lt;stdio.h&gt; 
+int func(int a,int b);
+int main()
+{
+ int k=4,m=1,p;
+ p=func(k,m);
+ printf(&quot;%d,&quot;,p);
+ p=func(k,m);
+ printf(&quot;%d\n&quot;,p);
+ return 0;
+} 
+int func(int a,int b)
+{
+ static int m=0,i=2;
+ i+=m+1;
+ m=i+a+b;
+ return m;
+}" data-label="复制题干">复制题干</button>
+    </span>
+  </div>
+  
+  <pre class="stmt">以下程序正确的运行结果是______。
+#include &lt;stdio.h&gt; 
+int func(int a,int b);
+int main()
+{
+ int k=4,m=1,p;
+ p=func(k,m);
+ printf(&quot;%d,&quot;,p);
+ p=func(k,m);
+ printf(&quot;%d\n&quot;,p);
+ return 0;
+} 
+int func(int a,int b)
+{
+ static int m=0,i=2;
+ i+=m+1;
+ m=i+a+b;
+ return m;
+}</pre>
+  <ul class="opts"><li class="opt"><i>A</i><span>8,17</span></li><li class="opt"><i>B</i><span>8,16</span></li><li class="opt"><i>C</i><span>8,20</span></li><li class="opt"><i>D</i><span>8,8</span></li></ul>
+</article><article class="card" id="q-yt-mc39-24">
+  <div class="cardhd">
+    <a class="qno" href="#q-yt-mc39-24">Q24</a>
+    <span class="pts">2.5 分</span>
+    <span class="ans">答案 <b>D</b></span><span class="sc ok">✓ 2.5/2.5</span>
+    <span class="acts">
+      <button class="cp" data-copy="D" data-label="复制答案">复制答案</button>
+      <button class="cp ghost" data-copy="在使用一维数组名做函数实参,则以下正确的说法是____。" data-label="复制题干">复制题干</button>
+    </span>
+  </div>
+  
+  <pre class="stmt">在使用一维数组名做函数实参,则以下正确的说法是____。</pre>
+  <ul class="opts"><li class="opt"><i>A</i><span>实参数组名与形参数组名必须一致</span></li><li class="opt"><i>B</i><span>实参数组类型与形参数组类型可以不匹配</span></li><li class="opt"><i>C</i><span>在被调函数中,需要考虑形参数组的大小</span></li><li class="opt"><i>D</i><span>必须在主调函数中说明此数组的大小</span></li></ul>
+</article><article class="card" id="q-yt-mc39-25">
+  <div class="cardhd">
+    <a class="qno" href="#q-yt-mc39-25">Q25</a>
+    <span class="pts">2.5 分</span>
+    <span class="ans">答案 <b>D</b></span><span class="sc ok">✓ 2.5/2.5</span>
+    <span class="acts">
+      <button class="cp" data-copy="D" data-label="复制答案">复制答案</button>
+      <button class="cp ghost" data-copy="若用数组名做为函数调用的实参,传递给形参的是____。" data-label="复制题干">复制题干</button>
+    </span>
+  </div>
+  
+  <pre class="stmt">若用数组名做为函数调用的实参,传递给形参的是____。</pre>
+  <ul class="opts"><li class="opt"><i>A</i><span>数组元素的个数</span></li><li class="opt"><i>B</i><span>数组第一个元素的值</span></li><li class="opt"><i>C</i><span>数组中全部元素的值</span></li><li class="opt"><i>D</i><span>数组的首地址</span></li></ul>
+</article><article class="card" id="q-yt-mc39-26">
+  <div class="cardhd">
+    <a class="qno" href="#q-yt-mc39-26">Q26</a>
+    <span class="pts">2.5 分</span>
+    <span class="ans">答案 <b>D</b></span><span class="sc ok">✓ 2.5/2.5</span>
+    <span class="acts">
+      <button class="cp" data-copy="D" data-label="复制答案">复制答案</button>
+      <button class="cp ghost" data-copy="在C语言中,形参的缺省存储类是____。" data-label="复制题干">复制题干</button>
+    </span>
+  </div>
+  
+  <pre class="stmt">在C语言中,形参的缺省存储类是____。</pre>
+  <ul class="opts"><li class="opt"><i>A</i><span>Extern</span></li><li class="opt"><i>B</i><span>Register</span></li><li class="opt"><i>C</i><span>Static</span></li><li class="opt"><i>D</i><span>auto</span></li></ul>
+</article><article class="card" id="q-yt-mc39-27">
+  <div class="cardhd">
+    <a class="qno" href="#q-yt-mc39-27">Q27</a>
+    <span class="pts">2.5 分</span>
+    <span class="ans">答案 <b>D</b></span><span class="sc ok">✓ 2.5/2.5</span>
+    <span class="acts">
+      <button class="cp" data-copy="D" data-label="复制答案">复制答案</button>
+      <button class="cp ghost" data-copy="若已定义的函数有返回值,则以下关于该函数调用的叙述中错误的是____。" data-label="复制题干">复制题干</button>
+    </span>
+  </div>
+  
+  <pre class="stmt">若已定义的函数有返回值,则以下关于该函数调用的叙述中错误的是____。</pre>
+  <ul class="opts"><li class="opt"><i>A</i><span>函数调用可以作为独立的语句存在</span></li><li class="opt"><i>B</i><span>函数调用可以作为一个函数的实参</span></li><li class="opt"><i>C</i><span>函数调用可以出现在表达式中</span></li><li class="opt"><i>D</i><span>函数调用可以作为一个函数的形参</span></li></ul>
+</article><article class="card" id="q-yt-mc39-28">
+  <div class="cardhd">
+    <a class="qno" href="#q-yt-mc39-28">Q28</a>
+    <span class="pts">2.5 分</span>
+    <span class="ans">答案 <b>B</b></span><span class="sc ok">✓ 2.5/2.5</span>
+    <span class="acts">
+      <button class="cp" data-copy="B" data-label="复制答案">复制答案</button>
+      <button class="cp ghost" data-copy="以下说法正确说的是____。" data-label="复制题干">复制题干</button>
+    </span>
+  </div>
+  
+  <pre class="stmt">以下说法正确说的是____。</pre>
+  <ul class="opts"><li class="opt"><i>A</i><span>函数的定义可以嵌套,但函数的调用不可以嵌套</span></li><li class="opt"><i>B</i><span>函数的定义不可以嵌套,但函数的调用可嵌套</span></li><li class="opt"><i>C</i><span>函数的定义和调用均不可以嵌套</span></li><li class="opt"><i>D</i><span>函数的定义和调用均可以嵌套</span></li></ul>
+</article><article class="card" id="q-yt-mc39-29">
+  <div class="cardhd">
+    <a class="qno" href="#q-yt-mc39-29">Q29</a>
+    <span class="pts">2.5 分</span>
+    <span class="ans">答案 <b>D</b></span><span class="sc ok">✓ 2.5/2.5</span>
+    <span class="acts">
+      <button class="cp" data-copy="D" data-label="复制答案">复制答案</button>
+      <button class="cp ghost" data-copy="以下关于函数叙述中,错误的是____。" data-label="复制题干">复制题干</button>
+    </span>
+  </div>
+  
+  <pre class="stmt">以下关于函数叙述中,错误的是____。</pre>
+  <ul class="opts"><li class="opt"><i>A</i><span>函数被调用时,系统将为形参分配内存单元</span></li><li class="opt"><i>B</i><span>实参与形参的个数应相等,且实参与形参的类型必须对应一致</span></li><li class="opt"><i>C</i><span>当形参是变量时,实参可以是常量、变量或表达式</span></li><li class="opt"><i>D</i><span>形参可以是常量、变量或表达式</span></li></ul>
+</article><article class="card" id="q-yt-mc39-30">
+  <div class="cardhd">
+    <a class="qno" href="#q-yt-mc39-30">Q30</a>
+    <span class="pts">2.5 分</span>
+    <span class="ans">答案 <b>C</b></span><span class="sc ok">✓ 2.5/2.5</span>
+    <span class="acts">
+      <button class="cp" data-copy="C" data-label="复制答案">复制答案</button>
+      <button class="cp ghost" data-copy="若在C语言中未说明函数的类型，则系统默认该函数的数据类型是________。【注：此规则称为未显式声明返回类型的函数，但C99后此规则不在适用，函数必须显式声明返回值类型】" data-label="复制题干">复制题干</button>
+    </span>
+  </div>
+  
+  <pre class="stmt">若在C语言中未说明函数的类型，则系统默认该函数的数据类型是________。【注：此规则称为未显式声明返回类型的函数，但C99后此规则不在适用，函数必须显式声明返回值类型】</pre>
+  <ul class="opts"><li class="opt"><i>A</i><span>float</span></li><li class="opt"><i>B</i><span>long</span></li><li class="opt"><i>C</i><span>int</span></li><li class="opt"><i>D</i><span>double</span></li></ul>
+</article><article class="card" id="q-yt-mc39-31">
+  <div class="cardhd">
+    <a class="qno" href="#q-yt-mc39-31">Q31</a>
+    <span class="pts">2.5 分</span>
+    <span class="ans">答案 <b>A</b></span><span class="sc ok">✓ 2.5/2.5</span>
+    <span class="acts">
+      <button class="cp" data-copy="A" data-label="复制答案">复制答案</button>
+      <button class="cp ghost" data-copy="有以下函数定义：
+void fun(int n, double x) { …… }
+若以下选项中的变量都已正确定义并赋值，则对函数fun的正确调用语句是______。" data-label="复制题干">复制题干</button>
+    </span>
+  </div>
+  
+  <pre class="stmt">有以下函数定义：
+void fun(int n, double x) { …… }
+若以下选项中的变量都已正确定义并赋值，则对函数fun的正确调用语句是______。</pre>
+  <ul class="opts"><li class="opt"><i>A</i><span>fun(x,n);</span></li><li class="opt"><i>B</i><span>k=fun(10,12.5);</span></li><li class="opt"><i>C</i><span>fun(int y,double m);</span></li><li class="opt"><i>D</i><span>void fun(n,x);</span></li></ul>
+</article><article class="card" id="q-yt-mc39-32">
+  <div class="cardhd">
+    <a class="qno" href="#q-yt-mc39-32">Q32</a>
+    <span class="pts">2.5 分</span>
+    <span class="ans">答案 <b>A</b></span><span class="sc ok">✓ 2.5/2.5</span>
+    <span class="acts">
+      <button class="cp" data-copy="A" data-label="复制答案">复制答案</button>
+      <button class="cp ghost" data-copy="有以下程序
+int f1(int x,int y)
+{ 
+return x&gt;y?x:y; 
+} 
+int f2(int x,int y)
+{ 
+return x&gt;y?y:x; 
+}
+int main()
+{ 
+int a=4,b=3,c=5,d,e,f;
+ d=f1(a,b);
+d=f1(d,c);
+ e=f2(a,b); 
+e=f2(e,c);
+ f=a+b+c-d-e;
+ printf(&quot;%d,%d,%d\n&quot;,d,f,e);
+ return 0;
+}
+执行后输出结果是________。" data-label="复制题干">复制题干</button>
+    </span>
+  </div>
+  
+  <pre class="stmt">有以下程序
+int f1(int x,int y)
+{ 
+return x&gt;y?x:y; 
+} 
+int f2(int x,int y)
+{ 
+return x&gt;y?y:x; 
+}
+int main()
+{ 
+int a=4,b=3,c=5,d,e,f;
+ d=f1(a,b);
+d=f1(d,c);
+ e=f2(a,b); 
+e=f2(e,c);
+ f=a+b+c-d-e;
+ printf(&quot;%d,%d,%d\n&quot;,d,f,e);
+ return 0;
+}
+执行后输出结果是________。</pre>
+  <ul class="opts"><li class="opt"><i>A</i><span>5,4,3</span></li><li class="opt"><i>B</i><span>5,3,4</span></li><li class="opt"><i>C</i><span>3,4,5</span></li><li class="opt"><i>D</i><span>3,5,4</span></li></ul>
+</article><article class="card" id="q-yt-mc39-33">
+  <div class="cardhd">
+    <a class="qno" href="#q-yt-mc39-33">Q33</a>
+    <span class="pts">2.5 分</span>
+    <span class="ans">答案 <b>B</b></span><span class="sc ok">✓ 2.5/2.5</span>
+    <span class="acts">
+      <button class="cp" data-copy="B" data-label="复制答案">复制答案</button>
+      <button class="cp ghost" data-copy="下面程序段____。
+for(t=1;t&lt;=100;t++)
+{ 
+scanf(&quot;%d&quot;,&amp;x);
+ if(x&lt;0) 
+continue;
+ printf(&quot;%3d&quot;,t);
+}" data-label="复制题干">复制题干</button>
+    </span>
+  </div>
+  
+  <pre class="stmt">下面程序段____。
+for(t=1;t&lt;=100;t++)
+{ 
+scanf(&quot;%d&quot;,&amp;x);
+ if(x&lt;0) 
+continue;
+ printf(&quot;%3d&quot;,t);
+}</pre>
+  <ul class="opts"><li class="opt"><i>A</i><span>当x&lt;0时整个循环结束</span></li><li class="opt"><i>B</i><span>最多允许输出100个非负整数</span></li><li class="opt"><i>C</i><span>printf 函数永远也不执行</span></li><li class="opt"><i>D</i><span>x&gt;=0时什么也不输出</span></li></ul>
+</article><article class="card" id="q-yt-mc39-34">
+  <div class="cardhd">
+    <a class="qno" href="#q-yt-mc39-34">Q34</a>
+    <span class="pts">2.5 分</span>
+    <span class="ans">答案 <b>C</b></span><span class="sc ok">✓ 2.5/2.5</span>
+    <span class="acts">
+      <button class="cp" data-copy="C" data-label="复制答案">复制答案</button>
+      <button class="cp ghost" data-copy="以下叙述中正确的是____。" data-label="复制题干">复制题干</button>
+    </span>
+  </div>
+  
+  <pre class="stmt">以下叙述中正确的是____。</pre>
+  <ul class="opts"><li class="opt"><i>A</i><span>构成C程序的基本单位是函数,所有函数名都可以由用户命名</span></li><li class="opt"><i>B</i><span>花括号&quot;{&quot;和&quot;}&quot;只能作为函数体的定界符</span></li><li class="opt"><i>C</i><span>C程序中注释部分可以出现在函数中任意合适的地方</span></li><li class="opt"><i>D</i><span>分号是C语句之间的分隔符,不是语句的一部分</span></li></ul>
+</article><article class="card" id="q-yt-mc39-35">
+  <div class="cardhd">
+    <a class="qno" href="#q-yt-mc39-35">Q35</a>
+    <span class="pts">3 分</span>
+    <span class="ans">答案 <b>D</b></span><span class="sc ok">✓ 3/3</span>
+    <span class="acts">
+      <button class="cp" data-copy="D" data-label="复制答案">复制答案</button>
+      <button class="cp ghost" data-copy="以下正确的函数声明形式是____。" data-label="复制题干">复制题干</button>
+    </span>
+  </div>
+  
+  <pre class="stmt">以下正确的函数声明形式是____。</pre>
+  <ul class="opts"><li class="opt"><i>A</i><span>double fun(int x,y);</span></li><li class="opt"><i>B</i><span>double fun(int x;int y);</span></li><li class="opt"><i>C</i><span>double fun(int x,int y)</span></li><li class="opt"><i>D</i><span>double fun(int x,int y);</span></li></ul>
+</article><article class="card" id="q-yt-mc39-36">
+  <div class="cardhd">
+    <a class="qno" href="#q-yt-mc39-36">Q36</a>
+    <span class="pts">3 分</span>
+    <span class="ans">答案 <b>B</b></span><span class="sc ok">✓ 3/3</span>
+    <span class="acts">
+      <button class="cp" data-copy="B" data-label="复制答案">复制答案</button>
+      <button class="cp ghost" data-copy="若调用一个函数,且此函数中没有return语句,则正确的说法是____。" data-label="复制题干">复制题干</button>
+    </span>
+  </div>
+  
+  <pre class="stmt">若调用一个函数,且此函数中没有return语句,则正确的说法是____。</pre>
+  <ul class="opts"><li class="opt"><i>A</i><span>没有返回值</span></li><li class="opt"><i>B</i><span>返回一个不确定的值</span></li><li class="opt"><i>C</i><span>能返回一个用户所希望的函数值</span></li><li class="opt"><i>D</i><span>返回若干个系统默认值</span></li></ul>
+</article><article class="card" id="q-yt-mc39-37">
+  <div class="cardhd">
+    <a class="qno" href="#q-yt-mc39-37">Q37</a>
+    <span class="pts">3 分</span>
+    <span class="ans">答案 <b>B</b></span><span class="sc ok">✓ 3/3</span>
+    <span class="acts">
+      <button class="cp" data-copy="B" data-label="复制答案">复制答案</button>
+      <button class="cp ghost" data-copy="以下关于函数的叙述中不正确的是____。" data-label="复制题干">复制题干</button>
+    </span>
+  </div>
+  
+  <pre class="stmt">以下关于函数的叙述中不正确的是____。</pre>
+  <ul class="opts"><li class="opt"><i>A</i><span>C程序是函数的集合,包括标准库函数和用户自定义函数</span></li><li class="opt"><i>B</i><span>在C语言程序中,被调用的函数必须在main函数中定义</span></li><li class="opt"><i>C</i><span>在C语言程序中,函数的定义不能嵌套</span></li><li class="opt"><i>D</i><span>在C语言程序中,函数的调用可以嵌套</span></li></ul>
+</article><article class="card" id="q-yt-mc39-38">
+  <div class="cardhd">
+    <a class="qno" href="#q-yt-mc39-38">Q38</a>
+    <span class="pts">3 分</span>
+    <span class="ans">答案 <b>C</b></span><span class="sc ok">✓ 3/3</span>
+    <span class="acts">
+      <button class="cp" data-copy="C" data-label="复制答案">复制答案</button>
+      <button class="cp ghost" data-copy="以下关于函数的叙述中正确的是 ____。" data-label="复制题干">复制题干</button>
+    </span>
+  </div>
+  
+  <pre class="stmt">以下关于函数的叙述中正确的是 ____。</pre>
+  <ul class="opts"><li class="opt"><i>A</i><span>C语言程序将从源程序中第一个函数开始执行</span></li><li class="opt"><i>B</i><span>可以在程序中由用户指定任意一个函数作为主函数,程序将从此开始执行</span></li><li class="opt"><i>C</i><span>C语言规定必须用main作为主函数名,程序从此开始执行,在此结束</span></li><li class="opt"><i>D</i><span>main可作为用户标识符,用以定义任意一个函数</span></li></ul>
+</article><article class="card" id="q-yt-mc39-39">
+  <div class="cardhd">
+    <a class="qno" href="#q-yt-mc39-39">Q39</a>
+    <span class="pts">3 分</span>
+    <span class="ans">答案 <b>B</b></span><span class="sc ok">✓ 3/3</span>
+    <span class="acts">
+      <button class="cp" data-copy="B" data-label="复制答案">复制答案</button>
+      <button class="cp ghost" data-copy="一个完整的C源程序是____。" data-label="复制题干">复制题干</button>
+    </span>
+  </div>
+  
+  <pre class="stmt">一个完整的C源程序是____。</pre>
+  <ul class="opts"><li class="opt"><i>A</i><span>要由一个主函数或一个以上的非主函数构成</span></li><li class="opt"><i>B</i><span>由一个且仅有一个主函数和零个以上的非主函数构成</span></li><li class="opt"><i>C</i><span>要由一个主函数和一个以上的非主函数构成</span></li><li class="opt"><i>D</i><span>由一个且只有一个主函数或多个非主函数构成</span></li></ul>
+</article>
+</section><section class="sec" id="yt-fb23">
+  <div class="sechd">
+    <h2>第6章 填空题<small>23 题 · 4/4.5 分 · 已提交 91.5/100</small></h2>
+    <span class="badge">21/23 对</span>
+    <a class="top" href="#top">↑ 顶部</a>
+  </div>
+  <p class="note">Q3（猴子吃桃）与 Q21（main）两次机会用尽后判错，其余全对。</p>
+  <article class="card" id="q-yt-fb23-1">
+  <div class="cardhd">
+    <a class="qno" href="#q-yt-fb23-1">Q1</a>
+    <span class="pts">4 分</span>
+    <span class="ans">填空 <b>x,&amp;s</b></span><span class="sc ok">✓ 4/4</span>
+    <span class="acts">
+      <button class="cp" data-copy="x,&amp;s" data-label="复制答案">复制答案</button>
+      <button class="cp ghost" data-copy="以下程序中，函数sumColumM的功能是:求出M行N列二维数组每列元素中的最小值，并计算它们的和值。和值通过形参传回主函数输出。请填空。
+#define M 2
+#define N 4
+void sumColumMin(int a[M][N],int *sum)
+{ 
+int i,j,k,s=0;
+ for(i=0;i&lt;N;i++)
+　 { 
+k=0;
+　 for(j=1;j&lt;M;j++)
+　　 if(a[k]&gt;a[j]) k=j;
+　　 s+=a[k][i] *sum;
+　 }
+　 *sum=s;
+}
+int main()
+{ 
+int x[M][N]={3,2,5,1,4,1,8,3},s;
+ sumColumMin([填空1]);
+　 printf(&quot;%d\n&quot;,s);
+ return 0;
+}" data-label="复制题干">复制题干</button>
+    </span>
+  </div>
+  
+  <pre class="stmt">以下程序中，函数sumColumM的功能是:求出M行N列二维数组每列元素中的最小值，并计算它们的和值。和值通过形参传回主函数输出。请填空。
+#define M 2
+#define N 4
+void sumColumMin(int a[M][N],int *sum)
+{ 
+int i,j,k,s=0;
+ for(i=0;i&lt;N;i++)
+　 { 
+k=0;
+　 for(j=1;j&lt;M;j++)
+　　 if(a[k]&gt;a[j]) k=j;
+　　 s+=a[k][i] *sum;
+　 }
+　 *sum=s;
+}
+int main()
+{ 
+int x[M][N]={3,2,5,1,4,1,8,3},s;
+ sumColumMin([填空1]);
+　 printf(&quot;%d\n&quot;,s);
+ return 0;
+}</pre>
+</article><article class="card" id="q-yt-fb23-2">
+  <div class="cardhd">
+    <a class="qno" href="#q-yt-fb23-2">Q2</a>
+    <span class="pts">4 分</span>
+    <span class="ans">填空 <b>sum=0</b></span><span class="sc ok">✓ 4/4</span>
+    <span class="acts">
+      <button class="cp" data-copy="sum=0" data-label="复制答案">复制答案</button>
+      <button class="cp ghost" data-copy="已定义一个含有30个元素的数组s，函数fav1的功能是按顺序分别赋予各元素从2开始的偶数，函数fav2则按顺序每五个元素求一个平均值，并将该值存放在数组w中。请填空。
+#define SIZE 30
+ void fav1(float s[])
+ { 
+ int k,i;
+ for(k=2,i=0;i&lt;SIZE;i++)
+ { 
+ s[i]=k;
+ k+=2; 
+ }
+}
+void fav2(float s[],float w[])
+{ 
+ float sum;int k,i;
+ sum=0.0;
+ for(k=0,i=0;i&lt;SIZE;i++)
+ { 
+ sum+=s[i];
+ if((i+1)%5==0)
+ { 
+ w[k]=sum/5;
+ [填空1];
+ k++;
+ }
+ }
+}
+int main()
+{ 
+ float s[SIZE],w[SIZE/5],sum;int i,k;
+ fav1(s);
+ fav2(s,w);
+ return 0;
+}" data-label="复制题干">复制题干</button>
+    </span>
+  </div>
+  
+  <pre class="stmt">已定义一个含有30个元素的数组s，函数fav1的功能是按顺序分别赋予各元素从2开始的偶数，函数fav2则按顺序每五个元素求一个平均值，并将该值存放在数组w中。请填空。
+#define SIZE 30
+ void fav1(float s[])
+ { 
+ int k,i;
+ for(k=2,i=0;i&lt;SIZE;i++)
+ { 
+ s[i]=k;
+ k+=2; 
+ }
+}
+void fav2(float s[],float w[])
+{ 
+ float sum;int k,i;
+ sum=0.0;
+ for(k=0,i=0;i&lt;SIZE;i++)
+ { 
+ sum+=s[i];
+ if((i+1)%5==0)
+ { 
+ w[k]=sum/5;
+ [填空1];
+ k++;
+ }
+ }
+}
+int main()
+{ 
+ float s[SIZE],w[SIZE/5],sum;int i,k;
+ fav1(s);
+ fav2(s,w);
+ return 0;
+}</pre>
+</article><article class="card" id="q-yt-fb23-3">
+  <div class="cardhd">
+    <a class="qno" href="#q-yt-fb23-3">Q3</a>
+    <span class="pts">4 分</span>
+    <span class="ans">填空 <b>(begin+1)*2,times+1</b></span><span class="sc bad">✗ 0/4</span>
+    <span class="acts">
+      <button class="cp" data-copy="(begin+1)*2,times+1" data-label="复制答案">复制答案</button>
+      <button class="cp ghost" data-copy="小猴子第一天摘下若干桃子，当即吃掉了一半，又多吃了一个，第二天早上又将剩下的桃子吃了一半，又多吃了一个。以后每天早上吃前一天剩下的一半加另一个，到第十天早上猴子想再吃时发现，只剩下一个桃子了，问第一天猴子共摘了多少个桃子？针对此问题，请填空完成程序。
+int fruit(int begin,int times)
+{
+ if(times==10)
+ return begin;
+ return fruit([填空1]);
+}" data-label="复制题干">复制题干</button>
+    </span>
+  </div>
+  <div class="fixbox"><b>答案勘误</b>平台判 0 分。正确答案 <code>(begin+1)*2,times+1</code>（也接受 <code>2*(begin+1),times+1</code> 等等价写法）。猴子吃桃要<b>反着推</b>：第 t 天剩余 = (第 t+1 天剩余 + 1) × 2，所以每层递归要把 begin 变成 (begin+1)*2、times 加 1；当时填的 <code>begin/2-1,times+1</code> 是正向公式，方向反了。该题 2 次机会已用尽，无法再改。</div>
+  <pre class="stmt">小猴子第一天摘下若干桃子，当即吃掉了一半，又多吃了一个，第二天早上又将剩下的桃子吃了一半，又多吃了一个。以后每天早上吃前一天剩下的一半加另一个，到第十天早上猴子想再吃时发现，只剩下一个桃子了，问第一天猴子共摘了多少个桃子？针对此问题，请填空完成程序。
+int fruit(int begin,int times)
+{
+ if(times==10)
+ return begin;
+ return fruit([填空1]);
+}</pre>
+</article><article class="card" id="q-yt-fb23-4">
+  <div class="cardhd">
+    <a class="qno" href="#q-yt-fb23-4">Q4</a>
+    <span class="pts">4 分</span>
+    <span class="ans">填空 <b>5 4 3 2 1</b></span><span class="sc ok">✓ 4/4</span>
+    <span class="acts">
+      <button class="cp" data-copy="5 4 3 2 1" data-label="复制答案">复制答案</button>
+      <button class="cp ghost" data-copy="以下程序的输出结果是[填空1]。
+第一个源文件：
+void fun(int *s,int m,int n)
+{
+ int t;
+ while(m&lt;n)
+ {
+ t=s[m];
+ s[m]=s[n];
+ s[n]=t;
+ m++;
+ n--;
+ }
+}
+第二个源文件：
+#include&lt;stdio.h&gt;
+extern void fun(int *s,int m,int n);
+int main()
+{
+ int a[5]={1,2,3,4,5},k;
+ fun(a,0,4);
+ for(k=0;k&lt;5;k++)
+ printf(&quot;%d &quot;,a[k]);
+ return 0;
+}" data-label="复制题干">复制题干</button>
+    </span>
+  </div>
+  
+  <pre class="stmt">以下程序的输出结果是[填空1]。
+第一个源文件：
+void fun(int *s,int m,int n)
+{
+ int t;
+ while(m&lt;n)
+ {
+ t=s[m];
+ s[m]=s[n];
+ s[n]=t;
+ m++;
+ n--;
+ }
+}
+第二个源文件：
+#include&lt;stdio.h&gt;
+extern void fun(int *s,int m,int n);
+int main()
+{
+ int a[5]={1,2,3,4,5},k;
+ fun(a,0,4);
+ for(k=0;k&lt;5;k++)
+ printf(&quot;%d &quot;,a[k]);
+ return 0;
+}</pre>
+</article><article class="card" id="q-yt-fb23-5">
+  <div class="cardhd">
+    <a class="qno" href="#q-yt-fb23-5">Q5</a>
+    <span class="pts">4 分</span>
+    <span class="ans">填空 <b>x=55</b></span><span class="sc ok">✓ 4/4</span>
+    <span class="acts">
+      <button class="cp" data-copy="x=55" data-label="复制答案">复制答案</button>
+      <button class="cp ghost" data-copy="当键盘输入10，回车后，以下程序的输出结果是[填空1]。
+第一个源文件：
+int fun(int n)
+{
+ if(n==1)
+ return 1;
+ else
+ return(n+fun(n-1));
+}
+第二个源文件：
+#include&lt;stdio.h&gt;
+extern int fun(int n);
+int main()
+{
+ int x;
+ scanf(&quot;%d&quot;,&amp;x);
+ x=fun(x);
+ printf(&quot;x=%d\n&quot;,x);
+ return 0;
+}" data-label="复制题干">复制题干</button>
+    </span>
+  </div>
+  
+  <pre class="stmt">当键盘输入10，回车后，以下程序的输出结果是[填空1]。
+第一个源文件：
+int fun(int n)
+{
+ if(n==1)
+ return 1;
+ else
+ return(n+fun(n-1));
+}
+第二个源文件：
+#include&lt;stdio.h&gt;
+extern int fun(int n);
+int main()
+{
+ int x;
+ scanf(&quot;%d&quot;,&amp;x);
+ x=fun(x);
+ printf(&quot;x=%d\n&quot;,x);
+ return 0;
+}</pre>
+</article><article class="card" id="q-yt-fb23-6">
+  <div class="cardhd">
+    <a class="qno" href="#q-yt-fb23-6">Q6</a>
+    <span class="pts">4 分</span>
+    <span class="ans">填空 <b>外部函数</b></span><span class="sc ok">✓ 4/4</span>
+    <span class="acts">
+      <button class="cp" data-copy="外部函数" data-label="复制答案">复制答案</button>
+      <button class="cp ghost" data-copy="C语言[填空1]是一种可在自身所处的源文件及其他源文件中都能被调用的函数。" data-label="复制题干">复制题干</button>
+    </span>
+  </div>
+  
+  <pre class="stmt">C语言[填空1]是一种可在自身所处的源文件及其他源文件中都能被调用的函数。</pre>
+</article><article class="card" id="q-yt-fb23-7">
+  <div class="cardhd">
+    <a class="qno" href="#q-yt-fb23-7">Q7</a>
+    <span class="pts">4 分</span>
+    <span class="ans">填空 <b>extern</b></span><span class="sc ok">✓ 4/4</span>
+    <span class="acts">
+      <button class="cp" data-copy="extern" data-label="复制答案">复制答案</button>
+      <button class="cp ghost" data-copy="外部函数的存储类型符是[填空1]，它既可以在本编译单位中被调用，又可以在其他编译单位中被调用。" data-label="复制题干">复制题干</button>
+    </span>
+  </div>
+  
+  <pre class="stmt">外部函数的存储类型符是[填空1]，它既可以在本编译单位中被调用，又可以在其他编译单位中被调用。</pre>
+</article><article class="card" id="q-yt-fb23-8">
+  <div class="cardhd">
+    <a class="qno" href="#q-yt-fb23-8">Q8</a>
+    <span class="pts">4.5 分</span>
+    <span class="ans">填空 <b>a=3,b=5</b></span><span class="sc ok">✓ 4.5/4.5</span>
+    <span class="acts">
+      <button class="cp" data-copy="a=3,b=5" data-label="复制答案">复制答案</button>
+      <button class="cp ghost" data-copy="当键盘输入5，3回车后，以下程序的输出结果是[填空1]。
+#include &lt;stdio.h&gt;
+void swap();
+int a,b;
+int main()
+{
+ scanf(&quot;%d,%d&quot;,&amp;a,&amp;b);
+ swap();
+ printf(&quot;a=%d,b=%d\n&quot;,a,b);
+ return 0;
+}
+void swap()
+{
+ int t;
+ t=a;
+ a=b;
+ b=t;
+}" data-label="复制题干">复制题干</button>
+    </span>
+  </div>
+  
+  <pre class="stmt">当键盘输入5，3回车后，以下程序的输出结果是[填空1]。
+#include &lt;stdio.h&gt;
+void swap();
+int a,b;
+int main()
+{
+ scanf(&quot;%d,%d&quot;,&amp;a,&amp;b);
+ swap();
+ printf(&quot;a=%d,b=%d\n&quot;,a,b);
+ return 0;
+}
+void swap()
+{
+ int t;
+ t=a;
+ a=b;
+ b=t;
+}</pre>
+</article><article class="card" id="q-yt-fb23-9">
+  <div class="cardhd">
+    <a class="qno" href="#q-yt-fb23-9">Q9</a>
+    <span class="pts">4.5 分</span>
+    <span class="ans">填空 <b>r=12</b></span><span class="sc ok">✓ 4.5/4.5</span>
+    <span class="acts">
+      <button class="cp" data-copy="r=12" data-label="复制答案">复制答案</button>
+      <button class="cp ghost" data-copy="以下程序的输出结果是[填空1]。
+#include &lt;stdio.h&gt;
+int func(int a,int b);
+int main()
+{
+ int r,x=3,y=8,z=6;
+ r=func(func(x,y),2*z);
+ printf(&quot;r=%d\n&quot;,r);
+ return 0;
+}
+int func(int a,int b)
+{
+ if(a&gt;b)
+ return a;
+ else
+ return b;
+}" data-label="复制题干">复制题干</button>
+    </span>
+  </div>
+  
+  <pre class="stmt">以下程序的输出结果是[填空1]。
+#include &lt;stdio.h&gt;
+int func(int a,int b);
+int main()
+{
+ int r,x=3,y=8,z=6;
+ r=func(func(x,y),2*z);
+ printf(&quot;r=%d\n&quot;,r);
+ return 0;
+}
+int func(int a,int b)
+{
+ if(a&gt;b)
+ return a;
+ else
+ return b;
+}</pre>
+</article><article class="card" id="q-yt-fb23-10">
+  <div class="cardhd">
+    <a class="qno" href="#q-yt-fb23-10">Q10</a>
+    <span class="pts">4.5 分</span>
+    <span class="ans">填空 <b>递归</b></span><span class="sc ok">✓ 4.5/4.5</span>
+    <span class="acts">
+      <button class="cp" data-copy="递归" data-label="复制答案">复制答案</button>
+      <button class="cp ghost" data-copy="若a函数中调用了b函数，而b函数又调用了c函数，这种调用称为嵌套调用．若a函数中调用了b函数，而b函数又调用了a函数，这种调用称为[填空1]调用。" data-label="复制题干">复制题干</button>
+    </span>
+  </div>
+  
+  <pre class="stmt">若a函数中调用了b函数，而b函数又调用了c函数，这种调用称为嵌套调用．若a函数中调用了b函数，而b函数又调用了a函数，这种调用称为[填空1]调用。</pre>
+</article><article class="card" id="q-yt-fb23-11">
+  <div class="cardhd">
+    <a class="qno" href="#q-yt-fb23-11">Q11</a>
+    <span class="pts">4.5 分</span>
+    <span class="ans">填空 <b>111</b></span><span class="sc ok">✓ 4.5/4.5</span>
+    <span class="acts">
+      <button class="cp" data-copy="111" data-label="复制答案">复制答案</button>
+      <button class="cp ghost" data-copy="以下程序执行后的输出结果是[填空1]。
+#include &lt;stdio.h&gt; 
+void increment();
+int main()
+{
+ increment();
+ increment();
+ increment();
+ printf(&quot;\n&quot;);
+ return 0;
+}
+void increment()
+{
+ int x=0;
+ x+=1;
+ printf(&quot;%d&quot;,x);
+}" data-label="复制题干">复制题干</button>
+    </span>
+  </div>
+  
+  <pre class="stmt">以下程序执行后的输出结果是[填空1]。
+#include &lt;stdio.h&gt; 
+void increment();
+int main()
+{
+ increment();
+ increment();
+ increment();
+ printf(&quot;\n&quot;);
+ return 0;
+}
+void increment()
+{
+ int x=0;
+ x+=1;
+ printf(&quot;%d&quot;,x);
+}</pre>
+</article><article class="card" id="q-yt-fb23-12">
+  <div class="cardhd">
+    <a class="qno" href="#q-yt-fb23-12">Q12</a>
+    <span class="pts">4.5 分</span>
+    <span class="ans">填空 <b>首地址</b></span><span class="sc ok">✓ 4.5/4.5</span>
+    <span class="acts">
+      <button class="cp" data-copy="首地址" data-label="复制答案">复制答案</button>
+      <button class="cp ghost" data-copy="用数组元素作函数实参时，向形参传递的是数组元素的值，而用数组名作函数实参时，向形参传递的是数组元素的[填空1]。" data-label="复制题干">复制题干</button>
+    </span>
+  </div>
+  
+  <pre class="stmt">用数组元素作函数实参时，向形参传递的是数组元素的值，而用数组名作函数实参时，向形参传递的是数组元素的[填空1]。</pre>
+</article><article class="card" id="q-yt-fb23-13">
+  <div class="cardhd">
+    <a class="qno" href="#q-yt-fb23-13">Q13</a>
+    <span class="pts">4.5 分</span>
+    <span class="ans">填空 <b>值传递</b></span><span class="sc ok">✓ 4.5/4.5</span>
+    <span class="acts">
+      <button class="cp" data-copy="值传递" data-label="复制答案">复制答案</button>
+      <button class="cp ghost" data-copy="如果实参向形参的数据传递是单向的[填空1]，则只能由实参传递给形参，而不能由形参传递给实参。" data-label="复制题干">复制题干</button>
+    </span>
+  </div>
+  
+  <pre class="stmt">如果实参向形参的数据传递是单向的[填空1]，则只能由实参传递给形参，而不能由形参传递给实参。</pre>
+</article><article class="card" id="q-yt-fb23-14">
+  <div class="cardhd">
+    <a class="qno" href="#q-yt-fb23-14">Q14</a>
+    <span class="pts">4.5 分</span>
+    <span class="ans">填空 <b>a=6</b></span><span class="sc ok">✓ 4.5/4.5</span>
+    <span class="acts">
+      <button class="cp" data-copy="a=6" data-label="复制答案">复制答案</button>
+      <button class="cp ghost" data-copy="当运行以下程序时，从键盘输入
+abcdabcdef&lt;CR&gt;
+cde&lt;CR&gt;
+(&lt;CR&gt;表示回车)，则下面程序的运行结果是[填空1]。
+#include&lt;stdio.h&gt;
+int main()
+{ 
+int a;char s[80],t[80];
+ gets(s);gets(t);
+ a=fun(s,t);
+ printf(&quot;a=%d&quot;,a);
+ return 0;
+}
+int fun(char *p,char *q)
+{ 
+int i;
+ char *p1=p,*q1;
+ for(i=0;*p!=&#x27;\0&#x27;;p++,i++)
+ { 
+p=p1+i;
+ if(*p!=*q) 
+continue;
+for(q1=q+1,p=p+1;*p==*q1&amp;&amp;*p!=&#x27;\0&#x27;&amp;&amp;*q1!=&#x27;\0&#x27;;q1++,p++)
+if(*(q1+1)==&#x27;\0&#x27;)
+return i;
+ }
+ return(-1);
+}" data-label="复制题干">复制题干</button>
+    </span>
+  </div>
+  
+  <pre class="stmt">当运行以下程序时，从键盘输入
+abcdabcdef&lt;CR&gt;
+cde&lt;CR&gt;
+(&lt;CR&gt;表示回车)，则下面程序的运行结果是[填空1]。
+#include&lt;stdio.h&gt;
+int main()
+{ 
+int a;char s[80],t[80];
+ gets(s);gets(t);
+ a=fun(s,t);
+ printf(&quot;a=%d&quot;,a);
+ return 0;
+}
+int fun(char *p,char *q)
+{ 
+int i;
+ char *p1=p,*q1;
+ for(i=0;*p!=&#x27;\0&#x27;;p++,i++)
+ { 
+p=p1+i;
+ if(*p!=*q) 
+continue;
+for(q1=q+1,p=p+1;*p==*q1&amp;&amp;*p!=&#x27;\0&#x27;&amp;&amp;*q1!=&#x27;\0&#x27;;q1++,p++)
+if(*(q1+1)==&#x27;\0&#x27;)
+return i;
+ }
+ return(-1);
+}</pre>
+</article><article class="card" id="q-yt-fb23-15">
+  <div class="cardhd">
+    <a class="qno" href="#q-yt-fb23-15">Q15</a>
+    <span class="pts">4.5 分</span>
+    <span class="ans">填空 <b>3</b></span><span class="sc ok">✓ 4.5/4.5</span>
+    <span class="acts">
+      <button class="cp" data-copy="3" data-label="复制答案">复制答案</button>
+      <button class="cp ghost" data-copy="下面程序的运行结果是[填空1]。
+#include&lt;stdio.h&gt;
+#define N 5
+int fun(char *s,char a,int n)
+{ 
+int j;
+ *s=a;
+j=n;
+ while(*s&lt;s[j]) 
+j--;
+ return j;
+}
+int main()
+{ 
+char c[N+1];
+ int i;
+ for(i=1;i&lt;=N;i++) 
+*(c+i)=&#x27;A&#x27;+i+1;
+ printf(&quot;%d\n&quot;,fun(c,&#x27;E&#x27;,N));
+ return 0;
+}" data-label="复制题干">复制题干</button>
+    </span>
+  </div>
+  
+  <pre class="stmt">下面程序的运行结果是[填空1]。
+#include&lt;stdio.h&gt;
+#define N 5
+int fun(char *s,char a,int n)
+{ 
+int j;
+ *s=a;
+j=n;
+ while(*s&lt;s[j]) 
+j--;
+ return j;
+}
+int main()
+{ 
+char c[N+1];
+ int i;
+ for(i=1;i&lt;=N;i++) 
+*(c+i)=&#x27;A&#x27;+i+1;
+ printf(&quot;%d\n&quot;,fun(c,&#x27;E&#x27;,N));
+ return 0;
+}</pre>
+</article><article class="card" id="q-yt-fb23-16">
+  <div class="cardhd">
+    <a class="qno" href="#q-yt-fb23-16">Q16</a>
+    <span class="pts">4.5 分</span>
+    <span class="ans">填空 <b>a[i]=a[i+1]</b></span><span class="sc ok">✓ 4.5/4.5</span>
+    <span class="acts">
+      <button class="cp" data-copy="a[i]=a[i+1]" data-label="复制答案">复制答案</button>
+      <button class="cp ghost" data-copy="函数del的作用是删除有序数组a中的指定元素x。已有调用语句n=del(a,n,x);其中参数n为删除前数组元素的个数，赋值号左边的n为删除后数组元素的个数。请填空。
+int del(int a[],int n,int x)
+{ 
+int p,i;
+ p=0;
+ while(x&gt;=a[p]&amp;&amp;p&lt;n) p=p+1;
+ for(i=p-1;i&lt;n;i++)
+ [填空1] ;
+ n=n-1;
+ return n;
+}" data-label="复制题干">复制题干</button>
+    </span>
+  </div>
+  
+  <pre class="stmt">函数del的作用是删除有序数组a中的指定元素x。已有调用语句n=del(a,n,x);其中参数n为删除前数组元素的个数，赋值号左边的n为删除后数组元素的个数。请填空。
+int del(int a[],int n,int x)
+{ 
+int p,i;
+ p=0;
+ while(x&gt;=a[p]&amp;&amp;p&lt;n) p=p+1;
+ for(i=p-1;i&lt;n;i++)
+ [填空1] ;
+ n=n-1;
+ return n;
+}</pre>
+</article><article class="card" id="q-yt-fb23-17">
+  <div class="cardhd">
+    <a class="qno" href="#q-yt-fb23-17">Q17</a>
+    <span class="pts">4.5 分</span>
+    <span class="ans">填空 <b>float add (float a,float b)</b></span><span class="sc ok">✓ 4.5/4.5</span>
+    <span class="acts">
+      <button class="cp" data-copy="float add (float a,float b)" data-label="复制答案">复制答案</button>
+      <button class="cp ghost" data-copy="下面add函数的功能是求两个参数的和，并将和值返回调用函数。函数中有错误改正后为[填空1]。
+void add(float a,float b)
+{ float c;
+ c=a+b;
+ return c;
+}" data-label="复制题干">复制题干</button>
+    </span>
+  </div>
+  <div class="hint">平台键写作 <code>float add (float a,float b)</code>（add 与括号间有空格）；无空格的 <code>float add(float a,float b)</code> 同样判对，本题得分 4.5/4.5。</div>
+  <pre class="stmt">下面add函数的功能是求两个参数的和，并将和值返回调用函数。函数中有错误改正后为[填空1]。
+void add(float a,float b)
+{ float c;
+ c=a+b;
+ return c;
+}</pre>
+</article><article class="card" id="q-yt-fb23-18">
+  <div class="cardhd">
+    <a class="qno" href="#q-yt-fb23-18">Q18</a>
+    <span class="pts">4.5 分</span>
+    <span class="ans">填空 <b>12</b></span><span class="sc ok">✓ 4.5/4.5</span>
+    <span class="acts">
+      <button class="cp" data-copy="12" data-label="复制答案">复制答案</button>
+      <button class="cp ghost" data-copy="下面程序执行结果为[填空1]。
+#include &lt;stdio.h&gt; 
+int func(int x,int y);
+int main()
+{
+ int a,b,k;
+ a=5;b=6;
+ k=func(a,b);
+ printf(&quot;%d\n&quot;, k);
+ return 0;
+} 
+int func(int x,int y)
+{
+ int s;
+ s=(x++)+(++y);
+ return s;
+}" data-label="复制题干">复制题干</button>
+    </span>
+  </div>
+  
+  <pre class="stmt">下面程序执行结果为[填空1]。
+#include &lt;stdio.h&gt; 
+int func(int x,int y);
+int main()
+{
+ int a,b,k;
+ a=5;b=6;
+ k=func(a,b);
+ printf(&quot;%d\n&quot;, k);
+ return 0;
+} 
+int func(int x,int y)
+{
+ int s;
+ s=(x++)+(++y);
+ return s;
+}</pre>
+</article><article class="card" id="q-yt-fb23-19">
+  <div class="cardhd">
+    <a class="qno" href="#q-yt-fb23-19">Q19</a>
+    <span class="pts">4.5 分</span>
+    <span class="ans">填空 <b>246</b></span><span class="sc ok">✓ 4.5/4.5</span>
+    <span class="acts">
+      <button class="cp" data-copy="246" data-label="复制答案">复制答案</button>
+      <button class="cp ghost" data-copy="以下程序的输出结果是[填空1]。
+#include &lt;stdio.h&gt; 
+void func();
+int main()
+{
+ int cc;
+ for(cc=1;cc&lt;4;cc++)
+ func();
+ printf(&quot;\n&quot;);
+ return 0;
+} 
+void func()
+{
+ static int a=0;
+ a+=2;
+ printf(&quot;%d&quot;,a);
+}" data-label="复制题干">复制题干</button>
+    </span>
+  </div>
+  
+  <pre class="stmt">以下程序的输出结果是[填空1]。
+#include &lt;stdio.h&gt; 
+void func();
+int main()
+{
+ int cc;
+ for(cc=1;cc&lt;4;cc++)
+ func();
+ printf(&quot;\n&quot;);
+ return 0;
+} 
+void func()
+{
+ static int a=0;
+ a+=2;
+ printf(&quot;%d&quot;,a);
+}</pre>
+</article><article class="card" id="q-yt-fb23-20">
+  <div class="cardhd">
+    <a class="qno" href="#q-yt-fb23-20">Q20</a>
+    <span class="pts">4.5 分</span>
+    <span class="ans">填空 <b>return</b></span><span class="sc ok">✓ 4.5/4.5</span>
+    <span class="acts">
+      <button class="cp" data-copy="return" data-label="复制答案">复制答案</button>
+      <button class="cp ghost" data-copy="函数的返回值是通过函数中的[填空1]语句获得。" data-label="复制题干">复制题干</button>
+    </span>
+  </div>
+  
+  <pre class="stmt">函数的返回值是通过函数中的[填空1]语句获得。</pre>
+</article><article class="card" id="q-yt-fb23-21">
+  <div class="cardhd">
+    <a class="qno" href="#q-yt-fb23-21">Q21</a>
+    <span class="pts">4.5 分</span>
+    <span class="ans">填空 <b>int main()</b></span><span class="sc bad">✗ 0/4.5</span>
+    <span class="acts">
+      <button class="cp" data-copy="int main()" data-label="复制答案">复制答案</button>
+      <button class="cp ghost" data-copy="C程序的执行总是由int main()函数开始，并且在[填空1]函数中结束。" data-label="复制题干">复制题干</button>
+    </span>
+  </div>
+  <div class="fixbox"><b>答案勘误</b>平台判 0 分，正确答案 <code>int main()</code>。题面「在 [ ]函数中结束」，平台键要求带 <code>int</code> 和括号，写成 <code>main</code> 或 <code>main函数</code> 都判错。本题 2 次机会已用尽，无法再改。</div>
+  <pre class="stmt">C程序的执行总是由int main()函数开始，并且在[填空1]函数中结束。</pre>
+</article><article class="card" id="q-yt-fb23-22">
+  <div class="cardhd">
+    <a class="qno" href="#q-yt-fb23-22">Q22</a>
+    <span class="pts">4.5 分</span>
+    <span class="ans">填空 <b>main函数</b></span><span class="sc ok">✓ 4.5/4.5</span>
+    <span class="acts">
+      <button class="cp" data-copy="main函数" data-label="复制答案">复制答案</button>
+      <button class="cp ghost" data-copy="C程序的执行是从[填空1]开始的，如果在该函数中调用其他函数，在调用后流程返回到该函数，并在该函数中结束整个程序的运行。" data-label="复制题干">复制题干</button>
+    </span>
+  </div>
+  
+  <pre class="stmt">C程序的执行是从[填空1]开始的，如果在该函数中调用其他函数，在调用后流程返回到该函数，并在该函数中结束整个程序的运行。</pre>
+</article><article class="card" id="q-yt-fb23-23">
+  <div class="cardhd">
+    <a class="qno" href="#q-yt-fb23-23">Q23</a>
+    <span class="pts">4.5 分</span>
+    <span class="ans">填空 <b>函数</b></span><span class="sc ok">✓ 4.5/4.5</span>
+    <span class="acts">
+      <button class="cp" data-copy="函数" data-label="复制答案">复制答案</button>
+      <button class="cp ghost" data-copy="[填空1]是结构化程序的最小模块，是程序设计的基本单位。" data-label="复制题干">复制题干</button>
+    </span>
+  </div>
+  
+  <pre class="stmt">[填空1]是结构化程序的最小模块，是程序设计的基本单位。</pre>
+</article>
+</section><section class="sec" id="edu-6">
+  <div class="sechd">
+    <h2>习题六 函数<small>9 题 · 全部评测通过 · 截止 2026-12-09 23:59</small></h2>
+    <span class="badge">9/9 通过</span>
+    <a class="top" href="#top">↑ 顶部</a>
+  </div>
+  
+  <article class="card" id="q-edu-6-6.3.1">
+  <div class="cardhd">
+    <a class="qno" href="#q-edu-6-6.3.1">6.3.1</a>
+    <span class="ttl">6.3.1 字符串反转</span>
+    <span class="acts">
+      <button class="cp" data-copy="#include &lt;stdio.h&gt;
+//将s字符串反转
+void change(char s[]);
+int main()
+{
+    char s[200];
+    int i;
+    if (!fgets(s, sizeof(s), stdin))
+        return 0;
+    for (i = 0; s[i]; i++)
+        if (s[i] == &#x27;\n&#x27; || s[i] == &#x27;\r&#x27;) { s[i] = &#x27;\0&#x27;; break; }
+    change(s);
+    printf(&quot;%s&quot;, s);
+    return(0);
+}
+void change(char s[])
+{
+    int n = 0, i;
+    char t;
+    while (s[n] != &#x27;\0&#x27;)
+        n++;
+    for (i = 0; i &lt; n / 2; i++)
+    {
+        t = s[i];
+        s[i] = s[n - 1 - i];
+        s[n - 1 - i] = t;
+    }
+}
+" data-label="复制代码">复制代码</button>
+      <button class="cp ghost" data-copy="【题目描述】
+编写一个函数，实现将一个字符串（长度不超过100）反序存放。例如：在主函数中输入字符串“abcdefg”，再调用函数后，则应该输出“gfedcba”。
+【输入样例】
+abcdefg
+【输出样例】
+gfedcba" data-label="复制题目">复制题目</button>
+    </span>
+  </div>
+  <pre class="stmt small">【题目描述】
+编写一个函数，实现将一个字符串（长度不超过100）反序存放。例如：在主函数中输入字符串“abcdefg”，再调用函数后，则应该输出“gfedcba”。
+【输入样例】
+abcdefg
+【输出样例】
+gfedcba</pre>
+  <div class="codehd"><span>C</span> 完整代码</div>
+  <pre class="src"><code>#include &lt;stdio.h&gt;
+//将s字符串反转
+void change(char s[]);
+int main()
+{
+    char s[200];
+    int i;
+    if (!fgets(s, sizeof(s), stdin))
+        return 0;
+    for (i = 0; s[i]; i++)
+        if (s[i] == &#x27;\n&#x27; || s[i] == &#x27;\r&#x27;) { s[i] = &#x27;\0&#x27;; break; }
+    change(s);
+    printf(&quot;%s&quot;, s);
+    return(0);
+}
+void change(char s[])
+{
+    int n = 0, i;
+    char t;
+    while (s[n] != &#x27;\0&#x27;)
+        n++;
+    for (i = 0; i &lt; n / 2; i++)
+    {
+        t = s[i];
+        s[i] = s[n - 1 - i];
+        s[n - 1 - i] = t;
+    }
+}
+</code></pre>
+</article><article class="card" id="q-edu-6-6.3.2">
+  <div class="cardhd">
+    <a class="qno" href="#q-edu-6-6.3.2">6.3.2</a>
+    <span class="ttl">6.3.2 素数（函数）</span>
+    <span class="acts">
+      <button class="cp" data-copy="#include &lt;stdio.h&gt;
+int isPrime(unsigned long a);
+int main()
+{
+    unsigned long n;
+    if (scanf(&quot;%lu&quot;, &amp;n) != 1)
+        return 0;
+    printf(isPrime(n) ? &quot;是&quot; : &quot;否&quot;);
+    return(0);
+}
+int isPrime(unsigned long a)
+{
+    unsigned long i;
+    if (a &lt; 2)
+        return 0;
+    for (i = 2; i * i &lt;= a; i++)
+        if (a % i == 0)
+            return 0;
+    return 1;
+}
+" data-label="复制代码">复制代码</button>
+      <button class="cp ghost" data-copy="【题目描述】
+写一个判素数的函数，在主函数输入一个整数，判断是否是素数，并在主函数中输出结果。要求在主函数中完成输入和输出。
+【输出说明】
+是素数输出“是”，反之输出“否”。
+【输入样例】
+7
+【输出样例】
+是" data-label="复制题目">复制题目</button>
+    </span>
+  </div>
+  <pre class="stmt small">【题目描述】
+写一个判素数的函数，在主函数输入一个整数，判断是否是素数，并在主函数中输出结果。要求在主函数中完成输入和输出。
+【输出说明】
+是素数输出“是”，反之输出“否”。
+【输入样例】
+7
+【输出样例】
+是</pre>
+  <div class="codehd"><span>C</span> 完整代码</div>
+  <pre class="src"><code>#include &lt;stdio.h&gt;
+int isPrime(unsigned long a);
+int main()
+{
+    unsigned long n;
+    if (scanf(&quot;%lu&quot;, &amp;n) != 1)
+        return 0;
+    printf(isPrime(n) ? &quot;是&quot; : &quot;否&quot;);
+    return(0);
+}
+int isPrime(unsigned long a)
+{
+    unsigned long i;
+    if (a &lt; 2)
+        return 0;
+    for (i = 2; i * i &lt;= a; i++)
+        if (a % i == 0)
+            return 0;
+    return 1;
+}
+</code></pre>
+</article><article class="card" id="q-edu-6-6.3.3">
+  <div class="cardhd">
+    <a class="qno" href="#q-edu-6-6.3.3">6.3.3</a>
+    <span class="ttl">6.3.3 求一元二次方程的根（函数）</span>
+    <span class="acts">
+      <button class="cp" data-copy="#include &lt;stdio.h&gt;
+//求以a,b,c为系数的一元二次方程的根，结果存入root中。无实根返回0，有实根返回1
+int getRoot(int a,int b,int c,double root[]);
+static double mysqrt(double x);
+static double myfabs(double x);
+int main()
+{
+    int a, b, c;
+    double root[2];
+    if (scanf(&quot;%d%d%d&quot;, &amp;a, &amp;b, &amp;c) != 3)
+        return 0;
+    if (getRoot(a, b, c, root) == 0)
+        printf(&quot;无实根&quot;);
+    else if (myfabs(root[0] - root[1]) &lt; 1e-9)
+        printf(&quot;%.2f&quot;, root[0]);
+    else
+        printf(&quot;%.2f %.2f&quot;, root[0], root[1]);
+    return(0);
+}
+int getRoot(int a,int b,int c,double root[])
+{
+    double d;
+    if (a == 0)
+    {
+        if (b == 0)
+            return 0;
+        root[0] = root[1] = -(double)c / (double)b;
+        return 1;
+    }
+    d = (double)b * (double)b - 4.0 * (double)a * (double)c;
+    if (d &lt; 0)
+        return 0;
+    root[0] = ((double)(-b) + mysqrt(d)) / (2.0 * (double)a);
+    root[1] = ((double)(-b) - mysqrt(d)) / (2.0 * (double)a);
+    return 1;
+}
+static double mysqrt(double x)
+{
+    double r = x &gt; 1.0 ? x : 1.0;
+    int i;
+    if (x &lt;= 0)
+        return 0;
+    for (i = 0; i &lt; 80; i++)
+        r = 0.5 * (r + x / r);
+    return r;
+}
+static double myfabs(double x)
+{
+    return x &lt; 0 ? -x : x;
+}
+" data-label="复制代码">复制代码</button>
+      <button class="cp ghost" data-copy="【题目描述】
+求ax2+bx+c=0方程的根。系数由键盘输入。要求将方程的解的实根可能性全部列出，在主函数中完成输入和输出。
+【输入说明】
+输入只有一行，包含3个整数，分别表示a,b,c
+【输出说明】
+输出只有一行，若方程有两个实根，输出就有两个数字，中间用一个半角空格间隔。若方程有一个实根，就有一个数字。小数位保留两位。若无实根，输出&quot;无实根&quot;。
+【样例输入】
+4 5 1
+【样例输出】
+-0.25 -1.00" data-label="复制题目">复制题目</button>
+    </span>
+  </div>
+  <pre class="stmt small">【题目描述】
+求ax2+bx+c=0方程的根。系数由键盘输入。要求将方程的解的实根可能性全部列出，在主函数中完成输入和输出。
+【输入说明】
+输入只有一行，包含3个整数，分别表示a,b,c
+【输出说明】
+输出只有一行，若方程有两个实根，输出就有两个数字，中间用一个半角空格间隔。若方程有一个实根，就有一个数字。小数位保留两位。若无实根，输出&quot;无实根&quot;。
+【样例输入】
+4 5 1
+【样例输出】
+-0.25 -1.00</pre>
+  <div class="codehd"><span>C</span> 完整代码</div>
+  <pre class="src"><code>#include &lt;stdio.h&gt;
+//求以a,b,c为系数的一元二次方程的根，结果存入root中。无实根返回0，有实根返回1
+int getRoot(int a,int b,int c,double root[]);
+static double mysqrt(double x);
+static double myfabs(double x);
+int main()
+{
+    int a, b, c;
+    double root[2];
+    if (scanf(&quot;%d%d%d&quot;, &amp;a, &amp;b, &amp;c) != 3)
+        return 0;
+    if (getRoot(a, b, c, root) == 0)
+        printf(&quot;无实根&quot;);
+    else if (myfabs(root[0] - root[1]) &lt; 1e-9)
+        printf(&quot;%.2f&quot;, root[0]);
+    else
+        printf(&quot;%.2f %.2f&quot;, root[0], root[1]);
+    return(0);
+}
+int getRoot(int a,int b,int c,double root[])
+{
+    double d;
+    if (a == 0)
+    {
+        if (b == 0)
+            return 0;
+        root[0] = root[1] = -(double)c / (double)b;
+        return 1;
+    }
+    d = (double)b * (double)b - 4.0 * (double)a * (double)c;
+    if (d &lt; 0)
+        return 0;
+    root[0] = ((double)(-b) + mysqrt(d)) / (2.0 * (double)a);
+    root[1] = ((double)(-b) - mysqrt(d)) / (2.0 * (double)a);
+    return 1;
+}
+static double mysqrt(double x)
+{
+    double r = x &gt; 1.0 ? x : 1.0;
+    int i;
+    if (x &lt;= 0)
+        return 0;
+    for (i = 0; i &lt; 80; i++)
+        r = 0.5 * (r + x / r);
+    return r;
+}
+static double myfabs(double x)
+{
+    return x &lt; 0 ? -x : x;
+}
+</code></pre>
+</article><article class="card" id="q-edu-6-6.3.4">
+  <div class="cardhd">
+    <a class="qno" href="#q-edu-6-6.3.4">6.3.4</a>
+    <span class="ttl">6.3.4 矩阵转置（函数）</span>
+    <span class="acts">
+      <button class="cp" data-copy="#include &lt;stdio.h&gt;
+//将n*n二维数组转置
+void trans(int a[][10], int n);
+int main()
+{
+    int n, i, j, a[10][10];
+    if (scanf(&quot;%d&quot;, &amp;n) != 1)
+        return 0;
+    for (i = 0; i &lt; n; i++)
+        for (j = 0; j &lt; n; j++)
+            scanf(&quot;%d&quot;, &amp;a[i][j]);
+    trans(a, n);
+    for (i = 0; i &lt; n; i++)
+    {
+        for (j = 0; j &lt; n; j++)
+            printf(&quot;%d &quot;, a[i][j]);
+        printf(&quot;\n&quot;);
+    }
+    return(0);
+}
+void trans(int a[][10], int n)
+{
+    int i, j, t;
+    for (i = 0; i &lt; n; i++)
+        for (j = i + 1; j &lt; n; j++)
+        {
+            t = a[i][j];
+            a[i][j] = a[j][i];
+            a[j][i] = t;
+        }
+}
+" data-label="复制代码">复制代码</button>
+      <button class="cp ghost" data-copy="【题目描述】
+写一个函数，将一个n*n（n&lt;10）的二维数组进行转置，即行列交换。要求在主函数中完成输入和输出。
+【输入说明】
+输入第一行只包括1个数字，表示n，接下来有n行，每行有n个整数。
+【输入样例】
+3
+1 2 7
+3 4 8
+5 6 9
+【输出样例】
+1 3 5
+2 4 6
+7 8 9" data-label="复制题目">复制题目</button>
+    </span>
+  </div>
+  <pre class="stmt small">【题目描述】
+写一个函数，将一个n*n（n&lt;10）的二维数组进行转置，即行列交换。要求在主函数中完成输入和输出。
+【输入说明】
+输入第一行只包括1个数字，表示n，接下来有n行，每行有n个整数。
+【输入样例】
+3
+1 2 7
+3 4 8
+5 6 9
+【输出样例】
+1 3 5
+2 4 6
+7 8 9</pre>
+  <div class="codehd"><span>C</span> 完整代码</div>
+  <pre class="src"><code>#include &lt;stdio.h&gt;
+//将n*n二维数组转置
+void trans(int a[][10], int n);
+int main()
+{
+    int n, i, j, a[10][10];
+    if (scanf(&quot;%d&quot;, &amp;n) != 1)
+        return 0;
+    for (i = 0; i &lt; n; i++)
+        for (j = 0; j &lt; n; j++)
+            scanf(&quot;%d&quot;, &amp;a[i][j]);
+    trans(a, n);
+    for (i = 0; i &lt; n; i++)
+    {
+        for (j = 0; j &lt; n; j++)
+            printf(&quot;%d &quot;, a[i][j]);
+        printf(&quot;\n&quot;);
+    }
+    return(0);
+}
+void trans(int a[][10], int n)
+{
+    int i, j, t;
+    for (i = 0; i &lt; n; i++)
+        for (j = i + 1; j &lt; n; j++)
+        {
+            t = a[i][j];
+            a[i][j] = a[j][i];
+            a[j][i] = t;
+        }
+}
+</code></pre>
+</article><article class="card" id="q-edu-6-6.3.5">
+  <div class="cardhd">
+    <a class="qno" href="#q-edu-6-6.3.5">6.3.5</a>
+    <span class="ttl">6.3.5 十进制转二进制（递归）</span>
+    <span class="acts">
+      <button class="cp" data-copy="#include &lt;stdio.h&gt;
+//递归输出n的二进制(按无符号位模式)
+void tobinary(int n);
+static void tb(unsigned u)
+{
+    if (u &gt; 1)
+        tb(u / 2);
+    printf(&quot;%u&quot;, u % 2);
+}
+int main()
+{
+    int n;
+    if (scanf(&quot;%d&quot;, &amp;n) != 1)
+        return 0;
+    tobinary(n);
+    return(0);
+}
+void tobinary(int n)
+{
+    tb((unsigned)n);
+}" data-label="复制代码">复制代码</button>
+      <button class="cp ghost" data-copy="【题目描述】
+写一个函数，输入十进制数，转换为二进制数，要求用递归形式。
+【输入样例】
+5
+【输出样例】
+101" data-label="复制题目">复制题目</button>
+    </span>
+  </div>
+  <pre class="stmt small">【题目描述】
+写一个函数，输入十进制数，转换为二进制数，要求用递归形式。
+【输入样例】
+5
+【输出样例】
+101</pre>
+  <div class="codehd"><span>C</span> 完整代码</div>
+  <pre class="src"><code>#include &lt;stdio.h&gt;
+//递归输出n的二进制(按无符号位模式)
+void tobinary(int n);
+static void tb(unsigned u)
+{
+    if (u &gt; 1)
+        tb(u / 2);
+    printf(&quot;%u&quot;, u % 2);
+}
+int main()
+{
+    int n;
+    if (scanf(&quot;%d&quot;, &amp;n) != 1)
+        return 0;
+    tobinary(n);
+    return(0);
+}
+void tobinary(int n)
+{
+    tb((unsigned)n);
+}</code></pre>
+</article><article class="card" id="q-edu-6-6.3.6">
+  <div class="cardhd">
+    <a class="qno" href="#q-edu-6-6.3.6">6.3.6</a>
+    <span class="ttl">6.3.6 冒泡排序（函数）</span>
+    <span class="acts">
+      <button class="cp" data-copy="#include &lt;stdio.h&gt;
+//冒泡排序（升序）
+void bubble(int a[], int n);
+int main()
+{
+    int n, i, a[300];
+    if (scanf(&quot;%d&quot;, &amp;n) != 1)
+        return 0;
+    for (i = 0; i &lt; n; i++)
+        scanf(&quot;%d&quot;, &amp;a[i]);
+    bubble(a, n);
+    for (i = 0; i &lt; n; i++)
+    {
+        if (i)
+            printf(&quot; &quot;);
+        printf(&quot;%d&quot;, a[i]);
+    }
+    return(0);
+}
+void bubble(int a[], int n)
+{
+    int i, j, t;
+    for (i = 0; i &lt; n - 1; i++)
+        for (j = 0; j &lt; n - 1 - i; j++)
+            if (a[j] &gt; a[j + 1])
+            {
+                t = a[j];
+                a[j] = a[j + 1];
+                a[j + 1] = t;
+            }
+}
+" data-label="复制代码">复制代码</button>
+      <button class="cp ghost" data-copy="【题目描述】
+写一个冒泡排序（升序）函数，对输入的n个整数进行排序。要求在主函数中完成输入输出。
+【输入说明】
+输入包含两行，第一行只有一个数字表示n，第二行有n个待排序的数字。
+【输入样例】
+5
+5 4 3 2 1
+【输出样例】
+1 2 3 4 5" data-label="复制题目">复制题目</button>
+    </span>
+  </div>
+  <pre class="stmt small">【题目描述】
+写一个冒泡排序（升序）函数，对输入的n个整数进行排序。要求在主函数中完成输入输出。
+【输入说明】
+输入包含两行，第一行只有一个数字表示n，第二行有n个待排序的数字。
+【输入样例】
+5
+5 4 3 2 1
+【输出样例】
+1 2 3 4 5</pre>
+  <div class="codehd"><span>C</span> 完整代码</div>
+  <pre class="src"><code>#include &lt;stdio.h&gt;
+//冒泡排序（升序）
+void bubble(int a[], int n);
+int main()
+{
+    int n, i, a[300];
+    if (scanf(&quot;%d&quot;, &amp;n) != 1)
+        return 0;
+    for (i = 0; i &lt; n; i++)
+        scanf(&quot;%d&quot;, &amp;a[i]);
+    bubble(a, n);
+    for (i = 0; i &lt; n; i++)
+    {
+        if (i)
+            printf(&quot; &quot;);
+        printf(&quot;%d&quot;, a[i]);
+    }
+    return(0);
+}
+void bubble(int a[], int n)
+{
+    int i, j, t;
+    for (i = 0; i &lt; n - 1; i++)
+        for (j = 0; j &lt; n - 1 - i; j++)
+            if (a[j] &gt; a[j + 1])
+            {
+                t = a[j];
+                a[j] = a[j + 1];
+                a[j + 1] = t;
+            }
+}
+</code></pre>
+</article><article class="card" id="q-edu-6-6.3.7">
+  <div class="cardhd">
+    <a class="qno" href="#q-edu-6-6.3.7">6.3.7</a>
+    <span class="ttl">6.3.7 字符串连接（函数）</span>
+    <span class="acts">
+      <button class="cp" data-copy="#include &lt;stdio.h&gt;
+//连接字符串s2到s1末尾
+void strConnect(char s1[], char s2[]);
+int main()
+{
+    char s1[300], s2[200];
+    int i;
+    if (!fgets(s1, 150, stdin))
+        return 0;
+    if (!fgets(s2, 150, stdin))
+        s2[0] = &#x27;\0&#x27;;
+    for (i = 0; s1[i]; i++)
+        if (s1[i] == &#x27;\n&#x27; || s1[i] == &#x27;\r&#x27;) { s1[i] = &#x27;\0&#x27;; break; }
+    for (i = 0; s2[i]; i++)
+        if (s2[i] == &#x27;\n&#x27; || s2[i] == &#x27;\r&#x27;) { s2[i] = &#x27;\0&#x27;; break; }
+    strConnect(s1, s2);
+    printf(&quot;%s&quot;, s1);
+    return(0);
+}
+void strConnect(char s1[], char s2[])
+{
+    int i = 0, j = 0;
+    while (s1[i] != &#x27;\0&#x27;)
+        i++;
+    while (s2[j] != &#x27;\0&#x27;)
+    {
+        s1[i] = s2[j];
+        i++;
+        j++;
+    }
+    s1[i] = &#x27;\0&#x27;;
+}
+" data-label="复制代码">复制代码</button>
+      <button class="cp ghost" data-copy="【题目描述】
+写一个函数strConnect，连接两个字符串。要求在主函数中输入输出。
+【输入说明】
+输入包含两行，每行字符数量小于100个。
+【输入样例】
+ccbt
+ef
+【输出样例】
+ccbtef" data-label="复制题目">复制题目</button>
+    </span>
+  </div>
+  <pre class="stmt small">【题目描述】
+写一个函数strConnect，连接两个字符串。要求在主函数中输入输出。
+【输入说明】
+输入包含两行，每行字符数量小于100个。
+【输入样例】
+ccbt
+ef
+【输出样例】
+ccbtef</pre>
+  <div class="codehd"><span>C</span> 完整代码</div>
+  <pre class="src"><code>#include &lt;stdio.h&gt;
+//连接字符串s2到s1末尾
+void strConnect(char s1[], char s2[]);
+int main()
+{
+    char s1[300], s2[200];
+    int i;
+    if (!fgets(s1, 150, stdin))
+        return 0;
+    if (!fgets(s2, 150, stdin))
+        s2[0] = &#x27;\0&#x27;;
+    for (i = 0; s1[i]; i++)
+        if (s1[i] == &#x27;\n&#x27; || s1[i] == &#x27;\r&#x27;) { s1[i] = &#x27;\0&#x27;; break; }
+    for (i = 0; s2[i]; i++)
+        if (s2[i] == &#x27;\n&#x27; || s2[i] == &#x27;\r&#x27;) { s2[i] = &#x27;\0&#x27;; break; }
+    strConnect(s1, s2);
+    printf(&quot;%s&quot;, s1);
+    return(0);
+}
+void strConnect(char s1[], char s2[])
+{
+    int i = 0, j = 0;
+    while (s1[i] != &#x27;\0&#x27;)
+        i++;
+    while (s2[j] != &#x27;\0&#x27;)
+    {
+        s1[i] = s2[j];
+        i++;
+        j++;
+    }
+    s1[i] = &#x27;\0&#x27;;
+}
+</code></pre>
+</article><article class="card" id="q-edu-6-6.3.8">
+  <div class="cardhd">
+    <a class="qno" href="#q-edu-6-6.3.8">6.3.8</a>
+    <span class="ttl">6.3.8 打印等腰三角形（函数）</span>
+    <span class="acts">
+      <button class="cp" data-copy="#include &lt;stdio.h&gt;
+//打印n行由*组成的等腰三角形
+void tri(int n);
+int main()
+{
+    int n;
+    if (scanf(&quot;%d&quot;, &amp;n) != 1)
+        return 0;
+    tri(n);
+    return(0);
+}
+void tri(int n)
+{
+    int i, j;
+    for (i = 1; i &lt;= n; i++)
+    {
+        for (j = 0; j &lt; n - i; j++)
+            printf(&quot; &quot;);
+        for (j = 0; j &lt; 2 * i - 1; j++)
+            printf(&quot;*&quot;);
+        printf(&quot;\n&quot;);
+    }
+}" data-label="复制代码">复制代码</button>
+      <button class="cp ghost" data-copy="【题目描述】
+用函数打印出用“*”组成的n行等腰三角形。
+【输入说明】
+输入只有一个数字表示n（n&lt;100）。
+【输入样例】
+【输出样例】" data-label="复制题目">复制题目</button>
+    </span>
+  </div>
+  <pre class="stmt small">【题目描述】
+用函数打印出用“*”组成的n行等腰三角形。
+【输入说明】
+输入只有一个数字表示n（n&lt;100）。
+【输入样例】
+【输出样例】</pre>
+  <div class="codehd"><span>C</span> 完整代码</div>
+  <pre class="src"><code>#include &lt;stdio.h&gt;
+//打印n行由*组成的等腰三角形
+void tri(int n);
+int main()
+{
+    int n;
+    if (scanf(&quot;%d&quot;, &amp;n) != 1)
+        return 0;
+    tri(n);
+    return(0);
+}
+void tri(int n)
+{
+    int i, j;
+    for (i = 1; i &lt;= n; i++)
+    {
+        for (j = 0; j &lt; n - i; j++)
+            printf(&quot; &quot;);
+        for (j = 0; j &lt; 2 * i - 1; j++)
+            printf(&quot;*&quot;);
+        printf(&quot;\n&quot;);
+    }
+}</code></pre>
+</article><article class="card" id="q-edu-6-6.3.9">
+  <div class="cardhd">
+    <a class="qno" href="#q-edu-6-6.3.9">6.3.9</a>
+    <span class="ttl">6.3.9 计算天数（函数）</span>
+    <span class="acts">
+      <button class="cp" data-copy="#include &lt;stdio.h&gt;
+//求日期是该年的第几天
+int days(int year, int month, int day);
+int main()
+{
+    int y, m, d;
+    if (scanf(&quot;%d.%d.%d&quot;, &amp;y, &amp;m, &amp;d) != 3)
+        return 0;
+    printf(&quot;%d&quot;, days(y, m, d));
+    return(0);
+}
+int days(int year, int month, int day)
+{
+    int md[13] = {0, 31, 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31};
+    int i, s = day;
+    if ((year % 4 == 0 &amp;&amp; year % 100 != 0) || year % 400 == 0)
+        md[2] = 29;
+    for (i = 1; i &lt; month; i++)
+        s += md[i];
+    return s;
+}
+" data-label="复制代码">复制代码</button>
+      <button class="cp ghost" data-copy="【题目描述】
+定义一个函数，在主函数中给出年月日，利用函数求该日期是该年的第几天。
+【输入说明】
+输入只有一行三个数字，表示年月日，中间用“.”分隔。
+【输入样例】
+2022.2.4
+【输出样例】" data-label="复制题目">复制题目</button>
+    </span>
+  </div>
+  <pre class="stmt small">【题目描述】
+定义一个函数，在主函数中给出年月日，利用函数求该日期是该年的第几天。
+【输入说明】
+输入只有一行三个数字，表示年月日，中间用“.”分隔。
+【输入样例】
+2022.2.4
+【输出样例】</pre>
+  <div class="codehd"><span>C</span> 完整代码</div>
+  <pre class="src"><code>#include &lt;stdio.h&gt;
+//求日期是该年的第几天
+int days(int year, int month, int day);
+int main()
+{
+    int y, m, d;
+    if (scanf(&quot;%d.%d.%d&quot;, &amp;y, &amp;m, &amp;d) != 3)
+        return 0;
+    printf(&quot;%d&quot;, days(y, m, d));
+    return(0);
+}
+int days(int year, int month, int day)
+{
+    int md[13] = {0, 31, 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31};
+    int i, s = day;
+    if ((year % 4 == 0 &amp;&amp; year % 100 != 0) || year % 400 == 0)
+        md[2] = 29;
+    for (i = 1; i &lt; month; i++)
+        s += md[i];
+    return s;
+}
+</code></pre>
+</article>
+</section><section class="sec" id="edu-sy4">
+  <div class="sechd">
+    <h2>实验4 一维数组<small>1 关 · 评测通过</small></h2>
+    <span class="badge">1/1 通过</span>
+    <a class="top" href="#top">↑ 顶部</a>
+  </div>
+  
+  <article class="card" id="q-edu-sy4-sy4.1">
+  <div class="cardhd">
+    <a class="qno" href="#q-edu-sy4-sy4.1">sy4.1</a>
+    <span class="ttl">sy4.1 将数字逆序存放</span>
+    <span class="acts">
+      <button class="cp" data-copy="#include &lt;stdio.h&gt;
+int main()
+{
+    int n, i, a[40];
+    if (scanf(&quot;%d&quot;, &amp;n) != 1)
+        return 0;
+    for (i = 0; i &lt; n; i++)
+        scanf(&quot;%d&quot;, &amp;a[i]);
+    for (i = n - 1; i &gt;= 0; i--)
+    {
+        printf(&quot;%d&quot;, a[i]);
+        if (i &gt; 0)
+            printf(&quot; &quot;);
+    }
+    printf(&quot;\n&quot;);
+    return(0);
+}" data-label="复制代码">复制代码</button>
+      <button class="cp ghost" data-copy="【题目描述】
+编写程序，输入n个整数存入一维数组（最大不超过40个数），n从键盘输入，再按逆序重新存放后再输出。
+【输入说明】
+输入包括两行，第一行一个字数表示n，第二行有连续n个数字，每个数字之间用空格分隔。
+【输入样例】
+1 2 3
+【输出样例】
+3 2 1" data-label="复制题目">复制题目</button>
+    </span>
+  </div>
+  <pre class="stmt small">【题目描述】
+编写程序，输入n个整数存入一维数组（最大不超过40个数），n从键盘输入，再按逆序重新存放后再输出。
+【输入说明】
+输入包括两行，第一行一个字数表示n，第二行有连续n个数字，每个数字之间用空格分隔。
+【输入样例】
+1 2 3
+【输出样例】
+3 2 1</pre>
+  <div class="codehd"><span>C</span> 完整代码</div>
+  <pre class="src"><code>#include &lt;stdio.h&gt;
+int main()
+{
+    int n, i, a[40];
+    if (scanf(&quot;%d&quot;, &amp;n) != 1)
+        return 0;
+    for (i = 0; i &lt; n; i++)
+        scanf(&quot;%d&quot;, &amp;a[i]);
+    for (i = n - 1; i &gt;= 0; i--)
+    {
+        printf(&quot;%d&quot;, a[i]);
+        if (i &gt; 0)
+            printf(&quot; &quot;);
+    }
+    printf(&quot;\n&quot;);
+    return(0);
+}</code></pre>
+</article>
+</section><section class="sec" id="edu-sy5">
+  <div class="sechd">
+    <h2>实验5 二维数组<small>3 关 · 全部评测通过</small></h2>
+    <span class="badge">3/3 通过</span>
+    <a class="top" href="#top">↑ 顶部</a>
+  </div>
+  
+  <article class="card" id="q-edu-sy5-sy5.1">
+  <div class="cardhd">
+    <a class="qno" href="#q-edu-sy5-sy5.1">sy5.1</a>
+    <span class="ttl">sy5.1 字符串排序</span>
+    <span class="acts">
+      <button class="cp" data-copy="#include &lt;stdio.h&gt;
+#include &lt;string.h&gt;
+void Sort(char s[][81], int n);
+int main()
+{
+    int n, i;
+    char s[40][81];
+    if (scanf(&quot;%d&quot;, &amp;n) != 1)
+        return 0;
+    for (i = 0; i &lt; n; i++)
+        scanf(&quot;%80s&quot;, s[i]);
+    Sort(s, n);
+    for (i = 0; i &lt; n; i++)
+        printf(&quot;%s\n&quot;, s[i]);
+    return(0);
+}
+void Sort(char s[][81], int n)
+{
+    int i, j;
+    char t[81];
+    for (i = 0; i &lt; n - 1; i++)
+        for (j = 0; j &lt; n - 1 - i; j++)
+            if (strcmp(s[j], s[j + 1]) &gt; 0)
+            {
+                strcpy(t, s[j]);
+                strcpy(s[j], s[j + 1]);
+                strcpy(s[j + 1], t);
+            }
+}" data-label="复制代码">复制代码</button>
+      <button class="cp ghost" data-copy="【题目描述】
+从键盘任意输入n个字符串（0&lt;n&lt;40，每个字符串长度不大于80个字符），将这n个字符串按升序进行排序后输出。
+【输入说明】
+输入第一行只有一个数字n，代表排序字符串的个数。接下来有n行字符串。
+【输出说明】
+输出有n行排好序的字符串
+【输入样例】
+EFG
+BCD
+ABC
+【输出样例】
+ABC
+BCD
+EFG" data-label="复制题目">复制题目</button>
+    </span>
+  </div>
+  <pre class="stmt small">【题目描述】
+从键盘任意输入n个字符串（0&lt;n&lt;40，每个字符串长度不大于80个字符），将这n个字符串按升序进行排序后输出。
+【输入说明】
+输入第一行只有一个数字n，代表排序字符串的个数。接下来有n行字符串。
+【输出说明】
+输出有n行排好序的字符串
+【输入样例】
+EFG
+BCD
+ABC
+【输出样例】
+ABC
+BCD
+EFG</pre>
+  <div class="codehd"><span>C</span> 完整代码</div>
+  <pre class="src"><code>#include &lt;stdio.h&gt;
+#include &lt;string.h&gt;
+void Sort(char s[][81], int n);
+int main()
+{
+    int n, i;
+    char s[40][81];
+    if (scanf(&quot;%d&quot;, &amp;n) != 1)
+        return 0;
+    for (i = 0; i &lt; n; i++)
+        scanf(&quot;%80s&quot;, s[i]);
+    Sort(s, n);
+    for (i = 0; i &lt; n; i++)
+        printf(&quot;%s\n&quot;, s[i]);
+    return(0);
+}
+void Sort(char s[][81], int n)
+{
+    int i, j;
+    char t[81];
+    for (i = 0; i &lt; n - 1; i++)
+        for (j = 0; j &lt; n - 1 - i; j++)
+            if (strcmp(s[j], s[j + 1]) &gt; 0)
+            {
+                strcpy(t, s[j]);
+                strcpy(s[j], s[j + 1]);
+                strcpy(s[j + 1], t);
+            }
+}</code></pre>
+</article><article class="card" id="q-edu-sy5-sy5.2">
+  <div class="cardhd">
+    <a class="qno" href="#q-edu-sy5-sy5.2">sy5.2</a>
+    <span class="ttl">sy5.2 矩阵转置</span>
+    <span class="acts">
+      <button class="cp" data-copy="#include &lt;stdio.h&gt;
+int main()
+{
+    int m, n, i, j, a[40][40];
+    if (scanf(&quot;%d %d&quot;, &amp;m, &amp;n) != 2)
+        return 0;
+    for (i = 0; i &lt; m; i++)
+        for (j = 0; j &lt; n; j++)
+            scanf(&quot;%d&quot;, &amp;a[i][j]);
+    for (j = 0; j &lt; n; j++)
+    {
+        for (i = 0; i &lt; m; i++)
+            printf(&quot;%d &quot;, a[i][j]);
+        printf(&quot;\n&quot;);
+    }
+    return(0);
+}" data-label="复制代码">复制代码</button>
+      <button class="cp ghost" data-copy="【题目描述】
+将一个m*n的矩阵转置。转置即行变成列，列变成行。
+【输入说明】
+输入第一行包括两个数字，分别表示m和n，接下来有m行，每行有n个整数
+【输入样例】
+3 2
+1 2
+3 4
+5 6
+【输出样例】
+1 3 5
+2 4 6" data-label="复制题目">复制题目</button>
+    </span>
+  </div>
+  <pre class="stmt small">【题目描述】
+将一个m*n的矩阵转置。转置即行变成列，列变成行。
+【输入说明】
+输入第一行包括两个数字，分别表示m和n，接下来有m行，每行有n个整数
+【输入样例】
+3 2
+1 2
+3 4
+5 6
+【输出样例】
+1 3 5
+2 4 6</pre>
+  <div class="codehd"><span>C</span> 完整代码</div>
+  <pre class="src"><code>#include &lt;stdio.h&gt;
+int main()
+{
+    int m, n, i, j, a[40][40];
+    if (scanf(&quot;%d %d&quot;, &amp;m, &amp;n) != 2)
+        return 0;
+    for (i = 0; i &lt; m; i++)
+        for (j = 0; j &lt; n; j++)
+            scanf(&quot;%d&quot;, &amp;a[i][j]);
+    for (j = 0; j &lt; n; j++)
+    {
+        for (i = 0; i &lt; m; i++)
+            printf(&quot;%d &quot;, a[i][j]);
+        printf(&quot;\n&quot;);
+    }
+    return(0);
+}</code></pre>
+</article><article class="card" id="q-edu-sy5-sy5.3">
+  <div class="cardhd">
+    <a class="qno" href="#q-edu-sy5-sy5.3">sy5.3</a>
+    <span class="ttl">sy5.3 二维数组按行排序</span>
+    <span class="acts">
+      <button class="cp" data-copy="#include &lt;stdio.h&gt;
+int main()
+{
+    int n, m, i, j, k, t, a[100][100];
+    if (scanf(&quot;%d %d&quot;, &amp;n, &amp;m) != 2)
+        return 0;
+    for (i = 0; i &lt; n; i++)
+        for (j = 0; j &lt; m; j++)
+            scanf(&quot;%d&quot;, &amp;a[i][j]);
+    for (i = 0; i &lt; n; i++)
+        for (j = 0; j &lt; m - 1; j++)
+            for (k = 0; k &lt; m - 1 - j; k++)
+                if (a[i][k] &gt; a[i][k + 1])
+                {
+                    t = a[i][k];
+                    a[i][k] = a[i][k + 1];
+                    a[i][k + 1] = t;
+                }
+    for (i = 0; i &lt; n; i++)
+    {
+        for (j = 0; j &lt; m; j++)
+            printf(&quot;%d &quot;, a[i][j]);
+        printf(&quot;\n&quot;);
+    }
+    return(0);
+}" data-label="复制代码">复制代码</button>
+      <button class="cp ghost" data-copy="【题目描述】
+一个n×m（n和m均小于100）的整型二维数组，从键盘输入数据，并对该数组的每一行按从小到大的顺序排列后输出。
+【输入说明】:
+输入第一行包括两个数字分表表示n和m。接下来有n行数据，每行有m个整数，每个数之间有一个半角空格间隔。
+【输入样例】
+2 3
+3 2 1
+6 5 4
+【输出样例】
+1 2 3
+4 5 6" data-label="复制题目">复制题目</button>
+    </span>
+  </div>
+  <pre class="stmt small">【题目描述】
+一个n×m（n和m均小于100）的整型二维数组，从键盘输入数据，并对该数组的每一行按从小到大的顺序排列后输出。
+【输入说明】:
+输入第一行包括两个数字分表表示n和m。接下来有n行数据，每行有m个整数，每个数之间有一个半角空格间隔。
+【输入样例】
+2 3
+3 2 1
+6 5 4
+【输出样例】
+1 2 3
+4 5 6</pre>
+  <div class="codehd"><span>C</span> 完整代码</div>
+  <pre class="src"><code>#include &lt;stdio.h&gt;
+int main()
+{
+    int n, m, i, j, k, t, a[100][100];
+    if (scanf(&quot;%d %d&quot;, &amp;n, &amp;m) != 2)
+        return 0;
+    for (i = 0; i &lt; n; i++)
+        for (j = 0; j &lt; m; j++)
+            scanf(&quot;%d&quot;, &amp;a[i][j]);
+    for (i = 0; i &lt; n; i++)
+        for (j = 0; j &lt; m - 1; j++)
+            for (k = 0; k &lt; m - 1 - j; k++)
+                if (a[i][k] &gt; a[i][k + 1])
+                {
+                    t = a[i][k];
+                    a[i][k] = a[i][k + 1];
+                    a[i][k + 1] = t;
+                }
+    for (i = 0; i &lt; n; i++)
+    {
+        for (j = 0; j &lt; m; j++)
+            printf(&quot;%d &quot;, a[i][j]);
+        printf(&quot;\n&quot;);
+    }
+    return(0);
+}</code></pre>
+</article>
+</section><section class="sec" id="pg">
+  <div class="sechd">
+    <h2>程序设计作业<small>13 题 · 每题 10 分 · 老师未发布，代码备用</small></h2>
+    <span class="badge">13 题</span>
+    <a class="top" href="#top">↑ 顶部</a>
+  </div>
+  <p class="note">该作业平台状态为 level not publish（未发布），无法提交；程序已写好，发布后可直接粘贴。</p>
+  <article class="card" id="q-pg-第1题">
+  <div class="cardhd">
+    <a class="qno" href="#q-pg-第1题">第1题</a>
+    <span class="ttl">从键盘输入一行字符，删除其中的空格，并输出结果。</span>
+    <span class="acts">
+      <button class="cp" data-copy="/* 1. 从键盘输入一行字符，删除其中的空格并输出 */
+#include &lt;stdio.h&gt;
+int main(void)
+{
+    char s[200], t[200];
+    int i, j = 0;
+    printf(&quot;请输入一行字符: &quot;);
+    fgets(s, sizeof(s), stdin);
+    for (i = 0; s[i] != &#x27;\0&#x27;; i++)
+        if (s[i] != &#x27; &#x27;)
+            t[j++] = s[i];
+    t[j] = &#x27;\0&#x27;;
+    printf(&quot;删除空格后的结果: %s&quot;, t);
+    return 0;
+}" data-label="复制代码">复制代码</button>
+      <button class="cp ghost" data-copy="从键盘输入一行字符，删除其中的空格，并输出结果。" data-label="复制题目">复制题目</button>
+    </span>
+  </div>
+  <pre class="stmt small">从键盘输入一行字符，删除其中的空格，并输出结果。</pre>
+  <div class="codehd"><span>C</span> 完整代码</div>
+  <pre class="src"><code>/* 1. 从键盘输入一行字符，删除其中的空格并输出 */
+#include &lt;stdio.h&gt;
+int main(void)
+{
+    char s[200], t[200];
+    int i, j = 0;
+    printf(&quot;请输入一行字符: &quot;);
+    fgets(s, sizeof(s), stdin);
+    for (i = 0; s[i] != &#x27;\0&#x27;; i++)
+        if (s[i] != &#x27; &#x27;)
+            t[j++] = s[i];
+    t[j] = &#x27;\0&#x27;;
+    printf(&quot;删除空格后的结果: %s&quot;, t);
+    return 0;
+}</code></pre>
+</article><article class="card" id="q-pg-第2题">
+  <div class="cardhd">
+    <a class="qno" href="#q-pg-第2题">第2题</a>
+    <span class="ttl">从键盘数量两个字符串A和B，判断字符串B是否包含在字符串A中。</span>
+    <span class="acts">
+      <button class="cp" data-copy="/* 2. 输入两个字符串A、B，判断B是否包含在A中 */
+#include &lt;stdio.h&gt;
+#include &lt;string.h&gt;
+int main(void)
+{
+    char a[200], b[200];
+    printf(&quot;请输入字符串A: &quot;);
+    fgets(a, sizeof(a), stdin);
+    a[strcspn(a, &quot;\n&quot;)] = &#x27;\0&#x27;;
+    printf(&quot;请输入字符串B: &quot;);
+    fgets(b, sizeof(b), stdin);
+    b[strcspn(b, &quot;\n&quot;)] = &#x27;\0&#x27;;
+    if (strstr(a, b) != NULL)
+        printf(&quot;字符串B包含在字符串A中\n&quot;);
+    else
+        printf(&quot;字符串B不包含在字符串A中\n&quot;);
+    return 0;
+}" data-label="复制代码">复制代码</button>
+      <button class="cp ghost" data-copy="从键盘数量两个字符串A和B，判断字符串B是否包含在字符串A中。" data-label="复制题目">复制题目</button>
+    </span>
+  </div>
+  <pre class="stmt small">从键盘数量两个字符串A和B，判断字符串B是否包含在字符串A中。</pre>
+  <div class="codehd"><span>C</span> 完整代码</div>
+  <pre class="src"><code>/* 2. 输入两个字符串A、B，判断B是否包含在A中 */
+#include &lt;stdio.h&gt;
+#include &lt;string.h&gt;
+int main(void)
+{
+    char a[200], b[200];
+    printf(&quot;请输入字符串A: &quot;);
+    fgets(a, sizeof(a), stdin);
+    a[strcspn(a, &quot;\n&quot;)] = &#x27;\0&#x27;;
+    printf(&quot;请输入字符串B: &quot;);
+    fgets(b, sizeof(b), stdin);
+    b[strcspn(b, &quot;\n&quot;)] = &#x27;\0&#x27;;
+    if (strstr(a, b) != NULL)
+        printf(&quot;字符串B包含在字符串A中\n&quot;);
+    else
+        printf(&quot;字符串B不包含在字符串A中\n&quot;);
+    return 0;
+}</code></pre>
+</article><article class="card" id="q-pg-第3题">
+  <div class="cardhd">
+    <a class="qno" href="#q-pg-第3题">第3题</a>
+    <span class="ttl">从键盘输入一个m行n列的整型二维数组（m、n从键盘输入，m、n均大于0小于20），编程求数组中所有外围元素之和。</span>
+    <span class="acts">
+      <button class="cp" data-copy="/* 3. 输入m行n列的整型二维数组，求所有外围元素之和 */
+#include &lt;stdio.h&gt;
+int main(void)
+{
+    int m, n, i, j, a[20][20];
+    long sum = 0;
+    printf(&quot;请输入m和n: &quot;);
+    scanf(&quot;%d%d&quot;, &amp;m, &amp;n);
+    printf(&quot;请输入%d行%d列的数组: \n&quot;, m, n);
+    for (i = 0; i &lt; m; i++)
+        for (j = 0; j &lt; n; j++)
+            scanf(&quot;%d&quot;, &amp;a[i][j]);
+    for (i = 0; i &lt; m; i++)
+        for (j = 0; j &lt; n; j++)
+            if (i == 0 || i == m - 1 || j == 0 || j == n - 1)
+                sum += a[i][j];
+    printf(&quot;所有外围元素之和为: %ld\n&quot;, sum);
+    return 0;
+}" data-label="复制代码">复制代码</button>
+      <button class="cp ghost" data-copy="从键盘输入一个m行n列的整型二维数组（m、n从键盘输入，m、n均大于0小于20），编程求数组中所有外围元素之和。" data-label="复制题目">复制题目</button>
+    </span>
+  </div>
+  <pre class="stmt small">从键盘输入一个m行n列的整型二维数组（m、n从键盘输入，m、n均大于0小于20），编程求数组中所有外围元素之和。</pre>
+  <div class="codehd"><span>C</span> 完整代码</div>
+  <pre class="src"><code>/* 3. 输入m行n列的整型二维数组，求所有外围元素之和 */
+#include &lt;stdio.h&gt;
+int main(void)
+{
+    int m, n, i, j, a[20][20];
+    long sum = 0;
+    printf(&quot;请输入m和n: &quot;);
+    scanf(&quot;%d%d&quot;, &amp;m, &amp;n);
+    printf(&quot;请输入%d行%d列的数组: \n&quot;, m, n);
+    for (i = 0; i &lt; m; i++)
+        for (j = 0; j &lt; n; j++)
+            scanf(&quot;%d&quot;, &amp;a[i][j]);
+    for (i = 0; i &lt; m; i++)
+        for (j = 0; j &lt; n; j++)
+            if (i == 0 || i == m - 1 || j == 0 || j == n - 1)
+                sum += a[i][j];
+    printf(&quot;所有外围元素之和为: %ld\n&quot;, sum);
+    return 0;
+}</code></pre>
+</article><article class="card" id="q-pg-第4题">
+  <div class="cardhd">
+    <a class="qno" href="#q-pg-第4题">第4题</a>
+    <span class="ttl">假设有一个数组包含n（n&lt;20）个元素，其元素有序（升序），要求任意输入一个整数，将其有序地插入数组中。</span>
+    <span class="acts">
+      <button class="cp" data-copy="/* 4. 有n(n&lt;20)个元素的有序（升序）数组，输入一个整数将其有序插入 */
+#include &lt;stdio.h&gt;
+int main(void)
+{
+    int n, i, x, a[20];
+    printf(&quot;请输入元素个数n(n&lt;20): &quot;);
+    scanf(&quot;%d&quot;, &amp;n);
+    printf(&quot;请按升序输入%d个整数: &quot;, n);
+    for (i = 0; i &lt; n; i++)
+        scanf(&quot;%d&quot;, &amp;a[i]);
+    printf(&quot;请输入要插入的整数: &quot;);
+    scanf(&quot;%d&quot;, &amp;x);
+    for (i = n - 1; i &gt;= 0 &amp;&amp; a[i] &gt; x; i--)
+        a[i + 1] = a[i];
+    a[i + 1] = x;
+    printf(&quot;插入后的数组: &quot;);
+    for (i = 0; i &lt;= n; i++)
+        printf(&quot;%d &quot;, a[i]);
+    printf(&quot;\n&quot;);
+    return 0;
+}" data-label="复制代码">复制代码</button>
+      <button class="cp ghost" data-copy="假设有一个数组包含n（n&lt;20）个元素，其元素有序（升序），要求任意输入一个整数，将其有序地插入数组中。" data-label="复制题目">复制题目</button>
+    </span>
+  </div>
+  <pre class="stmt small">假设有一个数组包含n（n&lt;20）个元素，其元素有序（升序），要求任意输入一个整数，将其有序地插入数组中。</pre>
+  <div class="codehd"><span>C</span> 完整代码</div>
+  <pre class="src"><code>/* 4. 有n(n&lt;20)个元素的有序（升序）数组，输入一个整数将其有序插入 */
+#include &lt;stdio.h&gt;
+int main(void)
+{
+    int n, i, x, a[20];
+    printf(&quot;请输入元素个数n(n&lt;20): &quot;);
+    scanf(&quot;%d&quot;, &amp;n);
+    printf(&quot;请按升序输入%d个整数: &quot;, n);
+    for (i = 0; i &lt; n; i++)
+        scanf(&quot;%d&quot;, &amp;a[i]);
+    printf(&quot;请输入要插入的整数: &quot;);
+    scanf(&quot;%d&quot;, &amp;x);
+    for (i = n - 1; i &gt;= 0 &amp;&amp; a[i] &gt; x; i--)
+        a[i + 1] = a[i];
+    a[i + 1] = x;
+    printf(&quot;插入后的数组: &quot;);
+    for (i = 0; i &lt;= n; i++)
+        printf(&quot;%d &quot;, a[i]);
+    printf(&quot;\n&quot;);
+    return 0;
+}</code></pre>
+</article><article class="card" id="q-pg-第5题">
+  <div class="cardhd">
+    <a class="qno" href="#q-pg-第5题">第5题</a>
+    <span class="ttl">输入一个m行n列的整型数组(m、n从键盘输入，m,n均大于0小于20)，求出这个数组的“鞍点”。鞍点是指这个元素</span>
+    <span class="acts">
+      <button class="cp" data-copy="/* 5. 求m行n列数组的鞍点（行上最大、列上最小），无鞍点输出No. */
+#include &lt;stdio.h&gt;
+int main(void)
+{
+    int m, n, i, j, k, a[20][20], found = 0, rowmax, colmin;
+    printf(&quot;请输入m和n: &quot;);
+    scanf(&quot;%d%d&quot;, &amp;m, &amp;n);
+    printf(&quot;请输入%d行%d列的数组: \n&quot;, m, n);
+    for (i = 0; i &lt; m; i++)
+        for (j = 0; j &lt; n; j++)
+            scanf(&quot;%d&quot;, &amp;a[i][j]);
+    for (i = 0; i &lt; m; i++)
+        for (j = 0; j &lt; n; j++) {
+            rowmax = 1;
+            for (k = 0; k &lt; n; k++)
+                if (a[i][k] &gt; a[i][j]) rowmax = 0;
+            colmin = 1;
+            for (k = 0; k &lt; m; k++)
+                if (a[k][j] &lt; a[i][j]) colmin = 0;
+            if (rowmax &amp;&amp; colmin) {
+                found = 1;
+                printf(&quot;鞍点位置: 第%d行第%d列, 鞍点值: %d\n&quot;, i + 1, j + 1, a[i][j]);
+            }
+        }
+    if (!found) printf(&quot;No.\n&quot;);
+    return 0;
+}" data-label="复制代码">复制代码</button>
+      <button class="cp ghost" data-copy="输入一个m行n列的整型数组(m、n从键盘输入，m,n均大于0小于20)，求出这个数组的“鞍点”。鞍点是指这个元素在所处的行上最大，列上最小。请输出这个鞍点的位置及鞍点的值（鞍点有可能有多个，多个鞍点，输出时每个鞍点的信息独立成行）。如果没有鞍点，请输出No." data-label="复制题目">复制题目</button>
+    </span>
+  </div>
+  <pre class="stmt small">输入一个m行n列的整型数组(m、n从键盘输入，m,n均大于0小于20)，求出这个数组的“鞍点”。鞍点是指这个元素在所处的行上最大，列上最小。请输出这个鞍点的位置及鞍点的值（鞍点有可能有多个，多个鞍点，输出时每个鞍点的信息独立成行）。如果没有鞍点，请输出No.</pre>
+  <div class="codehd"><span>C</span> 完整代码</div>
+  <pre class="src"><code>/* 5. 求m行n列数组的鞍点（行上最大、列上最小），无鞍点输出No. */
+#include &lt;stdio.h&gt;
+int main(void)
+{
+    int m, n, i, j, k, a[20][20], found = 0, rowmax, colmin;
+    printf(&quot;请输入m和n: &quot;);
+    scanf(&quot;%d%d&quot;, &amp;m, &amp;n);
+    printf(&quot;请输入%d行%d列的数组: \n&quot;, m, n);
+    for (i = 0; i &lt; m; i++)
+        for (j = 0; j &lt; n; j++)
+            scanf(&quot;%d&quot;, &amp;a[i][j]);
+    for (i = 0; i &lt; m; i++)
+        for (j = 0; j &lt; n; j++) {
+            rowmax = 1;
+            for (k = 0; k &lt; n; k++)
+                if (a[i][k] &gt; a[i][j]) rowmax = 0;
+            colmin = 1;
+            for (k = 0; k &lt; m; k++)
+                if (a[k][j] &lt; a[i][j]) colmin = 0;
+            if (rowmax &amp;&amp; colmin) {
+                found = 1;
+                printf(&quot;鞍点位置: 第%d行第%d列, 鞍点值: %d\n&quot;, i + 1, j + 1, a[i][j]);
+            }
+        }
+    if (!found) printf(&quot;No.\n&quot;);
+    return 0;
+}</code></pre>
+</article><article class="card" id="q-pg-第6题">
+  <div class="cardhd">
+    <a class="qno" href="#q-pg-第6题">第6题</a>
+    <span class="ttl">输出“魔方阵”。所谓魔方阵是指矩阵的每一行、每一列和对角线之和均相等。例如当n等于3时，三阶魔方阵为：
+8 1 </span>
+    <span class="acts">
+      <button class="cp" data-copy="/* 6. 输出1~n*n的魔方阵（每行、每列、两条对角线之和均相等），n&lt;=6 */
+#include &lt;stdio.h&gt;
+#define MAX 6
+void oddSquare(int n, int a[MAX][MAX])
+{
+    int i = 0, j = n / 2, v, ni, nj;
+    for (v = 1; v &lt;= n * n; v++) {
+        a[i][j] = v;
+        ni = (i - 1 + n) % n;
+        nj = (j + 1) % n;
+        if (a[ni][nj] != 0) {
+            ni = (i + 1) % n;
+            nj = j;
+        }
+        i = ni;
+        j = nj;
+    }
+}
+int main(void)
+{
+    int n, i, j, m, k, a[MAX][MAX] = {0}, M[MAX][MAX] = {0}, t;
+    printf(&quot;请输入n(1&lt;=n&lt;=6): &quot;);
+    scanf(&quot;%d&quot;, &amp;n);
+    if (n &lt; 1 || n &gt; 6) { printf(&quot;输入错误\n&quot;); return 0; }
+    if (n == 2) { printf(&quot;2阶魔方阵不存在\n&quot;); return 0; }
+    if (n % 2 == 1) {
+        oddSquare(n, a);
+    } else if (n % 4 == 0) {
+        for (i = 0; i &lt; n; i++)
+            for (j = 0; j &lt; n; j++)
+                a[i][j] = i * n + j + 1;
+        for (i = 0; i &lt; n; i++)
+            for (j = 0; j &lt; n; j++)
+                if (((i % 4 == 0 || i % 4 == 3) &amp;&amp; (j % 4 == 0 || j % 4 == 3)) ||
+                    ((i % 4 == 1 || i % 4 == 2) &amp;&amp; (j % 4 == 1 || j % 4 == 2)))
+                    a[i][j] = n * n + 1 - a[i][j];
+    } else {
+        m = n / 2;
+        k = (n - 2) / 4;
+        oddSquare(m, M);
+        for (i = 0; i &lt; m; i++)
+            for (j = 0; j &lt; m; j++) {
+                a[i][j] = M[i][j];
+                a[i][j + m] = M[i][j] + 2 * m * m;
+                a[i + m][j] = M[i][j] + 3 * m * m;
+                a[i + m][j + m] = M[i][j] + m * m;
+            }
+        for (i = 0; i &lt; m; i++) {
+            if (i == k) {
+                t = a[i][k]; a[i][k] = a[i + m][k]; a[i + m][k] = t;
+            } else {
+                for (j = 0; j &lt; k; j++) {
+                    t = a[i][j]; a[i][j] = a[i + m][j]; a[i + m][j] = t;
+                }
+            }
+        }
+    }
+    printf(&quot;%d阶魔方阵: \n&quot;, n);
+    for (i = 0; i &lt; n; i++) {
+        for (j = 0; j &lt; n; j++)
+            printf(&quot;%4d&quot;, a[i][j]);
+        printf(&quot;\n&quot;);
+    }
+    return 0;
+}" data-label="复制代码">复制代码</button>
+      <button class="cp ghost" data-copy="输出“魔方阵”。所谓魔方阵是指矩阵的每一行、每一列和对角线之和均相等。例如当n等于3时，三阶魔方阵为：
+8 1 6
+3 5 7
+4 9 2
+输出1～n2的魔方阵，n从键盘输入，n&lt;=6。" data-label="复制题目">复制题目</button>
+    </span>
+  </div>
+  <pre class="stmt small">输出“魔方阵”。所谓魔方阵是指矩阵的每一行、每一列和对角线之和均相等。例如当n等于3时，三阶魔方阵为：
+8 1 6
+3 5 7
+4 9 2
+输出1～n2的魔方阵，n从键盘输入，n&lt;=6。</pre>
+  <div class="codehd"><span>C</span> 完整代码</div>
+  <pre class="src"><code>/* 6. 输出1~n*n的魔方阵（每行、每列、两条对角线之和均相等），n&lt;=6 */
+#include &lt;stdio.h&gt;
+#define MAX 6
+void oddSquare(int n, int a[MAX][MAX])
+{
+    int i = 0, j = n / 2, v, ni, nj;
+    for (v = 1; v &lt;= n * n; v++) {
+        a[i][j] = v;
+        ni = (i - 1 + n) % n;
+        nj = (j + 1) % n;
+        if (a[ni][nj] != 0) {
+            ni = (i + 1) % n;
+            nj = j;
+        }
+        i = ni;
+        j = nj;
+    }
+}
+int main(void)
+{
+    int n, i, j, m, k, a[MAX][MAX] = {0}, M[MAX][MAX] = {0}, t;
+    printf(&quot;请输入n(1&lt;=n&lt;=6): &quot;);
+    scanf(&quot;%d&quot;, &amp;n);
+    if (n &lt; 1 || n &gt; 6) { printf(&quot;输入错误\n&quot;); return 0; }
+    if (n == 2) { printf(&quot;2阶魔方阵不存在\n&quot;); return 0; }
+    if (n % 2 == 1) {
+        oddSquare(n, a);
+    } else if (n % 4 == 0) {
+        for (i = 0; i &lt; n; i++)
+            for (j = 0; j &lt; n; j++)
+                a[i][j] = i * n + j + 1;
+        for (i = 0; i &lt; n; i++)
+            for (j = 0; j &lt; n; j++)
+                if (((i % 4 == 0 || i % 4 == 3) &amp;&amp; (j % 4 == 0 || j % 4 == 3)) ||
+                    ((i % 4 == 1 || i % 4 == 2) &amp;&amp; (j % 4 == 1 || j % 4 == 2)))
+                    a[i][j] = n * n + 1 - a[i][j];
+    } else {
+        m = n / 2;
+        k = (n - 2) / 4;
+        oddSquare(m, M);
+        for (i = 0; i &lt; m; i++)
+            for (j = 0; j &lt; m; j++) {
+                a[i][j] = M[i][j];
+                a[i][j + m] = M[i][j] + 2 * m * m;
+                a[i + m][j] = M[i][j] + 3 * m * m;
+                a[i + m][j + m] = M[i][j] + m * m;
+            }
+        for (i = 0; i &lt; m; i++) {
+            if (i == k) {
+                t = a[i][k]; a[i][k] = a[i + m][k]; a[i + m][k] = t;
+            } else {
+                for (j = 0; j &lt; k; j++) {
+                    t = a[i][j]; a[i][j] = a[i + m][j]; a[i + m][j] = t;
+                }
+            }
+        }
+    }
+    printf(&quot;%d阶魔方阵: \n&quot;, n);
+    for (i = 0; i &lt; n; i++) {
+        for (j = 0; j &lt; n; j++)
+            printf(&quot;%4d&quot;, a[i][j]);
+        printf(&quot;\n&quot;);
+    }
+    return 0;
+}</code></pre>
+</article><article class="card" id="q-pg-第7题">
+  <div class="cardhd">
+    <a class="qno" href="#q-pg-第7题">第7题</a>
+    <span class="ttl">设班级有n（n从键盘输入，n&lt;=40）名学生，用一个三列的二维数组存放学生信息，第一列存放学号，第二列存放英语成</span>
+    <span class="acts">
+      <button class="cp" data-copy="/* 7. n(n&lt;=40)名学生，三维数组存学号/英语/数学，求两科平均分并输出两科都低于平均分的学生 */
+#include &lt;stdio.h&gt;
+int main(void)
+{
+    int n, i, id[40], en[40], ma[40], se = 0, sm = 0;
+    printf(&quot;请输入学生人数n(n&lt;=40): &quot;);
+    scanf(&quot;%d&quot;, &amp;n);
+    for (i = 0; i &lt; n; i++) {
+        printf(&quot;请输入第%d个学生的学号、英语成绩、数学成绩: &quot;, i + 1);
+        scanf(&quot;%d%d%d&quot;, &amp;id[i], &amp;en[i], &amp;ma[i]);
+        se += en[i];
+        sm += ma[i];
+    }
+    printf(&quot;英语平均分: %.2f\n&quot;, (double)se / n);
+    printf(&quot;数学平均分: %.2f\n&quot;, (double)sm / n);
+    printf(&quot;两科都低于平均分的学生: \n&quot;);
+    for (i = 0; i &lt; n; i++)
+        if (en[i] * n &lt; se &amp;&amp; ma[i] * n &lt; sm)
+            printf(&quot;学号: %d, 英语: %d, 数学: %d\n&quot;, id[i], en[i], ma[i]);
+    return 0;
+}" data-label="复制代码">复制代码</button>
+      <button class="cp ghost" data-copy="设班级有n（n从键盘输入，n&lt;=40）名学生，用一个三列的二维数组存放学生信息，第一列存放学号，第二列存放英语成绩，第三列存放数学成绩，编程求班级的数学和英语的平均分，并输出两科都低于平均分的学生的信息。" data-label="复制题目">复制题目</button>
+    </span>
+  </div>
+  <pre class="stmt small">设班级有n（n从键盘输入，n&lt;=40）名学生，用一个三列的二维数组存放学生信息，第一列存放学号，第二列存放英语成绩，第三列存放数学成绩，编程求班级的数学和英语的平均分，并输出两科都低于平均分的学生的信息。</pre>
+  <div class="codehd"><span>C</span> 完整代码</div>
+  <pre class="src"><code>/* 7. n(n&lt;=40)名学生，三维数组存学号/英语/数学，求两科平均分并输出两科都低于平均分的学生 */
+#include &lt;stdio.h&gt;
+int main(void)
+{
+    int n, i, id[40], en[40], ma[40], se = 0, sm = 0;
+    printf(&quot;请输入学生人数n(n&lt;=40): &quot;);
+    scanf(&quot;%d&quot;, &amp;n);
+    for (i = 0; i &lt; n; i++) {
+        printf(&quot;请输入第%d个学生的学号、英语成绩、数学成绩: &quot;, i + 1);
+        scanf(&quot;%d%d%d&quot;, &amp;id[i], &amp;en[i], &amp;ma[i]);
+        se += en[i];
+        sm += ma[i];
+    }
+    printf(&quot;英语平均分: %.2f\n&quot;, (double)se / n);
+    printf(&quot;数学平均分: %.2f\n&quot;, (double)sm / n);
+    printf(&quot;两科都低于平均分的学生: \n&quot;);
+    for (i = 0; i &lt; n; i++)
+        if (en[i] * n &lt; se &amp;&amp; ma[i] * n &lt; sm)
+            printf(&quot;学号: %d, 英语: %d, 数学: %d\n&quot;, id[i], en[i], ma[i]);
+    return 0;
+}</code></pre>
+</article><article class="card" id="q-pg-第8题">
+  <div class="cardhd">
+    <a class="qno" href="#q-pg-第8题">第8题</a>
+    <span class="ttl">编程实现打印杨辉三角形前n（n从键盘输入，n&lt;=20）行。例如当n=8时，输出形式如下：
+1 
+1 1
+1 2 </span>
+    <span class="acts">
+      <button class="cp" data-copy="/* 8. 打印杨辉三角形前n行(n&lt;=20) */
+#include &lt;stdio.h&gt;
+int main(void)
+{
+    int n, i, j, a[20][20] = {0};
+    printf(&quot;请输入行数n(n&lt;=20): &quot;);
+    scanf(&quot;%d&quot;, &amp;n);
+    for (i = 0; i &lt; n; i++) {
+        a[i][0] = 1;
+        a[i][i] = 1;
+        for (j = 1; j &lt; i; j++)
+            a[i][j] = a[i - 1][j - 1] + a[i - 1][j];
+    }
+    for (i = 0; i &lt; n; i++) {
+        for (j = 0; j &lt;= i; j++)
+            printf(&quot;%d &quot;, a[i][j]);
+        printf(&quot;\n&quot;);
+    }
+    return 0;
+}" data-label="复制代码">复制代码</button>
+      <button class="cp ghost" data-copy="编程实现打印杨辉三角形前n（n从键盘输入，n&lt;=20）行。例如当n=8时，输出形式如下：
+1 
+1 1
+1 2 1 
+1 3 3 1
+1 4 6 4 1
+1 5 10 10 5 1
+1 6 15 20 15 6 1
+1 7 21 35 35 21 7 1" data-label="复制题目">复制题目</button>
+    </span>
+  </div>
+  <pre class="stmt small">编程实现打印杨辉三角形前n（n从键盘输入，n&lt;=20）行。例如当n=8时，输出形式如下：
+1 
+1 1
+1 2 1 
+1 3 3 1
+1 4 6 4 1
+1 5 10 10 5 1
+1 6 15 20 15 6 1
+1 7 21 35 35 21 7 1</pre>
+  <div class="codehd"><span>C</span> 完整代码</div>
+  <pre class="src"><code>/* 8. 打印杨辉三角形前n行(n&lt;=20) */
+#include &lt;stdio.h&gt;
+int main(void)
+{
+    int n, i, j, a[20][20] = {0};
+    printf(&quot;请输入行数n(n&lt;=20): &quot;);
+    scanf(&quot;%d&quot;, &amp;n);
+    for (i = 0; i &lt; n; i++) {
+        a[i][0] = 1;
+        a[i][i] = 1;
+        for (j = 1; j &lt; i; j++)
+            a[i][j] = a[i - 1][j - 1] + a[i - 1][j];
+    }
+    for (i = 0; i &lt; n; i++) {
+        for (j = 0; j &lt;= i; j++)
+            printf(&quot;%d &quot;, a[i][j]);
+        printf(&quot;\n&quot;);
+    }
+    return 0;
+}</code></pre>
+</article><article class="card" id="q-pg-第9题">
+  <div class="cardhd">
+    <a class="qno" href="#q-pg-第9题">第9题</a>
+    <span class="ttl">将若干个整数（不多于30个），使用插入排序法按从小到大顺序排。</span>
+    <span class="acts">
+      <button class="cp" data-copy="/* 9. 将不多于30个整数用插入排序法按从小到大顺序排序 */
+#include &lt;stdio.h&gt;
+int main(void)
+{
+    int n, i, j, t, a[30];
+    printf(&quot;请输入整数个数n(n&lt;=30): &quot;);
+    scanf(&quot;%d&quot;, &amp;n);
+    printf(&quot;请输入%d个整数: &quot;, n);
+    for (i = 0; i &lt; n; i++)
+        scanf(&quot;%d&quot;, &amp;a[i]);
+    for (i = 1; i &lt; n; i++) {
+        t = a[i];
+        for (j = i - 1; j &gt;= 0 &amp;&amp; a[j] &gt; t; j--)
+            a[j + 1] = a[j];
+        a[j + 1] = t;
+    }
+    printf(&quot;排序后的结果: &quot;);
+    for (i = 0; i &lt; n; i++)
+        printf(&quot;%d &quot;, a[i]);
+    printf(&quot;\n&quot;);
+    return 0;
+}" data-label="复制代码">复制代码</button>
+      <button class="cp ghost" data-copy="将若干个整数（不多于30个），使用插入排序法按从小到大顺序排。" data-label="复制题目">复制题目</button>
+    </span>
+  </div>
+  <pre class="stmt small">将若干个整数（不多于30个），使用插入排序法按从小到大顺序排。</pre>
+  <div class="codehd"><span>C</span> 完整代码</div>
+  <pre class="src"><code>/* 9. 将不多于30个整数用插入排序法按从小到大顺序排序 */
+#include &lt;stdio.h&gt;
+int main(void)
+{
+    int n, i, j, t, a[30];
+    printf(&quot;请输入整数个数n(n&lt;=30): &quot;);
+    scanf(&quot;%d&quot;, &amp;n);
+    printf(&quot;请输入%d个整数: &quot;, n);
+    for (i = 0; i &lt; n; i++)
+        scanf(&quot;%d&quot;, &amp;a[i]);
+    for (i = 1; i &lt; n; i++) {
+        t = a[i];
+        for (j = i - 1; j &gt;= 0 &amp;&amp; a[j] &gt; t; j--)
+            a[j + 1] = a[j];
+        a[j + 1] = t;
+    }
+    printf(&quot;排序后的结果: &quot;);
+    for (i = 0; i &lt; n; i++)
+        printf(&quot;%d &quot;, a[i]);
+    printf(&quot;\n&quot;);
+    return 0;
+}</code></pre>
+</article><article class="card" id="q-pg-第10题">
+  <div class="cardhd">
+    <a class="qno" href="#q-pg-第10题">第10题</a>
+    <span class="ttl">从键盘输入n（n从键盘输入，n&lt;=100）个数存放在数组中，输出其中的最大数和最小数及他们对应的下标。</span>
+    <span class="acts">
+      <button class="cp" data-copy="/* 10. 输入n(n&lt;=100)个数，输出最大数、最小数及其下标 */
+#include &lt;stdio.h&gt;
+int main(void)
+{
+    int n, i, a[100], maxi = 0, mini = 0;
+    printf(&quot;请输入个数n(n&lt;=100): &quot;);
+    scanf(&quot;%d&quot;, &amp;n);
+    printf(&quot;请输入%d个数: &quot;, n);
+    for (i = 0; i &lt; n; i++)
+        scanf(&quot;%d&quot;, &amp;a[i]);
+    for (i = 1; i &lt; n; i++) {
+        if (a[i] &gt; a[maxi]) maxi = i;
+        if (a[i] &lt; a[mini]) mini = i;
+    }
+    printf(&quot;最大数: %d, 对应下标: %d\n&quot;, a[maxi], maxi);
+    printf(&quot;最小数: %d, 对应下标: %d\n&quot;, a[mini], mini);
+    return 0;
+}" data-label="复制代码">复制代码</button>
+      <button class="cp ghost" data-copy="从键盘输入n（n从键盘输入，n&lt;=100）个数存放在数组中，输出其中的最大数和最小数及他们对应的下标。" data-label="复制题目">复制题目</button>
+    </span>
+  </div>
+  <pre class="stmt small">从键盘输入n（n从键盘输入，n&lt;=100）个数存放在数组中，输出其中的最大数和最小数及他们对应的下标。</pre>
+  <div class="codehd"><span>C</span> 完整代码</div>
+  <pre class="src"><code>/* 10. 输入n(n&lt;=100)个数，输出最大数、最小数及其下标 */
+#include &lt;stdio.h&gt;
+int main(void)
+{
+    int n, i, a[100], maxi = 0, mini = 0;
+    printf(&quot;请输入个数n(n&lt;=100): &quot;);
+    scanf(&quot;%d&quot;, &amp;n);
+    printf(&quot;请输入%d个数: &quot;, n);
+    for (i = 0; i &lt; n; i++)
+        scanf(&quot;%d&quot;, &amp;a[i]);
+    for (i = 1; i &lt; n; i++) {
+        if (a[i] &gt; a[maxi]) maxi = i;
+        if (a[i] &lt; a[mini]) mini = i;
+    }
+    printf(&quot;最大数: %d, 对应下标: %d\n&quot;, a[maxi], maxi);
+    printf(&quot;最小数: %d, 对应下标: %d\n&quot;, a[mini], mini);
+    return 0;
+}</code></pre>
+</article><article class="card" id="q-pg-第11题">
+  <div class="cardhd">
+    <a class="qno" href="#q-pg-第11题">第11题</a>
+    <span class="ttl">班级的n（n从键盘输入，n&lt;=40）名学生的某门课成绩存放在数组中，统计各等级的人数，其中：优： 90~100；</span>
+    <span class="acts">
+      <button class="cp" data-copy="/* 11. n(n&lt;=40)名学生成绩，统计优、良、中、及格、不及格人数 */
+#include &lt;stdio.h&gt;
+int main(void)
+{
+    int n, i, s, c1 = 0, c2 = 0, c3 = 0, c4 = 0, c5 = 0;
+    printf(&quot;请输入学生人数n(n&lt;=40): &quot;);
+    scanf(&quot;%d&quot;, &amp;n);
+    printf(&quot;请输入%d名学生的成绩: &quot;, n);
+    for (i = 0; i &lt; n; i++) {
+        scanf(&quot;%d&quot;, &amp;s);
+        if (s &gt;= 90 &amp;&amp; s &lt;= 100) c1++;
+        else if (s &gt;= 80) c2++;
+        else if (s &gt;= 70) c3++;
+        else if (s &gt;= 60) c4++;
+        else c5++;
+    }
+    printf(&quot;优(90~100): %d人\n&quot;, c1);
+    printf(&quot;良(80~89): %d人\n&quot;, c2);
+    printf(&quot;中(70~79): %d人\n&quot;, c3);
+    printf(&quot;及格(60~69): %d人\n&quot;, c4);
+    printf(&quot;不及格(&lt;60): %d人\n&quot;, c5);
+    return 0;
+}" data-label="复制代码">复制代码</button>
+      <button class="cp ghost" data-copy="班级的n（n从键盘输入，n&lt;=40）名学生的某门课成绩存放在数组中，统计各等级的人数，其中：优： 90~100；良：80~89；中：70~79；及格：60~69；不及格：分数&lt;60。" data-label="复制题目">复制题目</button>
+    </span>
+  </div>
+  <pre class="stmt small">班级的n（n从键盘输入，n&lt;=40）名学生的某门课成绩存放在数组中，统计各等级的人数，其中：优： 90~100；良：80~89；中：70~79；及格：60~69；不及格：分数&lt;60。</pre>
+  <div class="codehd"><span>C</span> 完整代码</div>
+  <pre class="src"><code>/* 11. n(n&lt;=40)名学生成绩，统计优、良、中、及格、不及格人数 */
+#include &lt;stdio.h&gt;
+int main(void)
+{
+    int n, i, s, c1 = 0, c2 = 0, c3 = 0, c4 = 0, c5 = 0;
+    printf(&quot;请输入学生人数n(n&lt;=40): &quot;);
+    scanf(&quot;%d&quot;, &amp;n);
+    printf(&quot;请输入%d名学生的成绩: &quot;, n);
+    for (i = 0; i &lt; n; i++) {
+        scanf(&quot;%d&quot;, &amp;s);
+        if (s &gt;= 90 &amp;&amp; s &lt;= 100) c1++;
+        else if (s &gt;= 80) c2++;
+        else if (s &gt;= 70) c3++;
+        else if (s &gt;= 60) c4++;
+        else c5++;
+    }
+    printf(&quot;优(90~100): %d人\n&quot;, c1);
+    printf(&quot;良(80~89): %d人\n&quot;, c2);
+    printf(&quot;中(70~79): %d人\n&quot;, c3);
+    printf(&quot;及格(60~69): %d人\n&quot;, c4);
+    printf(&quot;不及格(&lt;60): %d人\n&quot;, c5);
+    return 0;
+}</code></pre>
+</article><article class="card" id="q-pg-第12题">
+  <div class="cardhd">
+    <a class="qno" href="#q-pg-第12题">第12题</a>
+    <span class="ttl">将数组中n（n从键盘输入，n&lt;=30）个元素按逆序重新存放。</span>
+    <span class="acts">
+      <button class="cp" data-copy="/* 12. 将数组n(n&lt;=30)个元素按逆序重新存放 */
+#include &lt;stdio.h&gt;
+int main(void)
+{
+    int n, i, t, a[30];
+    printf(&quot;请输入元素个数n(n&lt;=30): &quot;);
+    scanf(&quot;%d&quot;, &amp;n);
+    printf(&quot;请输入%d个整数: &quot;, n);
+    for (i = 0; i &lt; n; i++)
+        scanf(&quot;%d&quot;, &amp;a[i]);
+    for (i = 0; i &lt; n / 2; i++) {
+        t = a[i];
+        a[i] = a[n - 1 - i];
+        a[n - 1 - i] = t;
+    }
+    printf(&quot;逆序后的数组: &quot;);
+    for (i = 0; i &lt; n; i++)
+        printf(&quot;%d &quot;, a[i]);
+    printf(&quot;\n&quot;);
+    return 0;
+}" data-label="复制代码">复制代码</button>
+      <button class="cp ghost" data-copy="将数组中n（n从键盘输入，n&lt;=30）个元素按逆序重新存放。" data-label="复制题目">复制题目</button>
+    </span>
+  </div>
+  <pre class="stmt small">将数组中n（n从键盘输入，n&lt;=30）个元素按逆序重新存放。</pre>
+  <div class="codehd"><span>C</span> 完整代码</div>
+  <pre class="src"><code>/* 12. 将数组n(n&lt;=30)个元素按逆序重新存放 */
+#include &lt;stdio.h&gt;
+int main(void)
+{
+    int n, i, t, a[30];
+    printf(&quot;请输入元素个数n(n&lt;=30): &quot;);
+    scanf(&quot;%d&quot;, &amp;n);
+    printf(&quot;请输入%d个整数: &quot;, n);
+    for (i = 0; i &lt; n; i++)
+        scanf(&quot;%d&quot;, &amp;a[i]);
+    for (i = 0; i &lt; n / 2; i++) {
+        t = a[i];
+        a[i] = a[n - 1 - i];
+        a[n - 1 - i] = t;
+    }
+    printf(&quot;逆序后的数组: &quot;);
+    for (i = 0; i &lt; n; i++)
+        printf(&quot;%d &quot;, a[i]);
+    printf(&quot;\n&quot;);
+    return 0;
+}</code></pre>
+</article><article class="card" id="q-pg-第13题">
+  <div class="cardhd">
+    <a class="qno" href="#q-pg-第13题">第13题</a>
+    <span class="ttl">定义一个长度为n（n从键盘输入，n&lt;=100）整型数组，按顺序赋予从2开始的偶数，然后按顺序每5个数求出一个平均</span>
+    <span class="acts">
+      <button class="cp" data-copy="/* 13. 长度n(n&lt;=100)的整型数组依次赋从2开始的偶数，每5个数求平均放入另一数组，末尾不足5个按实际个数求平均 */
+#include &lt;stdio.h&gt;
+int main(void)
+{
+    int n, i, cnt = 0, a[100], k = 0;
+    double sum = 0, b[20];
+    printf(&quot;请输入n(n&lt;=100): &quot;);
+    scanf(&quot;%d&quot;, &amp;n);
+    for (i = 0; i &lt; n; i++)
+        a[i] = 2 * (i + 1);
+    for (i = 0; i &lt; n; i++) {
+        sum += a[i];
+        cnt++;
+        if (cnt == 5 || i == n - 1) {
+            b[k++] = sum / cnt;
+            sum = 0;
+            cnt = 0;
+        }
+    }
+    printf(&quot;平均值数组: &quot;);
+    for (i = 0; i &lt; k; i++)
+        printf(&quot;%.2f &quot;, b[i]);
+    printf(&quot;\n&quot;);
+    return 0;
+}" data-label="复制代码">复制代码</button>
+      <button class="cp ghost" data-copy="定义一个长度为n（n从键盘输入，n&lt;=100）整型数组，按顺序赋予从2开始的偶数，然后按顺序每5个数求出一个平均值，放在另一个数组中，最后不够5个数时，余下的算平均值即可。输出平均值这个数组。" data-label="复制题目">复制题目</button>
+    </span>
+  </div>
+  <pre class="stmt small">定义一个长度为n（n从键盘输入，n&lt;=100）整型数组，按顺序赋予从2开始的偶数，然后按顺序每5个数求出一个平均值，放在另一个数组中，最后不够5个数时，余下的算平均值即可。输出平均值这个数组。</pre>
+  <div class="codehd"><span>C</span> 完整代码</div>
+  <pre class="src"><code>/* 13. 长度n(n&lt;=100)的整型数组依次赋从2开始的偶数，每5个数求平均放入另一数组，末尾不足5个按实际个数求平均 */
+#include &lt;stdio.h&gt;
+int main(void)
+{
+    int n, i, cnt = 0, a[100], k = 0;
+    double sum = 0, b[20];
+    printf(&quot;请输入n(n&lt;=100): &quot;);
+    scanf(&quot;%d&quot;, &amp;n);
+    for (i = 0; i &lt; n; i++)
+        a[i] = 2 * (i + 1);
+    for (i = 0; i &lt; n; i++) {
+        sum += a[i];
+        cnt++;
+        if (cnt == 5 || i == n - 1) {
+            b[k++] = sum / cnt;
+            sum = 0;
+            cnt = 0;
+        }
+    }
+    printf(&quot;平均值数组: &quot;);
+    for (i = 0; i &lt; k; i++)
+        printf(&quot;%.2f &quot;, b[i]);
+    printf(&quot;\n&quot;);
+    return 0;
+}</code></pre>
+</article>
+</section></main>
+</div>
+<footer>本页为离线单文件，仅本机使用，不联网、不上传。</footer>
+<button id="totop">↑</button>
+<script>
+const B = document.body;
+// 复制
+document.addEventListener('click', (e) => {
+  const b = e.target.closest('button.cp'); if (!b) return;
+  const text = b.dataset.copy || '';
+  const label = b.dataset.label || b.textContent;
+  const ok = () => { b.textContent = '已复制 ✓'; b.classList.add('ok'); setTimeout(() => { b.textContent = label; b.classList.remove('ok'); }, 1100); };
+  if (navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(text).then(ok).catch(() => fb(text, ok));
+  else fb(text, ok);
+});
+function fb(t, ok){ const a = document.createElement('textarea'); a.value = t; a.style.cssText = 'position:fixed;opacity:0'; document.body.appendChild(a); a.select(); try { document.execCommand('copy'); ok(); } catch(e){} document.body.removeChild(a); }
+// 目录高亮
+const links = [...document.querySelectorAll('.navlink')];
+const secs = links.map(l => document.getElementById(l.dataset.sec)).filter(Boolean);
+const io = new IntersectionObserver((es) => {
+  es.forEach(en => { if (!en.isIntersecting) return; links.forEach(l => l.classList.toggle('on', l.dataset.sec === en.target.id)); });
+}, { rootMargin: '-72px 0px -70% 0px' });
+secs.forEach(s => io.observe(s));
+// 回到顶部
+const tt = document.getElementById('totop');
+addEventListener('scroll', () => tt.classList.toggle('show', scrollY > 600));
+tt.onclick = () => scrollTo({ top: 0, behavior: 'smooth' });
+</script>
+</body></html>
