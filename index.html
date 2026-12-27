@@ -651,14 +651,25 @@ $('#printAll').innerHTML = '<div class="pa-head"><h1>高级语言程序设计 ·
     ).join('');
 
 /* ---------- init ---------- */
-applyFilter();
-const hashMatch=(location.hash||'').match(/^#(choice|fill)-(\d+)$/);
-if(hashMatch && byKey[hashMatch[1]+'-'+hashMatch[2]]) selectItem(hashMatch[1], parseInt(hashMatch[2],10));
-else selectItem('choice', 1);
-window.addEventListener('hashchange', ()=>{
+function openFromHash(){
   const m=(location.hash||'').match(/^#(choice|fill)-(\d+)$/);
-  if(m && byKey[m[1]+'-'+m[2]]) selectItem(m[1], parseInt(m[2],10));
-});
+  if(!m || !byKey[m[1]+'-'+m[2]]) return false;
+  const kind=m[1], no=parseInt(m[2],10);
+  if(window.matchMedia('(max-width:1020px)').matches){
+    selectItem(kind,no,{scroll:true});
+  }else{
+    selectItem(kind,no);
+    const t=$('.tile[data-kind="'+kind+'"][data-no="'+no+'"]');
+    if(t){
+      const r=t.getBoundingClientRect();
+      if(r.top<90 || r.bottom>window.innerHeight-20) t.scrollIntoView({block:'center'});
+    }
+  }
+  return true;
+}
+applyFilter();
+if(!openFromHash()) selectItem('choice', 1);
+window.addEventListener('hashchange', openFromHash);
 </script>
 <noscript><div style="padding:120px 24px;text-align:center">本页面需要启用 JavaScript 才能使用。</div></noscript>
 </body>
