@@ -655,15 +655,12 @@ function openFromHash(){
   const m=(location.hash||'').match(/^#(choice|fill)-(\d+)$/);
   if(!m || !byKey[m[1]+'-'+m[2]]) return false;
   const kind=m[1], no=parseInt(m[2],10);
+  selectItem(kind,no);
   if(window.matchMedia('(max-width:1020px)').matches){
-    selectItem(kind,no,{scroll:true});
+    $('#detail').scrollIntoView({block:'start',behavior:'instant'});
   }else{
-    selectItem(kind,no);
     const t=$('.tile[data-kind="'+kind+'"][data-no="'+no+'"]');
-    if(t){
-      const r=t.getBoundingClientRect();
-      if(r.top<90 || r.bottom>window.innerHeight-20) t.scrollIntoView({block:'center'});
-    }
+    if(t) t.scrollIntoView({block:'center',behavior:'instant'});
   }
   return true;
 }
