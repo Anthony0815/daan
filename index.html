@@ -1,0 +1,665 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark light">
+<meta name="theme-color" id="metaTheme" content="#05060a">
+<meta name="description" content="高级语言程序设计 · 第12节作业（指针、数组与指针、函数指针）答案速查：40 道选择题 + 37 道填空题，支持题号/关键词搜索、选项高亮、C 代码高亮、逐题解析与一键复制。">
+<meta property="og:type" content="website">
+<meta property="og:title" content="答案速查 · 高级语言程序设计 · 第12节作业">
+<meta property="og:description" content="40 道选择题 + 37 道填空题，支持搜索、逐题解析与一键复制。">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2305060a'/%3E%3Ctext x='32' y='45' font-size='38' font-family='Georgia,serif' font-weight='700' text-anchor='middle' fill='%23e2bd85'%3EC%3C/text%3E%3C/svg%3E">
+<title>答案速查 · 高级语言程序设计 · 第12节作业</title>
+<style>
+:root{
+  --bg:#05060a;
+  --text:#efe8d9;
+  --muted:#8f97ab;
+  --faint:#5c6479;
+  --gold:#e2bd85;
+  --gold-hi:#f9e7c2;
+  --gold-lo:#a67c42;
+  --line:rgba(255,255,255,.08);
+  --line2:rgba(255,255,255,.17);
+  --card:rgba(255,255,255,.03);
+  --card2:rgba(255,255,255,.055);
+  --code-bg:rgba(0,0,0,.26);
+  --ok:#66d6a2;
+  --topbar-bg:rgba(5,6,10,.62);
+  --toast-bg:#12151f;
+  --title-grad:linear-gradient(100deg,#fdf0d5 0%,#e6c07c 24%,#fff6e3 48%,#e2bd85 70%,#b98f52 100%);
+  --font-serif:"Noto Serif SC","Source Han Serif SC","Songti SC","STZhongsong","SimSun",serif;
+  --font-sans:"Inter","Segoe UI","PingFang SC","Microsoft YaHei",system-ui,-apple-system,sans-serif;
+  --font-mono:"Cascadia Mono","JetBrains Mono","Sarasa Mono SC",Consolas,"Courier New","Microsoft YaHei",monospace;
+  color-scheme: dark;
+}
+html[data-theme="light"]{
+  --bg:#f7f2e7;
+  --text:#1b2131;
+  --muted:#5d6577;
+  --faint:#8f97a8;
+  --gold:#8a5a1f;
+  --gold-hi:#6b4512;
+  --gold-lo:#c39a58;
+  --line:rgba(27,33,49,.12);
+  --line2:rgba(27,33,49,.24);
+  --card:rgba(255,255,255,.5);
+  --card2:rgba(255,255,255,.82);
+  --code-bg:rgba(27,33,49,.055);
+  --ok:#0f8a5f;
+  --topbar-bg:rgba(247,242,231,.8);
+  --toast-bg:#ffffff;
+  --title-grad:linear-gradient(100deg,#5d3a0e 0%,#8a5a1f 28%,#6b4512 50%,#a4701f 74%,#6b4512 100%);
+  color-scheme: light;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:var(--font-sans);color:var(--text);background:var(--bg);line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+::selection{background:rgba(226,189,133,.35)}
+body::before{content:"";position:fixed;inset:0;z-index:-3;pointer-events:none;background:
+ radial-gradient(1000px 560px at 76% -10%, rgba(88,120,255,.17), transparent 62%),
+ radial-gradient(860px 540px at -4% 14%, rgba(226,189,133,.13), transparent 60%),
+ radial-gradient(720px 640px at 52% 112%, rgba(70,90,160,.14), transparent 60%);}
+html[data-theme="light"] body::before{background:
+ radial-gradient(1000px 560px at 76% -10%, rgba(122,152,255,.2), transparent 62%),
+ radial-gradient(860px 540px at -4% 14%, rgba(201,161,94,.2), transparent 60%),
+ radial-gradient(720px 640px at 52% 112%, rgba(160,140,90,.15), transparent 60%);}
+body::after{content:"";position:fixed;inset:0;z-index:-2;pointer-events:none;opacity:.05;
+ background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='180' height='180'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/></filter><rect width='100%25' height='100%25' filter='url(%23n)'/></svg>");}
+html[data-theme="light"] body::after{opacity:.08}
+.grain{display:none}
+a{color:inherit;text-decoration:none}
+button{font-family:inherit}
+.wrap{width:100%;max-width:1180px;margin:0 auto;padding:0 28px}
+
+/* topbar */
+.topbar{position:fixed;top:0;left:0;right:0;z-index:70;background:var(--topbar-bg);backdrop-filter:blur(22px) saturate(140%);-webkit-backdrop-filter:blur(22px) saturate(140%);border-bottom:1px solid var(--line)}
+.topbar-inner{max-width:1180px;margin:0 auto;padding:0 28px;height:64px;display:flex;align-items:center;gap:26px}
+.brand{display:flex;align-items:center;gap:12px;flex:0 0 auto}
+.brand-mark{width:36px;height:36px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-family:var(--font-serif);font-weight:800;font-size:20px;color:#1a1408;background:linear-gradient(140deg,var(--gold-hi),var(--gold) 55%,var(--gold-lo));box-shadow:0 6px 18px -6px rgba(226,189,133,.6), inset 0 1px 0 rgba(255,255,255,.5)}
+.brand-text{display:flex;flex-direction:column;line-height:1.2}
+.brand-text b{font-size:14.5px;font-weight:600;letter-spacing:.08em}
+.brand-text small{font-size:10.5px;letter-spacing:.26em;color:var(--muted);margin-top:3px}
+.nav{display:flex;gap:28px;margin-left:12px}
+.nav a{position:relative;font-size:13.5px;color:var(--muted);letter-spacing:.1em;padding:6px 0;transition:color .25s}
+.nav a::after{content:"";position:absolute;left:0;bottom:0;width:100%;height:1px;background:linear-gradient(90deg,var(--gold),transparent);transform:scaleX(0);transform-origin:left;transition:transform .3s}
+.nav a:hover{color:var(--gold-hi)}
+.nav a:hover::after{transform:scaleX(1)}
+.top-actions{margin-left:auto;display:flex;align-items:center;gap:12px}
+.pill-static{font-size:11px;letter-spacing:.14em;color:var(--muted);border:1px solid var(--line);border-radius:999px;padding:6px 12px;white-space:nowrap}
+.round-btn{width:36px;height:36px;border-radius:50%;border:1px solid var(--line2);background:transparent;color:var(--muted);font-size:16px;line-height:1;cursor:pointer;transition:.22s;display:inline-flex;align-items:center;justify-content:center}
+.round-btn:hover{color:var(--gold-hi);border-color:rgba(226,189,133,.55);transform:rotate(18deg)}
+
+/* hero */
+.hero{position:relative;padding:140px 0 26px;overflow:hidden;text-align:center}
+.hero::before{content:"";position:absolute;left:50%;top:60px;transform:translateX(-50%);width:min(960px,120vw);height:440px;background:radial-gradient(ellipse at 50% 44%,rgba(226,189,133,.17),transparent 62%);filter:blur(10px);pointer-events:none}
+.hero-inner{position:relative}
+.overline{display:inline-flex;align-items:center;gap:16px;font-size:10.5px;letter-spacing:.42em;color:var(--gold);text-transform:uppercase;white-space:nowrap}
+.overline .line{display:inline-block;width:48px;height:1px;background:linear-gradient(90deg,transparent,var(--gold))}
+.overline .line:last-child{background:linear-gradient(90deg,var(--gold),transparent)}
+.hero-title{margin:18px 0 4px;font-family:var(--font-serif);font-weight:800;font-size:clamp(52px,8.6vw,116px);line-height:1.08;letter-spacing:.1em;text-indent:.1em;background:var(--title-grad);background-size:220% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shimmer 9s ease-in-out infinite alternate;filter:drop-shadow(0 12px 34px rgba(0,0,0,.35))}
+html[data-theme="light"] .hero-title{filter:drop-shadow(0 10px 26px rgba(120,90,40,.18))}
+@keyframes shimmer{0%{background-position:0% 50%}100%{background-position:100% 50%}}
+.hero-sub{margin:4px 0 0;font-size:clamp(14px,1.7vw,18px);letter-spacing:.2em;color:var(--text);font-weight:300}
+.hero-sub em{font-style:normal;color:var(--gold);margin:0 8px}
+.hero-tags{display:flex;justify-content:center;gap:10px;margin-top:24px;flex-wrap:wrap}
+.hero-tags span{font-size:12px;letter-spacing:.14em;color:var(--muted);border:1px solid var(--line);background:var(--card);border-radius:999px;padding:6px 16px}
+.hero-tags b{color:var(--gold-hi);font-family:var(--font-serif);font-size:14px;margin-left:4px;letter-spacing:.02em}
+
+/* sheet */
+.sheet{padding:18px 0 20px}
+.lookup{display:flex;flex-wrap:wrap;gap:12px 18px;align-items:center;border:1px solid var(--line);border-radius:20px;padding:12px 16px 12px 18px;background:linear-gradient(180deg,var(--card2),var(--card));backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);box-shadow:0 24px 60px -46px rgba(0,0,0,.9);position:sticky;top:78px;z-index:45}
+.lookup-field{flex:1 1 340px;display:flex;align-items:center;gap:10px;height:44px;padding:0 12px 0 4px;border-radius:12px;border:1px solid transparent;transition:.2s}
+.lookup-field:focus-within{border-color:rgba(226,189,133,.5);background:var(--code-bg)}
+.lookup-field svg{flex:0 0 auto;color:var(--gold)}
+.lookup-field input{flex:1;min-width:0;border:none;outline:none;background:transparent;color:var(--text);font-size:15px;letter-spacing:.02em}
+.lookup-field input::placeholder{color:var(--faint)}
+.lookup-field kbd{flex:0 0 auto;font-family:var(--font-mono);font-size:11px;color:var(--gold);border:1px solid var(--line2);border-radius:6px;padding:2px 8px;background:var(--card)}
+.lookup-meta{font-size:12px;letter-spacing:.08em;color:var(--muted);white-space:nowrap}
+.lookup-meta b{color:var(--gold-hi);font-weight:600}
+
+.board{display:grid;grid-template-columns:minmax(0,1fr) 344px;gap:28px;align-items:start;margin-top:22px}
+.board-main{min-width:0}
+.sect{margin-bottom:26px;scroll-margin-top:150px}
+.sect-head{display:flex;align-items:center;gap:14px;margin-bottom:12px}
+.sect-head h2{margin:0;font-family:var(--font-serif);font-weight:700;font-size:24px;letter-spacing:.14em}
+.sect-head .cnt{font-size:11.5px;letter-spacing:.14em;color:var(--muted);white-space:nowrap}
+.sect-head .cnt b{color:var(--gold-hi);font-weight:600}
+.sect-head .ln{flex:1;height:1px;background:linear-gradient(90deg,var(--line2),transparent)}
+.ghost{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line2);background:transparent;color:var(--muted);border-radius:999px;padding:5px 14px;font-size:11.5px;letter-spacing:.08em;cursor:pointer;transition:.2s;white-space:nowrap}
+.ghost:hover{color:var(--gold-hi);border-color:rgba(226,189,133,.55);background:rgba(226,189,133,.06)}
+
+.grid-choice{display:grid;grid-template-columns:repeat(auto-fill,minmax(84px,1fr));gap:10px}
+.grid-fill{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
+.tile{position:relative;border:1px solid var(--line);background:linear-gradient(160deg,var(--card2),var(--card));color:var(--text);cursor:pointer;text-align:left;transition:transform .2s cubic-bezier(.2,.7,.2,1),border-color .2s,box-shadow .25s,background .25s;overflow:hidden}
+.tile:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.tile .no{font-family:var(--font-serif);font-size:11px;letter-spacing:.04em;color:var(--muted);line-height:1}
+.tile::before{content:"";position:absolute;inset:0;background:radial-gradient(120% 90% at 80% 0%,rgba(226,189,133,.14),transparent 60%);opacity:0;transition:opacity .25s;pointer-events:none}
+.tile:hover{transform:translateY(-3px);border-color:rgba(226,189,133,.5);box-shadow:0 16px 34px -22px rgba(0,0,0,.9)}
+.tile:hover::before{opacity:1}
+.tile.sel{border-color:var(--gold);background:linear-gradient(160deg,rgba(226,189,133,.16),var(--card));box-shadow:0 0 0 1px rgba(226,189,133,.45),0 18px 40px -24px rgba(226,189,133,.6)}
+.tile.sel::before{opacity:1}
+.tile.copied{border-color:var(--ok);box-shadow:0 0 0 1px rgba(102,214,162,.6),0 18px 40px -24px rgba(102,214,162,.55)}
+.tile.copied::after{content:"✓";position:absolute;right:8px;top:8px;font-size:11px;line-height:1;color:var(--ok);font-weight:700;animation:pop .3s ease}
+@keyframes pop{0%{transform:scale(.4);opacity:0}100%{transform:scale(1);opacity:1}}
+.tc{aspect-ratio:1 / 1.06;display:flex;flex-direction:column;align-items:center;justify-content:center;border-radius:15px;padding:12px 4px 8px}
+.tc .no{position:absolute;top:8px;left:10px}
+.tc .ans{font-family:var(--font-serif);font-weight:700;font-size:34px;line-height:1;color:var(--gold-hi);letter-spacing:.02em;text-shadow:0 4px 18px rgba(226,189,133,.25)}
+.tf{display:flex;flex-direction:column;gap:9px;justify-content:flex-start;border-radius:14px;padding:11px 12px 12px;min-height:76px}
+.tf .ans{font-family:var(--font-mono);font-size:13px;font-weight:600;line-height:1.5;color:var(--gold-hi);word-break:break-all;white-space:pre-wrap}
+.tile.hidden{display:none}
+
+.nores{border:1px dashed var(--line2);border-radius:16px;padding:34px 18px;text-align:center;color:var(--muted);font-size:13.5px;letter-spacing:.06em}
+.nores b{color:var(--gold-hi)}
+
+/* detail */
+.detail{position:sticky;top:148px;align-self:start;border:1px solid var(--line);border-radius:22px;background:linear-gradient(180deg,var(--card2),var(--card));backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);padding:22px 20px 22px 22px;max-height:calc(100vh - 166px);display:flex;flex-direction:column;box-shadow:0 30px 70px -50px rgba(0,0,0,.9)}
+.detail-empty{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:14px;padding:30px 6px;color:var(--muted)}
+.de-mark{width:72px;height:72px;border-radius:50%;border:1px solid rgba(226,189,133,.4);display:flex;align-items:center;justify-content:center;font-family:var(--font-serif);font-size:34px;color:var(--gold);background:radial-gradient(circle at 40% 30%,rgba(226,189,133,.16),transparent 70%)}
+.de-title{font-family:var(--font-serif);font-size:17px;letter-spacing:.14em;color:var(--text)}
+.de-sub{font-size:12px;line-height:1.9;letter-spacing:.06em}
+.detail-body{display:none;flex-direction:column;flex:1;min-height:0}
+.detail.on .detail-empty{display:none}
+.detail.on .detail-body{display:flex}
+.d-meta{display:flex;align-items:center;gap:10px;font-size:11.5px;letter-spacing:.14em;color:var(--muted);flex:0 0 auto}
+.d-meta .kind{color:var(--gold-hi);border:1px solid rgba(226,189,133,.4);border-radius:999px;padding:3px 10px;background:rgba(226,189,133,.07);letter-spacing:.14em}
+.d-meta i{width:3px;height:3px;border-radius:50%;background:var(--faint)}
+.d-meta b{color:var(--text);font-family:var(--font-serif);font-size:15px;font-weight:700;letter-spacing:.02em}
+.linkbtn{margin-left:auto;border:1px solid var(--line2);background:transparent;color:var(--muted);border-radius:999px;padding:4px 11px;font-size:11px;letter-spacing:.08em;cursor:pointer;transition:.2s;white-space:nowrap}
+.linkbtn:hover{color:var(--gold-hi);border-color:rgba(226,189,133,.55);background:rgba(226,189,133,.06)}
+.d-scroll{margin-top:12px;flex:1;min-height:0;overflow:auto;padding-right:4px;scrollbar-width:thin}
+.d-scroll::-webkit-scrollbar{width:6px}
+.d-scroll::-webkit-scrollbar-thumb{background:var(--line2);border-radius:6px}
+.d-stem{font-family:var(--font-mono);font-size:12px;line-height:1.82;color:var(--text);white-space:pre-wrap;word-break:break-word;background:var(--code-bg);border:1px solid var(--line);border-radius:12px;padding:13px 14px}
+.tk-k{color:#8ab4ff}
+.tk-s{color:#f3c08a}
+.tk-c{color:#71809a;font-style:italic}
+.tk-p{color:#cba6f7}
+.tk-n{color:#f2a56b}
+html[data-theme="light"] .tk-k{color:#1f55b0}
+html[data-theme="light"] .tk-s{color:#9a4a00}
+html[data-theme="light"] .tk-c{color:#66717f}
+html[data-theme="light"] .tk-p{color:#7a3fa0}
+html[data-theme="light"] .tk-n{color:#a8500a}
+.opts{margin-top:10px;display:flex;flex-direction:column;gap:5px}
+.opts[hidden]{display:none}
+.opt{display:flex;gap:9px;align-items:flex-start;padding:6px 10px;border:1px solid var(--line);border-radius:10px;font-family:var(--font-mono);font-size:11.5px;line-height:1.6;color:var(--muted);word-break:break-word}
+.opt .ok{flex:0 0 auto;font-weight:700;color:var(--faint)}
+.opt.right{border-color:rgba(226,189,133,.55);background:rgba(226,189,133,.1);color:var(--text)}
+.opt.right .ok{color:var(--gold-hi)}
+.opt .otick{margin-left:auto;flex:0 0 auto;color:var(--ok);font-weight:700;font-family:var(--font-sans)}
+.d-expl{margin-top:10px;font-size:11.5px;line-height:1.85;color:var(--muted);letter-spacing:.02em}
+.d-expl b{color:var(--gold);font-weight:600;letter-spacing:.2em;margin-right:8px;font-size:10.5px}
+.d-ansbox{margin-top:12px;border-top:1px dashed var(--line2);padding-top:11px;flex:0 0 auto;display:flex;flex-direction:column;gap:6px;min-height:0}
+.d-label{font-size:10px;letter-spacing:.34em;color:var(--gold)}
+.d-ans{font-family:var(--font-serif);font-weight:800;line-height:1.1;background:var(--title-grad);-webkit-background-clip:text;background-clip:text;color:transparent;word-break:break-all}
+.d-ans.big{font-size:56px;letter-spacing:.02em;align-self:flex-start}
+.d-ans.long{font-family:var(--font-mono);font-weight:700;font-size:21px;line-height:1.42;letter-spacing:.01em;padding:2px 0}
+.d-nav{display:flex;gap:8px;margin-top:12px;flex:0 0 auto}
+.d-nav .ghost{flex:1;justify-content:center;height:36px;border-radius:12px;font-size:12px;letter-spacing:.1em}
+.d-nav .ghost:disabled{opacity:.32;cursor:default}
+.d-nav .ghost:disabled:hover{color:var(--muted);border-color:var(--line2);background:transparent}
+.copybtn{margin-top:8px;width:100%;height:46px;border-radius:14px;border:none;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:9px;font-size:14px;font-weight:700;letter-spacing:.16em;color:#1a1408;background:linear-gradient(135deg,var(--gold-hi),var(--gold) 55%,var(--gold-lo));box-shadow:0 14px 30px -14px rgba(226,189,133,.7), inset 0 1px 0 rgba(255,255,255,.5);transition:.22s;flex:0 0 auto}
+.copybtn:hover{transform:translateY(-1px);box-shadow:0 18px 36px -14px rgba(226,189,133,.85)}
+.copybtn:active{transform:scale(.985)}
+.copybtn svg{flex:0 0 auto}
+
+/* toast */
+.toast{position:fixed;left:50%;bottom:34px;transform:translate(-50%,18px);z-index:90;display:flex;align-items:center;gap:10px;padding:12px 22px;border-radius:999px;border:1px solid rgba(226,189,133,.5);background:var(--toast-bg);color:var(--text);font-size:13.5px;letter-spacing:.04em;box-shadow:0 24px 60px -24px rgba(0,0,0,.8), 0 0 0 1px rgba(0,0,0,.2);opacity:0;pointer-events:none;transition:opacity .28s ease, transform .28s ease;white-space:nowrap;max-width:90vw;overflow:hidden;text-overflow:ellipsis}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+.toast .tic{flex:0 0 auto;width:20px;height:20px;border-radius:50%;background:var(--ok);color:#04140d;display:inline-flex;align-items:center;justify-content:center;font-size:12px;font-weight:800}
+
+/* footer */
+.footer{margin-top:40px;border-top:1px solid var(--line);padding:26px 0 40px}
+.foot-inner{display:flex;flex-wrap:wrap;gap:12px 26px;align-items:center;justify-content:space-between;font-size:12px;color:var(--muted);letter-spacing:.08em}
+.foot-brand{display:flex;align-items:center;gap:10px}
+.brand-mark.small{width:24px;height:24px;font-size:13px;border-radius:7px;box-shadow:none}
+.foot-keys kbd{display:inline-block;font-family:var(--font-mono);font-size:10.5px;padding:2px 6px;border:1px solid var(--line2);border-radius:5px;margin:0 2px;color:var(--gold);background:var(--card)}
+
+@media (max-width:1020px){
+  .board{grid-template-columns:1fr}
+  .detail{position:relative;top:auto;max-height:none;min-height:0}
+  .detail-empty{flex-direction:row;justify-content:flex-start;text-align:left;padding:8px 2px;gap:12px}
+  .de-mark{width:44px;height:44px;font-size:22px;flex:0 0 auto}
+  .d-ans.big{font-size:56px}
+  .d-scroll{flex:none;max-height:300px}
+}
+@media (max-width:760px){
+  .nav{display:none}
+  .hero{padding-top:112px}
+  .overline{font-size:9px;letter-spacing:.22em}
+  .overline .line{width:20px}
+  .wrap{padding:0 18px}
+  .topbar-inner{padding:0 18px}
+  .brand-text small{display:none}
+  .pill-static{display:none}
+  .lookup{position:static}
+  .sect-head h2{font-size:20px}
+  .grid-choice{grid-template-columns:repeat(auto-fill,minmax(64px,1fr));gap:8px}
+  .grid-fill{grid-template-columns:repeat(auto-fill,minmax(124px,1fr));gap:8px}
+  .tc .ans{font-size:26px}
+  .tc{border-radius:12px;padding:10px 2px 6px}
+  .tc .no{top:6px;left:7px;font-size:10px}
+  .foot-keys{display:none}
+  .toast{font-size:12.5px;padding:10px 16px;bottom:22px}
+  .hero-sub{font-size:13px;letter-spacing:.08em}
+  .lookup-field input{font-size:13.5px}
+  .lookup-field kbd{display:none}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  html{scroll-behavior:auto}
+}
+/* print: 打印时输出完整题库 */
+.print-all{display:none}
+@page{margin:13mm}
+@media print{
+  :root{--bg:#fff;--text:#111;--muted:#444;--line:rgba(0,0,0,.2);--line2:rgba(0,0,0,.35);--card:#fff;--card2:#fff;--code-bg:#f5f5f5}
+  html[data-theme="light"]{--bg:#fff;--text:#111;--muted:#444}
+  body{background:#fff;color:#111}
+  body::before,body::after,.topbar,.hero,.sheet,.footer,.toast,.detail{display:none!important}
+  .print-all{display:block}
+  .pa-head{text-align:center;margin:0 0 16px}
+  .pa-head h1{font-size:21px;margin:0 0 4px;letter-spacing:.08em}
+  .pa-head p{margin:0;font-size:11px;color:#555}
+  .pa-item{margin:0 0 13px;padding-bottom:9px;border-bottom:1px solid #ddd;break-inside:avoid;page-break-inside:avoid}
+  .pa-item h3{margin:0 0 4px;font-size:12.5px;color:#8a5a1f}
+  .pa-stem{font-family:var(--font-mono);font-size:10.5px;line-height:1.55;white-space:pre-wrap;word-break:break-word;margin:0 0 4px}
+  .pa-opt{font-family:var(--font-mono);font-size:10.5px;line-height:1.5;margin:1px 0;color:#333}
+  .pa-opt b{color:#111}
+  .pa-ans{font-size:12px;font-weight:700;color:#8a5a1f;margin:3px 0 2px}
+  .pa-expl{font-size:10.5px;line-height:1.6;color:#444;margin:2px 0 0}
+}
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="topbar-inner">
+    <a class="brand" href="#top">
+      <span class="brand-mark">C</span>
+      <span class="brand-text"><b>高级语言程序设计</b><small>CH.12 · 答案速查</small></span>
+    </a>
+    <nav class="nav">
+      <a href="#choice">选择题</a>
+      <a href="#fill">填空题</a>
+    </nav>
+    <div class="top-actions">
+      <span class="pill-static">单文件 · 点按即复制</span>
+      <button class="round-btn" id="themeBtn" type="button" title="切换深浅主题 (T)">☾</button>
+    </div>
+  </div>
+</header>
+
+<section class="hero" id="top">
+  <div class="hero-inner wrap">
+    <div class="overline"><span class="line"></span>ANSWER LOOKUP · CHAPTER 12<span class="line"></span></div>
+    <h1 class="hero-title">答案速查</h1>
+    <p class="hero-sub">高级语言程序设计 <em>·</em> 第 12 节作业 <em>·</em> 标准答案</p>
+    <div class="hero-tags">
+      <span>选择题<b>40</b></span><span>填空题<b>37</b></span><span>得分<b>100</b></span>
+    </div>
+  </div>
+</section>
+
+<main class="sheet">
+  <div class="wrap">
+    <div class="lookup" role="search">
+      <label class="lookup-field">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-3.5-3.5"></path></svg>
+        <input id="search" type="search" placeholder="输入题号或关键词，例如：15、指针、strcmp（多个词用空格分隔）" autocomplete="off" spellcheck="false" aria-label="搜索题目">
+        <kbd>/</kbd>
+      </label>
+      <div class="lookup-meta" id="lookupMeta" aria-live="polite">共 <b>77</b> 题 · 点按任意卡片即可复制答案</div>
+    </div>
+
+    <div class="board">
+      <div class="board-main">
+        <section class="sect" id="choice">
+          <div class="sect-head">
+            <h2>选择题</h2>
+            <span class="cnt" id="cntChoice">40 题</span>
+            <span class="ln"></span>
+            <button class="ghost" type="button" data-copyall="choice">复制全部</button>
+          </div>
+          <div class="grid-choice" id="gridChoice"></div>
+        </section>
+
+        <section class="sect" id="fill">
+          <div class="sect-head">
+            <h2>填空题</h2>
+            <span class="cnt" id="cntFill">37 题</span>
+            <span class="ln"></span>
+            <button class="ghost" type="button" data-copyall="fill">复制全部</button>
+          </div>
+          <div class="grid-fill" id="gridFill"></div>
+        </section>
+
+        <div class="nores" id="nores" hidden>没有找到匹配的题目，换个<b>题号</b>或关键词试试～</div>
+      </div>
+
+      <aside class="detail" id="detail" aria-label="题目详情">
+        <div class="detail-empty">
+          <div class="de-mark">答</div>
+          <div>
+            <div class="de-title">点按任意卡片</div>
+            <div class="de-sub">答案即刻复制到剪贴板<br>原题与解析会在这里预览</div>
+          </div>
+        </div>
+        <div class="detail-body">
+          <div class="d-meta">
+            <span class="kind" id="dKind">单选题</span>
+            <i></i>
+            <span>第 <b id="dNo">1</b> 题</span>
+            <i></i>
+            <span id="dScore">2.5 分</span>
+            <button class="linkbtn" id="dLink" type="button" title="复制本题直达链接">复制链接</button>
+          </div>
+          <div class="d-scroll" id="dScroll">
+            <div class="d-stem" id="dStem"></div>
+            <div class="opts" id="dOpts"></div>
+            <div class="d-expl" id="dExpl"></div>
+          </div>
+          <div class="d-ansbox">
+            <div class="d-label">标准答案</div>
+            <div class="d-ans" id="dAns"></div>
+          </div>
+          <div class="d-nav">
+            <button class="ghost" id="dPrev" type="button">‹ 上一题</button>
+            <button class="ghost" id="dNext" type="button">下一题 ›</button>
+          </div>
+          <button class="copybtn" id="dCopy" type="button">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="11" height="11" rx="2"></rect><path d="M5 15V6a2 2 0 0 1 2-2h9"></path></svg>
+            <span>复制答案</span>
+          </button>
+        </div>
+      </aside>
+    </div>
+  </div>
+</main>
+
+<div class="print-all" id="printAll"></div>
+
+<footer class="footer">
+  <div class="wrap foot-inner">
+    <div class="foot-brand"><span class="brand-mark small">C</span><span>高级语言程序设计 · 第 12 节作业 · 答案速查</span></div>
+    <div class="foot-meta">数据来自长江雨课堂 · 选择题 40/40、填空题 37/37 均判满分</div>
+    <div class="foot-keys"><kbd>/</kbd> 搜索　<kbd>←</kbd><kbd>→</kbd> 上下题　<kbd>Enter</kbd> 复制首条匹配　<kbd>Esc</kbd> 清空　<kbd>T</kbd> 主题</div>
+  </div>
+</footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite"><span class="tic">✓</span><span id="toastMsg"></span></div>
+
+<script>
+const DATA = {"choice":[{"no":1,"score":2.5,"stem":"下面的程序输出结果为________\n#include <stdio.h>\n#include <string.h>\nint main()\n{\n char s1[80]=\"china\",s2[80]=\"canada\";\n int (*p)(const char *,const char *);\n p=strcmp;\n printf(\"%d\",p(s1,s2));\n return 0;\n}","options":[{"k":"A","v":"0"},{"k":"B","v":"1"},{"k":"C","v":"-1"},{"k":"D","v":"2"}],"ans":"B","expl":"strcmp 逐字符比较：\"china\" 与 \"canada\" 第 1 个字符同为 'c'，第 2 个字符 'h'(104) > 'a'(97)，返回正数（1），故输出 1。"},{"no":2,"score":2.5,"stem":"以下程序的输出结果是________\n#include<stdio.h>\nvoid fun(int num,int val)\n{\n printf(\"%d\",num);\n}\nint main()\n{\n void (*pfun)(int num,int val);\n int num = 100;\n pfun = fun;\n pfun(200,num);\n return 0;\n}","options":[{"k":"A","v":"100"},{"k":"B","v":"200"},{"k":"C","v":"0"},{"k":"D","v":"编译错误"}],"ans":"B","expl":"pfun 是指向 fun 的函数指针，pfun(200,num) 把 200 传给形参 num，fun 内 printf 输出 200（与 main 的 num 无关）。"},{"no":3,"score":2.5,"stem":"已知有函数double mod(int a,int b)下面正确引用函数的是________。","options":[{"k":"A","v":"double (*p)(int,int); p=pow;"},{"k":"B","v":"int (*p)(int,int); p=pow;"},{"k":"C","v":"double (*p)(int,int); p=*pow;"},{"k":"D","v":"int (*p)(int,int); p=*pow;"}],"ans":"A","expl":"函数返回 double、参数为 (int,int)，函数指针应声明为 double (*p)(int,int)；函数名本身即函数地址，故 p=pow 正确（题干函数名 mod 与选项 pow 不一致，为原题笔误）。"},{"no":4,"score":2.5,"stem":"运行下面程序，输出的结果是_______。\n#include <stdio.h>\nint main()\n{\n char *avg[]={\"abc\",\"bcd\",\"cde\",\"def\"};\n char **point=avg+2;\n printf(\"%s\",*point+2);\n return 0;\n}","options":[{"k":"A","v":"a"},{"k":"B","v":"b"},{"k":"C","v":"d"},{"k":"D","v":"e"}],"ans":"D","expl":"avg+2 即 &avg[2]，指向 \"cde\"；*point 得到该串首地址，再 +2 得到 \"e\" 的首地址，%s 输出 e。"},{"no":5,"score":2.5,"stem":"下面程序编写正确的是_______。","options":[{"k":"A","v":"int arr[]={1,2,3}; int**p=arr[0];"},{"k":"B","v":"int arr[]={1,2,3}; int**p=arr[3];"},{"k":"C","v":"int arr[]={1,2,3}; int**p=arr+0;"},{"k":"D","v":"int arr[]={1,2,3}; int**p=arr+3;"}],"ans":"C","expl":"按题库答案选 C：int **p = arr + 0，数组名 arr 在表达式中代表首元素地址（int*）。A、B 把整型元素赋给二级指针；D 的 arr+3 已越出数组范围。"},{"no":6,"score":2.5,"stem":"下面程序的输出结果是______。\n#include <stdio.h>\nint main ()\n{\n Int var= 000;\n Int *ptr=&var;\n Int **pptr=&ptr;\n *ptr=4000;\n printf(\"%d\",**pptr);\n return 0;\n}","options":[{"k":"A","v":"3000"},{"k":"B","v":"4000"},{"k":"C","v":"错误的引用"},{"k":"D","v":"0"}],"ans":"B","expl":"ptr 指向 var，pptr 指向 ptr；*ptr=4000 即 var=4000，**pptr 两次解引用取回 4000。（题目中 Int 为原文笔误，应为 int）"},{"no":7,"score":2.5,"stem":"若有定义:int a[]={2,4,6,8,10,12,14,16,18,20,22,24},*q[4],k;则下面程序的输出是________。\nfor(k=0;k<4;k++)\nq[k]=&a[k*3];\nprintf(\"%d\\n\",*q[3]);","options":[{"k":"A","v":"16"},{"k":"B","v":"20"},{"k":"C","v":"输出项不合法,结果不确定"},{"k":"D","v":"8"}],"ans":"B","expl":"q[3] = &a[3*3] = &a[9] = 20，*q[3] 即 a[9] = 20。"},{"no":8,"score":2.5,"stem":"若有说明: char *language[]={\"FORTRAN\",\"BASIC\",\"PASCAL\", \"JAVA\", \"C\"};则以下不正确的叙述是________。","options":[{"k":"A","v":"language是一个字符型指针数组，它包含5个元素，其初值分别是\"FORTRAN\",\"BASIC\",\"PASCAL\",\"JAVA\",\"C\""},{"k":"B","v":"language+2表示字符串\"JAVA\"的首地址"},{"k":"C","v":"*language[2]的值是字母P"},{"k":"D","v":"language是一个字符型指针数组，它包含5个元素，每个元素都是一个指向字符串变量的指针"}],"ans":"B","expl":"language+2 即 &language[2]，指向的是 \"PASCAL\" 而不是 \"JAVA\"，所以 B 的叙述不正确，选 B。（D 的表述也不严谨：各元素指向的是字符串常量而非字符串变量，但按题库标准答案选 B。）"},{"no":9,"score":2.5,"stem":"若有说明:char *language[]={\"FORTRAN\",\"BASIC\",\"PASCAL\", \"JAVA\",\"C\"};则表达式*language[1]>*language[3]比较的是________。","options":[{"k":"A","v":"字符串BASIC和字符串JAVA"},{"k":"B","v":"字符B和字符J"},{"k":"C","v":"字符串FORTRAN和字符串PASCAL"},{"k":"D","v":"字符F和字符P"}],"ans":"B","expl":"*language[1] 是 \"BASIC\" 的首字符 'B'，*language[3] 是 \"JAVA\" 的首字符 'J'，比较的是字符 B 与字符 J。"},{"no":10,"score":2.5,"stem":"若有以下定义，且0<=i<4，则不正确的赋值语句是________。\nint b[4][6],*p,*q[4];","options":[{"k":"A","v":"p=b[i];"},{"k":"B","v":"q[i]=b[i];"},{"k":"C","v":"q[i]=&b[0][0];"},{"k":"D","v":"q=b;"}],"ans":"D","expl":"q 是指针数组的数组名（地址常量），不能被整体赋值，q=b 不正确，故选 D。"},{"no":11,"score":2.5,"stem":"以下正确的说明语句是________。","options":[{"k":"A","v":"int a[]={1,3,5,7,9}; int *num[5]={a[0],a[2],a[3],a[4]};"},{"k":"B","v":"int *b[]={1,3,5,7,9};"},{"k":"C","v":"int a[3][4],(*num)[4];num[1]=&a[1][3];"},{"k":"D","v":"int a[5],*num[5]={&a[0],&a[1],&a[2],&a[3],&a[4]};"}],"ans":"D","expl":"D：int a[5],*num[5]={&a[0],&a[1],&a[2],&a[3],&a[4]}; 初值列表把 5 个元素的地址依次赋给指针数组，类型、个数都匹配。A 初值缺元素且用整型值初始化指针；B 用整数初始化指针；C 中 num[1] 是数组类型，不能赋值。"},{"no":12,"score":2.5,"stem":"若有定义:int *p[4];则标识符p________。","options":[{"k":"A","v":"是一个指针，它指向一个含有四个整型元素的一维数组"},{"k":"B","v":"是一个指向整型变量的指针"},{"k":"C","v":"说明不合法"},{"k":"D","v":"是一个指针数组名"}],"ans":"D","expl":"int *p[4] 中 [] 的优先级高，p 是含 4 个 int* 元素的数组名，即指针数组名。"},{"no":13,"score":2.5,"stem":"以下与int *q[5];等价的定义语句是________。","options":[{"k":"A","v":"int (*q[5]);"},{"k":"B","v":"int q[5];"},{"k":"C","v":"int *q;"},{"k":"D","v":"int (*q)[5];"}],"ans":"A","expl":"int *q[5] 中 q 是 5 元素数组，每个元素为 int*，等价于 int (*q[5])；int (*q)[5] 才是“指向含 5 个 int 的数组的指针”。"},{"no":14,"score":2.5,"stem":"下面程序的功能是统计子串substr在母串str中出现的次数。请选择填空。\n#include<stdio.h>\n#include<string.h>\nint count(char *str,char *substr)\n{\n int i,j,k,num=0;\n for(i=0; ________________;i++)\n for(j=i,k=0;substr[k]==str[j];k++,j++)\n if(substr[k+1]=='\\0')\n {\n num++;\n break;\n }\n return(num);\n}\nint main()\n{\n char str[80],substr[80];\n fgets(str,80,stdin);\n str[strlen(str)-1]='\\0';\n fgets(substr,80,stdin);\n substr[strlen(substr)-1]='\\0';\n printf(\"%d\\n\",count(str,substr));\n return 0;\n}","options":[{"k":"A","v":"str[i]=='\\0'"},{"k":"B","v":"str[i]== substr[i]"},{"k":"C","v":"str[i]>substr[i]"},{"k":"D","v":"str[i]!='0'"}],"ans":"D","expl":"外层循环要让 i 遍历母串直到串尾，条件应为 str[i]!='\\0'（题库选项印作 '0'，实为 '\\0'），选 D。A 是 str[i]=='\\0'，i=0 时条件已不成立，循环一次也不会执行。"},{"no":15,"score":2.5,"stem":"下面程序的运行结果是________。\n#include<stdio.h>\n#include<string.h>\nvoid fun(char *s)\n{\n char a[7];\n s=a;\n strcpy (a,\"look\");\n}\nint main()\n{\n char *p;\n fun(p);\n puts(p);\n return 0;\n}","options":[{"k":"A","v":"空值"},{"k":"B","v":"look_ _ _ ( _ 表示空格)"},{"k":"C","v":"look"},{"k":"D","v":"look_ _"}],"ans":"A","expl":"fun 内 s=a 只让形参 s 指向 fun 的局部数组 a，并没有改变 main 中的 p，p 全程未初始化；puts(p) 输出空值（题库答案），且函数返回后局部数组 a 也已失效。"},{"no":16,"score":2.5,"stem":"设有下面的程序段:chars[]=\"china\";char *p;p=s;则下列叙述正确的是________。","options":[{"k":"A","v":"*p与s[0]相等"},{"k":"B","v":"s和p完全相同"},{"k":"C","v":"数组s中的内容和指针变量p中的内容相等"},{"k":"D","v":"s数组长度和p所指向的字符串长度相等"}],"ans":"A","expl":"*p 即 s[0]，与 s[0] 相等（正确）。B 中 s 是数组名、p 是指针，类型不同；C 中 s 的内容是字符串而 p 存放的是地址；D 中 sizeof(s)=6（含 '\\0'）与字符串长度 5 不等。"},{"no":17,"score":2.5,"stem":"有以下程序\nint main()\n{\nchar *s[]={\"one\",\"two\",\"three\"},*p;\np=s[1];\nprintf(\"%c,%s\\n\",*(p+1),s[0]);\nreturn 0;\n}\n执行后输出结果是________。","options":[{"k":"A","v":"t,one"},{"k":"B","v":"w,one"},{"k":"C","v":"o,two"},{"k":"D","v":"n,two"}],"ans":"B","expl":"p=s[1] 指向 \"two\"，*(p+1) 为 'w'，s[0] 为 \"one\"，输出 w,one。"},{"no":18,"score":2.5,"stem":"以下不能正确进行字符串赋初值的语句是________。","options":[{"k":"A","v":"char str[5]={'g','o','o','d'};"},{"k":"B","v":"char str[]=\"good!\";"},{"k":"C","v":"char *str=\"good!\";"},{"k":"D","v":"char str[5]=\"good!\";"}],"ans":"D","expl":"char str[5]=\"good!\" 需要 6 个字节（5 个字符 + 结束符 '\\0'），数组长度不够，不能正确赋初值。"},{"no":19,"score":2.5,"stem":"有以下程序\n#include<stdio.h>\nint main()\n{\nint a[3][3],*p,i;\np=&a[0][0];\nfor(i=0;i<9;i++)\n p[i]=i+1;\nprintf(\"%d\\n\",a[1][2]);\nreturn 0;\n}\n程序运行后的输出结果是________。","options":[{"k":"A","v":"9"},{"k":"B","v":"3"},{"k":"C","v":"2"},{"k":"D","v":"6"}],"ans":"D","expl":"p 从 a[0][0] 起依次写入 1~9，a[1][2] 是第 6 个元素，值为 6。"},{"no":20,"score":2.5,"stem":"若有以下定义\nint x[4][3]={1,2,3,4,5,6,7,8,9,10,11,12};\nint (*p)[3]=x;\n则能够正确表示数组元素x[1][2]的表达式是________。","options":[{"k":"A","v":"*(*(p+1)+2)"},{"k":"B","v":"*((*p+1)[2])"},{"k":"C","v":"(*p+1)+2"},{"k":"D","v":"*(*(p+5))"}],"ans":"A","expl":"p 是指向 int[3] 的行指针，*(p+1) 即 x[1]（第 1 行首地址），*(*(p+1)+2) 即 x[1][2]。"},{"no":21,"score":2.5,"stem":"若有以下定义，且0<=i<6，则正确的赋值语句是________。\nint s[4][6],t[6][4],(*p)[6];","options":[{"k":"A","v":"p=s[i];"},{"k":"B","v":"p=t;"},{"k":"C","v":"p=t[i];"},{"k":"D","v":"p=s;"}],"ans":"D","expl":"p 为 int(*)[6] 行指针；s 是 4 行 6 列的数组，p=s 类型匹配。A、C 得到的是 int*；B 的 t 是 6 行 4 列，类型不匹配。"},{"no":22,"score":2.5,"stem":"若有以下定义和语句，则对a数组元素地址的正确引用为________。\nint a[2][3],(*p)[3];\np=a;","options":[{"k":"A","v":"p[2]"},{"k":"B","v":"p[1]+1"},{"k":"C","v":"(p+1)+2"},{"k":"D","v":"*(p+2)"}],"ans":"B","expl":"p[1] 即 a[1]，p[1]+1 即 &a[1][1]，是元素地址。A 的 p[2] 行下标越界；C 仍是行指针类型；D 的 *(p+2) 行下标越界。"},{"no":23,"score":2.5,"stem":"若有定义:int a[2][3];则对a数组的第i行第j列(假设i,j已正确说明并赋值)元素值的正确引用为________。","options":[{"k":"A","v":"*(*(a+j)+i)"},{"k":"B","v":"*(a+i)+j"},{"k":"C","v":"*(*(a+i)+j)"},{"k":"D","v":"(a十i)[j]"}],"ans":"C","expl":"*(a+i) 即 a[i]（第 i 行首地址），再 +j 并解引用得 *(*(a+i)+j)。"},{"no":24,"score":2.5,"stem":"以下程序运行结果为________。\nvoid sort(int a[],int n)\n{\n int i,j,t;\n for(i=0;i<n-1;i++)\n for(j=i+1;j<n;j++)\n if(a[i]<a[j])\n {\n t=a[i];\n a[i]=a[j];\n a[j]=t;\n }\n}\nint main()\n{\n int aa[10]={1,2,3,4,5,6,7,8,9,10},i;\n sort(&aa[3],5);\n for(i=0;i<10;i++)\n printf(\"%d,\",aa[i]);\n printf(\"\\n\");\n return 0;\n}","options":[{"k":"A","v":"10,9,8,7,6,5,4,3,2,1,"},{"k":"B","v":"1,2,3,8,7,6,5,4,9,10,"},{"k":"C","v":"1,2,10,9,8,7,6,5,4,3,"},{"k":"D","v":"1,2,3,4,5,6,7,8,9,10,"}],"ans":"B","expl":"sort(&aa[3],5) 对 aa[3]~aa[7] 这 5 个元素降序排序：4,5,6,7,8 → 8,7,6,5,4，其余元素不变，输出 1,2,3,8,7,6,5,4,9,10,。"},{"no":25,"score":2.5,"stem":"以下程序调用findmax函数返回数组中的最大值\n#include <stdio.h\nint findmax(int *a,int n)\n{\nint *p,*s;\nfor(p=a,s=a;p-a<n;p++)\nif(________)\ns=p;\nreturn(*s);\n}\nint main()\n{\nint x[5]={12,21,13,6,18};\nprintf(\"%d\\n\",findmax(x,5));\nreturn 0;\n}\n下划线处应填入的是________。","options":[{"k":"A","v":"a[p]>a[s]"},{"k":"B","v":"p>s"},{"k":"C","v":"p-a>p-s"},{"k":"D","v":"*p>*s"}],"ans":"D","expl":"要保存当前最大元素的指针，条件需比较所指元素的值：*p>*s。"},{"no":26,"score":2.5,"stem":"以下程序能找出数组X中的最大值和该值所在的元素下标，数组元素值从键盘输入。请选择填空。\n#include <stdio.h>\nint main()\n{\nint x[10],*p1,*p2,k;\nfor(k=0;k<10;k++)\nscanf(\"%d\",x+k);\nfor(p1=x,p2=x;p1-x<10;p1++)\nif(*p1>*p2)\n p2=p1;\nprintf(\"MAX=%d,TNDEX=%d\\n\",*p2,________);\nreturn 0;\n}","options":[{"k":"A","v":"p2"},{"k":"B","v":"p2-x"},{"k":"C","v":"x-p2"},{"k":"D","v":"pl-x"}],"ans":"B","expl":"最大元素的下标等于指针 p2 与首地址 x 之差，即 p2-x。"},{"no":27,"score":2.5,"stem":"有以下程序\n#include <stdio.h>\nint main()\n{\nint x[8]={8,7,6,5,0,0},*s;\ns=x+3;\nprintf(\"%d\\n\",s[2]);\nreturn 0;\n}\n执行后输出结果是________。","options":[{"k":"A","v":"5"},{"k":"B","v":"随机值"},{"k":"C","v":"6"},{"k":"D","v":"0"}],"ans":"D","expl":"s=x+3，s[2]=*(s+2)=x[5]=0。"},{"no":28,"score":2.5,"stem":"若有定义：\nint aa[8];\n则以下表达式中不能代表数组元素aa[1]的地址的是________。","options":[{"k":"A","v":"&aa[0]++"},{"k":"B","v":"&aa[1]"},{"k":"C","v":"&aa[0]+1"},{"k":"D","v":"aa+1"}],"ans":"A","expl":"&aa[0]++ 语法错误（&aa[0] 不是可修改的左值，++ 不能作用于它），不能表示 aa[1] 的地址；&aa[1]、&aa[0]+1、aa+1 都可以。"},{"no":29,"score":2.5,"stem":"若有以下说明语句，则p2>p1的值为（）。\nint a[10],*p1,*p2;\np1=a;\np2=&a[5];","options":[{"k":"A","v":"0"},{"k":"B","v":"1"},{"k":"C","v":"指针与指针不能进行关系运算"},{"k":"D","v":"-1"}],"ans":"B","expl":"p2=&a[5] 位于 p1=a 之后，p2>p1 为真，关系运算结果为 1。"},{"no":30,"score":2.5,"stem":"若有以下说明语句，则p2-p1的值为（ ）。\nint a[10],*p1,*p2;\np1=a;\np2=&a[5];","options":[{"k":"A","v":"5"},{"k":"B","v":"6"},{"k":"C","v":"10"},{"k":"D","v":"没有指针与指针的减法"}],"ans":"A","expl":"同一数组的两个指针相减，得到两指针间相差的元素个数：p2-p1 = &a[5]-a = 5。"},{"no":31,"score":2.5,"stem":"若有以下定义，则p+5表示________。\nint a[10],*p=a;","options":[{"k":"A","v":"元素a[5]的地址"},{"k":"B","v":"元素a[5]的值"},{"k":"C","v":"元素a[6]的地址"},{"k":"D","v":"元素a[6]的值"}],"ans":"A","expl":"p+5 即 &a[0]+5 = &a[5]，是元素 a[5] 的地址。"},{"no":32,"score":2.5,"stem":"若有以下定义，则对a数组元素的正确引用是________。\nint a[5],*p=a;","options":[{"k":"A","v":"*(a+2)"},{"k":"B","v":"*&a[5]"},{"k":"C","v":"a+2"},{"k":"D","v":"*(p+5)"}],"ans":"A","expl":"*(a+2) 即 a[2]，是元素值；B 的 *&a[5] 与 D 的 *(p+5) 均越界；C 的 a+2 是地址不是元素。"},{"no":33,"score":2.5,"stem":"以下程序的运行结果是________。\n#include <stdio.h>\nvoid sub(int x,int y,int *z)\n{ *z=y-x;}\nint main()\n{\nint a,b,c;\nsub(10,5,&a);\nsub(7,a,&b);\nsub(a,b,&c);\nprintf(\"%4d,%4d,%4d\\n\",a,b,c);\nreturn 0;\n}","options":[{"k":"A","v":"-5,-12,-17"},{"k":"B","v":"5,2,3"},{"k":"C","v":"5,-2,-7"},{"k":"D","v":"-5,-12,-7"}],"ans":"D","expl":"sub(10,5,&a)→a=5-10=-5；sub(7,a=-5,&b)→b=-5-7=-12；sub(a=-5,b=-12,&c)→c=-12-(-5)=-7，输出 -5,-12,-7。"},{"no":34,"score":2.5,"stem":"定义以下函数 int fun(int *p) { return *p; }\n该函数的返回值是________。","options":[{"k":"A","v":"形参p所指存储单元中的值"},{"k":"B","v":"形参p中存放的值"},{"k":"C","v":"不确定的值"},{"k":"D","v":"形参p的地址值"}],"ans":"A","expl":"return *p 返回形参 p 所指存储单元中的值。"},{"no":35,"score":2.5,"stem":"若有以下定义和语句\n#include <stdio.h>\nint main()\n{\nint a=4,b=3,*p,*q,*w;\np=&a;\nq=&b;\nw=q;\nq=NULL;\n}\n则以下选项中错误的语句是________。","options":[{"k":"A","v":"w=p;"},{"k":"B","v":"*p=*w;"},{"k":"C","v":"*q=0;"},{"k":"D","v":"*p=a;"}],"ans":"C","expl":"q=NULL 后 *q=0 是解引用空指针，错误；w=p、*p=*w、*p=a 均合法。"},{"no":36,"score":2.5,"stem":"若有语句int *point,a=4;和point=&a;下面均代表地址的一组选项是________。","options":[{"k":"A","v":"&a,&*point,point"},{"k":"B","v":"a,point,*&a()&*a,&a,*point"},{"k":"C","v":"*&point,*point,&a"},{"k":"D","v":"a,*point"}],"ans":"A","expl":"&a 是变量地址，point 是地址，&*point 等价于 point，也是地址；B、C、D 中都混有值。"},{"no":37,"score":2.5,"stem":"若有说明:int *p1,*p2,m=5,n;以下均是正确赋值语句的选项是________。","options":[{"k":"A","v":"p1=&m;p2=&n;*p1=*p2;"},{"k":"B","v":"p1=&m;p2=p1;"},{"k":"C","v":"p1=&m;*p2=*p1;"},{"k":"D","v":"p1=&m;p2=&p1;"}],"ans":"B","expl":"B 中 p1=&m 后执行 p2=p1，两个指针都指向 m，两句赋值均正确。A 的 *p1=*p2 会读取未初始化的 n（值不确定）；C 中 p2 尚未指向有效单元就解引用；D 中 &p1 是 int**，不能赋给 int*。"},{"no":38,"score":2.5,"stem":"若有说明:int *p,m=5,n;以下正确的程序段是________。","options":[{"k":"A","v":"p=&n; *p=m;"},{"k":"B","v":"p=&n;scanf(\"%d\",&p);"},{"k":"C","v":"p=&n;scanf(\"%d\",*p);"},{"k":"D","v":"scanf(\"%d\",&n); *p=n;"}],"ans":"A","expl":"p=&n 使 p 指向 n，再 *p=m 把 m 的值写入 n，正确。B 应写作 scanf(\"%d\",p)；C 缺少 &；D 中 p 未初始化即使用。"},{"no":39,"score":2.5,"stem":"以下定义语句中正确的是________。","options":[{"k":"A","v":"float *a,b=&a;"},{"k":"B","v":"float a=b=10.0;"},{"k":"C","v":"char a='A'b='B';"},{"k":"D","v":"int a=10,*b=&a;"}],"ans":"D","expl":"int a=10,*b=&a; 定义并初始化整型变量 a 和指向 a 的指针 b，正确。A 中 b=&a 类型不符；B 的 b 未声明；C 少逗号。"},{"no":40,"score":2.5,"stem":"变量的指针，其含义是指该变量的________。","options":[{"k":"A","v":"名"},{"k":"B","v":"值"},{"k":"C","v":"一个标志"},{"k":"D","v":"地址"}],"ans":"D","expl":"指针中存放的是该变量的地址。"}],"fill":[{"no":1,"score":2.5,"stem":"下面的程序运行结果是[填空1]。\n#include <stdio.h>\nfloat max(float x,float y)\n{\nreturn x>y?x:y;\n}\nint main()\n{\nfloat a=1,b=2,c;\nfloat(*p)(float x,float y);\np=max;\nc=(*p)(a,b);\nprintf(\"%.1f\",c);\nreturn 0;\n}","ans":"2.0","expl":"p=max 后 (*p)(a,b)=max(1,2)=2，printf(\"%.1f\") 输出 2.0。"},{"no":2,"score":2.5,"stem":"下面是一个按下标顺序由小到大依次输出s数组中各个元素的程序，请填空。\n#include <stdio.h>\nint main()\n{\nchar *s[]={\"man\",\"woman\",\"girl\",\"boy\",\"sister\"};\nchar **q;\nint k;\nfor(k=0;k<5;k++)\n{\nq=[填空1];\nprintf(\"%s\\n\",*q);\n}\nreturn 0;\n}","ans":"s+k","expl":"q 是指向指针的指针，应指向 s 的元素：q=s+k，*q 即 s[k]。"},{"no":3,"score":2.5,"stem":"运行下面程序，输出的结果是[填空1]。\n#include <stdio.h>\nint main()\n{\nint a[]={1, 2, 3, 4, 5};\nint *p=a;\nint **point=&p;\nprintf(\"%d\",**point+2);\nreturn 0;\n}","ans":"3","expl":"**point 即 *p 即 a[0]=1，+2 得 3。"},{"no":4,"score":2.5,"stem":"程序代码如下，则运行的输出结果是[填空1]。\n#include <stdio.h>\nint main()\n{\nchar *arg[]={\"abc\",\"bcd\",\"cde\",\"aed\"};\nchar **argv=arg;\nwhile(**argv++!='a');\nprintf(\"%s\",*argv);\nreturn 0;\n}","ans":"bcd","expl":"**argv 先取 arg[0] 的 'a'，比较后 argv++ 使 argv=arg+1；循环随即结束，*argv 为 \"bcd\"。"},{"no":5,"score":2.5,"stem":"以下程序的运行结果是[填空1]。\n#include <stdio.h>\nint main()\n{\nint a[]={1,2};\nint *p=a;\n*(p++)=4;\nint **point=&p;\nprintf(\"%d\",**point);\nreturn 0;\n}","ans":"2","expl":"*(p++)=4 先令 a[0]=4，再使 p 指向 a[1]；**point=*p=a[1]=2。"},{"no":6,"score":2.5,"stem":"下面程序的运行结果是[填空1]。\n#include <stdio.h>\nint main()\n{\nchar a='A';\nchar *p=&a;\nchar **pr=&p;\n*p+=32;\nprintf(\"%c\",**pr);\nreturn 0;\n}","ans":"a","expl":"'A'+32='a'，**pr 即 a 的值，输出 a。"},{"no":7,"score":2.5,"stem":"下面程序的输出结果是[填空1]。\n#include <stdio.h>\nint main ()\n{\nchar *a=\"gkdgkd\";\nchar *po=a++;\nchar **p=&a;\nprintf(\"%c\",**p);\nreturn 0;\n}","ans":"k","expl":"a++ 使 a 指向 \"kdgkd\"（原 \"gkdgkd\" 从第 2 个字符起），p 指向 a 的地址，**p=*a='k'。"},{"no":8,"score":2.5,"stem":"下面程序的功能是输出所给的一些字符串中的最小的字符串，请填空。\n#include<stdio.h>\n#include<string.h>\nint main()\n{\nchar *a[]={\"bag\",\"good\",\"This\",\"are\",\"Zoo\",\"park\"};\nchar *min;\nint i;\nmin=[填空1];\nfor(i=1;i<6;i++)\n{\nif(strcmp(a[i],min)<0) min=a[i];\nprintf(\"The min string is %s\\n\",min);\n}\nreturn 0;\n}","ans":"a[0]","expl":"min 先指向第一个字符串 a[0]，再逐个比较取最小。"},{"no":9,"score":2.5,"stem":"以下程序通过指针数组p和一维数组a构成如下所示的二维数组的左下半三角结构，然后输出。请填空。\n1\n6 7\n11 12 13\n16 17 18 19\n21 22 23 24 25\n#include<stdio.h>\n#define M 5\n#define NUM (M+1)*(M)/2\nint main()\n{\nint a[NUM],*p[M],i,j,index,n;\nfor(i=0;i<M;i++)\n{\nindex=i*(i+1)/2;\np[i]=&a[index];\n}\nfor(i=0;i<M;i++)\n{\nn=1;\nfor(j=0;j<=i;j++)\n{\np[i][j]= [填空1]+n;\nn++;\n}\n}\nprintf(\"The output:\\n\");\nfor(i=0;i<M;i++)\n{\nfor(j=0;j<=i;j++)\nprintf(\"%4d\",p[i][j]);\nprintf(\"\\n\");\n}\nreturn 0;\n}","ans":"i*M","expl":"每行第 j 个元素从 i*M+1 起递增（p[i][j]=i*M+n，n 从 1 开始），故填 i*M。"},{"no":10,"score":2.5,"stem":"编写带参数的main函数，并输出接收到的每个参数。请填空。\n#include <stdio.h>\nint main(int argc, char *argv[])\n{\nint i;\nfor (i=0;i<[填空1];i++)\nprintf(\"Argument %d is %s.\\n\",i,argv[i]);\nreturn 0;\n}","ans":"argc","expl":"argc 是命令行参数个数（含程序名），循环输出所有参数。"},{"no":11,"score":2.5,"stem":"若有定义:int a[]={2,4,6,8,10,12,14,16,18,20,22,24},*q[3],k;则下面程序段的输出是[填空1]。\nfor(k=o;k<3;k++)\nq[k]=&a[k*4];\nprintf(\"%d\",q[2][3]);","ans":"24","expl":"q[2] 指向 a[8]，q[2][3] 即 a[8+3]=a[11]=24。"},{"no":12,"score":2.5,"stem":"若有以下定义和语句：\nint *p[3],a[6],i;\nfor(i=0;i<3;i++) p[i]=&a[2*i];\n则*p[0]引用的是a数组元素a[0];*(p[1]+1)引用的是a数组元素[填空1]。","ans":"a[3]","expl":"p[1]=&a[2]，p[1]+1 指向 a[3]，*(p[1]+1) 即 a[3]。"},{"no":13,"score":2.5,"stem":"当运行以下程序时，从键盘输入(<CR>表示回车)：\nbook<CR>\nbook <CR>\n则下面程序段的运行结果是[填空1]。\n#include<stdio.h>\n#include<string.h>\nint main()\n{\nchar a1[80]=\"\",a2[80]=\"\",*s1=a1,*s2=a2;\nfgets(s1,80,stdin);\ns1[strlen(s1)-1]='\\0';\nfgets(s2,80,stdin);\ns2[strlen(s2)-1]='\\0';\nif(!strcmp(s1,s2))\nprintf(\"*\");\nelse\nprintf(\"#\");\nprintf(\"%ld\",strlen(strcat(s1,s2)));\n}","ans":"#9","expl":"第一行输入 \"book\" 去换行得 \"book\"；第二行 \"book \" 末尾是空格，去换行后为 \"book \"，strcmp 不等输出 \"#\"；strcat 后 \"bookbook \" 长度为 9，输出 #9。"},{"no":14,"score":2.5,"stem":"下面程序段的运行结果是[填空1]。\n#include<stdio.h>\n#include<string.h>\nint main()\n{\nchar s[80],*sp =\"HELLO!\";\nsp=strcpy(s,sp);\ns[0]='h';\nputs(sp);\n}","ans":"hELLO!","expl":"strcpy 后 s 为 \"HELLO!\"，再把 s[0] 改为 'h'，sp 指向 s，puts 输出 hELLO!。"},{"no":15,"score":2.5,"stem":"当运行以下程序时，从键盘输入6<CR>(<CR>表示回车)，则下面程序的运行结果是[填空1]。\n#include<stdio.h>\n#include<string.h>\nvoid fun(char *a,char b)\n{\nwhile(*(a++)!='\\0');\nwhile(*(a-1)<b)\n*(a--)=*(a-1);\n*(a--)=b;\n}\nint main()\n{\nchar s[10]=\"97531\",c;\nc=getchar();\nfun(s,c);\nputs(s);\nreturn 0;\n}","ans":"9767531","expl":"字符 '6' 插入已按降序排列的 \"97531\" 中的正确位置，结果为 9767531（按题目编译器的求值顺序）。"},{"no":16,"score":2.5,"stem":"下面程序的功能是将两个字符串s1和s2连接起来。请填空。\n#include<stdio.h>\n#include<string.h>\nchar *conn(char *p1,char *p2);\nint main()\n{\nchar s1[80],s2[80];\nfgets(s1,80,stdin);\ns1[strlen(s1)-1]='\\0';\nfgets(s2,80,stdin);\ns2[strlen(s2)-1]='\\0';\nconn(s1,s2);\nputs(s1);\nreturn 0;\n}\nchar *conn(char *p1,char *p2)\n{\nchar *p=p1;\nwhile(*p1)\np1++;\nwhile(*p2)\n{*p1=*p2;p1++;p2++;}\n[填空1];\nreturn(p);\n}","ans":"*p1='\\0'","expl":"连接完毕后补字符串结束符：*p1='\\0'。"},{"no":17,"score":2.5,"stem":"下面程序段是把从终端读入的一行字符作为字符串放在字符数组中，然后输出。请填空。\n#include<stdio.h>\nint main()\n{\nint i;\nchar s[80],*p;\nfor(i=0;i<79;i++)\n{\ns[i]=getchar();\nif(s[i]=='\\n')\nbreak;\n}\ns[i]=[填空1];\np=s;\nwhile(*p)\nputchar(*p++);\nreturn 0;\n}","ans":"'\\0'","expl":"遇到 '\\n' 退出循环后，要补字符串结束标志：s[i]='\\0'。"},{"no":18,"score":2.5,"stem":"以下程序运行后的输出结果是[填空1]。\n#include<stdio.h>\nint main()\n{\nchar a[]=\"Language\",b[]=\"Programe\";\nchar *p1,*p2;\nint k;\np1=a;\np2=b;\nfor(k=0;*(p1+k)!='\\0';k++)\nif(*(p1+k)==*(p2+k))\nprintf(\"%c\",*(p1+k));\nreturn 0;\n}","ans":"gae","expl":"两串同位置字符相等的依次输出：下标 3 的 'g'、下标 5 的 'a'、下标 7 的 'e' → gae。"},{"no":19,"score":2.5,"stem":"下面程序可通过行指针p输出数组a中任一行任一列元素的值。请填空。\n#include<stdio.h>\nint main()\n{\nint a[2][3]={2,4,6,8,10,12);\nint(*p)[3],i,j;\np=a;\nscanf(\"%d,%d\",&i,&j); /* 0<=1<2,0<=j<3 */\nprintf(\"a[%d][%d]=%d\\n\",i,j,*(*[填空1]+j));\nreturn 0;\n}","ans":"(p+i)","expl":"行指针 p：*(p+i) 即第 i 行首地址，*(*(p+i)+j) 为 a[i][j]，故填 (p+i)。"},{"no":20,"score":2.5,"stem":"若有定义：int a[3][5],i,j;(且0<=i<3,0<=j<5),则a[i][j]的地址可用四种形式表示。\n1) &a[i][j]\n2) a[i]+j\n3) *(a+i)+j\n4) &a[0][0]+[填空1]","ans":"5*i+j","expl":"&a[0][0]+i*5+j = &a[i][j]（数组按行连续存放，每行 5 个元素）。"},{"no":21,"score":2.5,"stem":"设有5个学生，每个学生考4门课，以下程序能检查这些学生有无考试不及格的课程。若某一学生有一门或一门以上课程不及格，就输出该学生的序号(序号从0开始)和其全部课程成绩。请填空。\n#include<stdio.h>\nint main()\n{\nint score[5][4]={\n{62,87,67,95},\n{95,85,98,73},\n{66,92,81,69},\n{78,56,90,99},\n{60,79,82,89}};\nint (*p)[4],j,k,flag;\np=score;\nfor(j=0;j<5;j++)\n{\nflag=0;\nfor(k=0;k<4;k++)\nif(*(*(p+j)+k)<60)\nflag=1;\nif(flag==1)\n{\nprintf(\"No。%d is fail,scores are:\\n\",j);\nfor(k=0;k<4;k++)\nprintf(\"%5d\",[填空1]);\nprintf(\"\\n\");\n}\n}\nreturn 0;\n}","ans":"*(*(p+j)+k)","expl":"输出第 j 个学生的 4 门成绩：*(*(p+j)+k)。"},{"no":22,"score":2.5,"stem":"若有以下定义和语句：\nint s[10][6],*pt[10];\nfor(i=0;i<10;i++) pt[i]=s[i];\n在程序中可通过指针数组pt，用*(pt[i]+j)等四种形式引用数组元素s[i][j](假设i，j已正确说明并赋值);另三种形式分别是：pt[i][j]， *(pt[i]+j)和[填空1]。","ans":"*(*(pt+i)+j)","expl":"pt[i] 指向 s[i]，故 *(*(pt+i)+j) 是另一种写法。"},{"no":23,"score":3.0,"stem":"若有定义：int a[2][3]={2,4,6,8,10,12};则*(&a[0][0]+2*2+1)的值是12，*(a[1]+2)的值是[填空1]。","ans":"12","expl":"a[1] 即 &a[1][0]，*(a[1]+2)=a[1][2]=12。"},{"no":24,"score":3.0,"stem":"若有以下输入(<CR>代表回车)，则下面程序的运行结果是[填空1]。\n输入：1,2<CR>\n#include<stdio.h>\nint main()\n{\nint a[2][3]={2,4,5,8,10,12};\nint (*p)[3],i,j;\np=a;\nscanf(\"%d,%d\",&i,&j);\nprintf(\"a[%d][%d]=%d\\n\",i,j,*(*(p+i)+j));\nreturn 0;\n}","ans":"a[1][2]=12","expl":"*(*(p+1)+2)=a[1][2]=12，printf 输出 a[1][2]=12。"},{"no":25,"score":3.0,"stem":"若有以下输入，则下面程序的运行结果是[填空1]。\n输入：\n7 8 5 4 6 7 9 10 3 2 0 4 -1\n程序：\n#include<stdio.h>\nint main()\n{\nint b[51],i,n=1,p,*q=b+1;\nscanf(\"%d\",q);\nwhile(*q>-1)\n{\nq++;\nn++;\nscanf(\"%d\",q);\n}\np=1;\nfor(i=2;i<=n;i++)\nif(*(b+i)>*(b+p))\np=i;\nprintf(\"p=%2d,b[%ld]=%3d\\n\",p,p,*(b+p));\nreturn 0;\n}","ans":"p=8,b[8]=10","expl":"循环读入 13 个数后 n=13；最大值 10 位于 b[8]，故 p=8；输出 p=8,b[8]=10（题库答案不带多余空格）。"},{"no":26,"score":3.0,"stem":"以下程序把一个十进制整数转换成二进制数，并把此二进制数的每一位放在一维数组b中，然后输出b数组。(注意:二进制数的最低位放在数组的第一个元素中。)请填空。\n#include<stdio.h>\nint main()\n{\nint b[16],x,k,r,i;\nprintf(\"Enter a integer:\\n\");\nscanf(\"%d\",&x);\nprintf(\"%6d's binary number is :\",x);\nk=-1;\ndo\n{\nr=x%2;\nk++;\n*(b+k)=r;\nx/=2;\n}while(x!=0);\nfor(i=k;i>=0;i--)\nprintf(\"%ld\",*([填空1]));\nprintf(\"\\n\");\nreturn 0;\n}","ans":"b+i","expl":"b 是数组首地址，*(b+i) 等价 b[i]；i 从高位 k 递减到 0 输出。"},{"no":27,"score":3.0,"stem":"函数acopy将整型数组a的内容逆序复制到整型数组b中(-999为数组的结束标志)，请填空。\n#include<stdio.h>\nvoid acopy([填空1])\n{\nint i=0,j=0;\nwhile(*(a+j)!=-999)\nj++;\nb[j]=a[j];\nj--;\nwhile(a[i]!=-999)\n{\nb[i]=a[j];\ni++;\nj--;\n}\n}\nint main()\n{\nstatic int a[]={1,3,5,7,9,2,4,6,8,10,-999};\nint b[20],i=0;\nacopy(a,b);\nwhile(b[i]!=-999)\nprintf(\"%3d\",b[i]);\nreturn 0;\n}","ans":"int *a,int *b","expl":"函数形参应声明为两个指针：int *a,int *b。"},{"no":28,"score":3.0,"stem":"若有以下定义和语句：\nint x[10],*p;p=x;\n在程序中引用数组元素x[i][j]的四种形式是:*(p+i),p[i],[填空1]和x[i](假设i已正确说明并赋值)。","ans":"*(x+i)","expl":"*(x+i) 等价 x[i]。"},{"no":29,"score":3.0,"stem":"若有以下定义和语句：\nint a[4]={0,1,2,3},*p;\np=&a[2];\n则*--p的值是[填空1]。","ans":"1","expl":"p=&a[2]，--p 后 p=&a[1]，*p=a[1]=1。"},{"no":30,"score":3.0,"stem":"若有定义：int a[]={2,4,6,8,10,12},*p=a;则*(p+1)的值是4,*(a+5)的值是[填空1]。","ans":"12","expl":"p=a，*(a+5)=a[5]=12。"},{"no":31,"score":3.0,"stem":"有以下程序\nint *f(int *x,int *y)\n{\nif (*x<*y)\nreturn x;\nelse\nreturn y;\n}\nint main()\n{\nint a=7,b=8,*p,*q, *r;\np=&a;\nq=&b;\nr=f(p,q);\nprintf(\"%d,%d,%d\\n\",*p,*q,*r);\nreturn 0;\n}\n执行后输出结果是[填空1]。","ans":"7,8,7","expl":"f 返回两数中较小者的地址：r=&a → *p=7，*q=8，*r=7。"},{"no":32,"score":3.0,"stem":"若有以下定义，则不移动指针p，且通过指针p引用值为98的数组元素地址的表达式是[填空1]。\nint w[10]={20,54,98,33,47,9,72,80,61,102},*p=w;","ans":"p+2","expl":"w[2]=98，其地址为 p+2（p=w）。"},{"no":33,"score":3.0,"stem":"以下程序将数组a中的数据按逆序存放。请填空。\n#include<stdio.h>\n#define M 8\nint main()\n{\nint a[M],i,j,t;\nfor(i=0;i<M;i++) scanf(\"%d\",a+i);\ni=0;j=M-1;\nwhile(i<j)\n{\nt=*(a+i);\n*(a+i)=*(a+j);\n*([填空1])=t;\ni++;j--;\n}\nfor(i=0;i<M;i++)\nprintf(\"%3d\",*(a+i));\nreturn 0;\n}","ans":"a+j","expl":"t 暂存了原 a[i] 的值，放到对称位置：*(a+j)=t。"},{"no":34,"score":3.0,"stem":"以下程序的运行结果是[填空1]。\n#include<string.h>\nint *p;\nint main()\n{\nint a=1,b=2,c=3;\np=&b;\npp(a+c,&b);\nprintf(\"(1)%d %d %d\",a,b,*p);\nreturn 0;\n}\nvoid pp(int a,int *b)\n{\nint c=4;\n*p=*b+c;\na=*p-c;\nprintf(\"(2)%d %d %d\",a,*b,*p);\n}","ans":"(2)2 6 6(1)1 6 6","expl":"pp 中 *p=*b+4=2+4=6 → b=6，a=6-4=2，先输出 (2)2 6 6；回到 main 后 a 仍为 1，b=6，*p=6，再输出 (1)1 6 6；合起来 (2)2 6 6(1)1 6 6。"},{"no":35,"score":3.0,"stem":"下面程序的运行结果是[填空1]。\n#include<stdio.h>\nvoid swap(int *a,int *b)\n{\nint *t;\nt=a;\na=b;\nb=t;\n}\nint main()\n{\nint x=3,y=5,*p=&x,*q=&y;\nswap(p,q);\nprintf(\"%d%d\\n\",*p,*q);\nreturn 0;\n}","ans":"35","expl":"swap 交换的是形参指针本身，不影响实参 p、q；*p=3，*q=5，输出 35。"},{"no":36,"score":3.0,"stem":"若输入的值分别是1,3,5,下面程序的运行结果是[填空1]。\nint main()\n{\nint a=0,i,*p,sum;\np=&a;\nfor(i=0;i<=2;i++)\n{\nscanf(\"%d\",p);\nsum=s(p);\nprintf(\"sum=%d\",sum);\n}\nreturn 0;\n}\nint s(int *p)\n{\nint sum=10;\nsum=sum+*p;\nreturn(sum);\n}","ans":"sum=11sum=13sum=15","expl":"每次读入一个数存入 a，s(p) 返回 10+*p：11、13、15，连续输出 sum=11sum=13sum=15。"},{"no":37,"score":3.0,"stem":"以下程序通过指针操作，找出输入的三个整数中最大的数并将其输出，请填空。\n#include<stdio.h>\nint main()\n{\nint x,y,z,imax,*a=&x,*b=&y,*c=&z;\nscanf(\"%d,%d,%d\",a,b,c);\nprintf(\"x=%d,y=%d,z=%d\\n\",x,y,z);\nimax=*a;\nif(iamx<*b)\nimax=*b;\nif(imax<*c)\n[填空1];\nprintf(\"max=%d\\n\",imax);\nreturn 0;\n}","ans":"imax=*c","expl":"若 imax<*c，则把最大值改为 *c：imax=*c。"}]};
+const $=(s,el=document)=>el.querySelector(s);
+const $$=(s,el=document)=>Array.from(el.querySelectorAll(s));
+const pad=n=>String(n).padStart(2,'0');
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const KIND={choice:'选择题',fill:'填空题'};
+
+const all=[];
+DATA.choice.forEach(it=>all.push(Object.assign({kind:'choice'},it)));
+DATA.fill.forEach(it=>all.push(Object.assign({kind:'fill'},it)));
+const byKey={};
+all.forEach(it=>{
+  byKey[it.kind+'-'+it.no]=it;
+  it._hay=[
+    '第'+it.no+'题', pad(it.no),
+    it.kind==='choice' ? '选择题 单选题 choice' : '填空题 fill',
+    it.stem,
+    it.options ? it.options.map(o=>o.k+' '+o.v).join(' ') : '',
+    it.ans, it.expl || ''
+  ].join(' ').toLowerCase();
+});
+
+/* ---------- c syntax highlight ---------- */
+const HL_RX=/(\/\*[\s\S]*?\*\/|\/\/[^\n]*)|("(?:\\.|[^"\\\n])*"|'(?:\\.|[^'\\\n])*')|(^[ \t]*#[^\n]*)|(\b(?:auto|break|case|char|const|continue|default|do|double|else|enum|extern|float|for|goto|if|int|long|register|return|short|signed|sizeof|static|struct|switch|typedef|union|unsigned|void|volatile|while|main|printf|scanf|fgets|puts|putchar|getchar|strlen|strcpy|strcat|strcmp|strncpy|NULL)\b)|(\b\d+(?:\.\d+)?\b)/gm;
+function hlStem(s){
+  let out='',last=0,m;
+  HL_RX.lastIndex=0;
+  while((m=HL_RX.exec(s))){
+    out+=esc(s.slice(last,m.index));
+    const cls=m[1]?'tk-c':m[2]?'tk-s':m[3]?'tk-p':m[4]?'tk-k':'tk-n';
+    out+='<span class="'+cls+'">'+esc(m[0])+'</span>';
+    last=m.index+m[0].length;
+  }
+  return out+esc(s.slice(last));
+}
+
+/* ---------- build tiles ---------- */
+const gridChoice=$('#gridChoice'), gridFill=$('#gridFill');
+gridChoice.innerHTML=DATA.choice.map(it=>
+  '<button type="button" class="tile tc" data-kind="choice" data-no="'+it.no+'" aria-pressed="false" aria-label="选择题第 '+it.no+' 题，答案 '+it.ans+'，点击复制"><span class="no">'+pad(it.no)+'</span><span class="ans">'+it.ans+'</span></button>'
+).join('');
+gridFill.innerHTML=DATA.fill.map(it=>
+  '<button type="button" class="tile tf" data-kind="fill" data-no="'+it.no+'" aria-pressed="false" aria-label="填空题第 '+it.no+' 题，答案 '+esc(it.ans)+'，点击复制"><span class="no">'+pad(it.no)+'</span><span class="ans">'+esc(it.ans)+'</span></button>'
+).join('');
+
+/* ---------- clipboard ---------- */
+function fallbackCopy(text){
+  const ta=document.createElement('textarea');
+  ta.value=text;
+  ta.setAttribute('readonly','');
+  ta.style.cssText='position:fixed;left:-9999px;top:0;opacity:0';
+  document.body.appendChild(ta);
+  ta.select();
+  let ok=false;
+  try{ ok=document.execCommand('copy'); }catch(e){ ok=false; }
+  ta.remove();
+  return ok;
+}
+function copyText(text){
+  if(navigator.clipboard && window.isSecureContext){
+    navigator.clipboard.writeText(text).catch(()=>fallbackCopy(text));
+  }else{
+    fallbackCopy(text);
+  }
+}
+
+/* ---------- toast ---------- */
+let toastTimer=null;
+function toast(msg){
+  $('#toastMsg').textContent=msg;
+  const t=$('#toast');
+  t.classList.add('show');
+  clearTimeout(toastTimer);
+  toastTimer=setTimeout(()=>t.classList.remove('show'),1900);
+}
+
+/* ---------- selection & detail ---------- */
+let sel=null;
+function visibleList(){
+  return $$('.tile').filter(t=>!t.classList.contains('hidden')).map(t=>({kind:t.dataset.kind,no:parseInt(t.dataset.no,10)}));
+}
+function setHash(kind,no){
+  try{ history.replaceState(null,'','#'+kind+'-'+no); }catch(e){}
+}
+function updateNav(){
+  const vis=visibleList();
+  const idx=vis.findIndex(v=>sel && v.kind===sel.kind && v.no===sel.no);
+  $('#dPrev').disabled = idx<=0;
+  $('#dNext').disabled = idx<0 || idx>=vis.length-1;
+}
+function step(dir){
+  const vis=visibleList();
+  if(!vis.length) return;
+  let idx=vis.findIndex(v=>sel && v.kind===sel.kind && v.no===sel.no);
+  if(idx<0) idx = dir>0 ? -1 : vis.length;
+  const nv=vis[idx+dir];
+  if(nv) selectItem(nv.kind,nv.no,{scroll:true});
+}
+function selectItem(kind,no,opts){
+  const it=byKey[kind+'-'+no];
+  if(!it) return;
+  sel={kind:kind,no:no};
+  $$('.tile.sel').forEach(t=>{t.classList.remove('sel');t.setAttribute('aria-pressed','false');});
+  const tile=$('.tile[data-kind="'+kind+'"][data-no="'+no+'"]');
+  if(tile){ tile.classList.add('sel'); tile.setAttribute('aria-pressed','true'); }
+  const d=$('#detail');
+  d.classList.add('on');
+  $('#dKind').textContent = kind==='choice' ? '单选题' : '填空题';
+  $('#dNo').textContent = no;
+  $('#dScore').textContent = it.score+' 分';
+  $('#dStem').innerHTML = hlStem(it.stem);
+  const optBox=$('#dOpts');
+  if(it.options){
+    optBox.innerHTML = it.options.map(o=>{
+      const right=o.k===it.ans;
+      return '<div class="opt'+(right?' right':'')+'"><span class="ok">'+esc(o.k)+'</span><span class="ov">'+esc(o.v)+'</span>'+(right?'<span class="otick" aria-hidden="true">✓</span>':'')+'</div>';
+    }).join('');
+    optBox.hidden=false;
+  }else{
+    optBox.innerHTML='';
+    optBox.hidden=true;
+  }
+  const a=$('#dAns');
+  a.textContent = it.ans;
+  a.className = 'd-ans ' + (kind==='choice' ? 'big' : 'long');
+  $('#dExpl').innerHTML = '<b>解析</b>'+esc(it.expl||'');
+  $('#dScroll').scrollTop=0;
+  setHash(kind,no);
+  updateNav();
+  if(opts && opts.scroll){
+    // only on small screens where detail sits above the grid
+    if(window.matchMedia('(max-width:1020px)').matches){
+      d.scrollIntoView({behavior:'smooth', block:'start'});
+    }
+  }
+}
+
+function copyItem(kind,no,fromDetail){
+  const it=byKey[kind+'-'+no]; if(!it) return;
+  copyText(it.ans);
+  selectItem(kind,no,{scroll:!fromDetail});
+  const tile=$('.tile[data-kind="'+kind+'"][data-no="'+no+'"]');
+  if(tile){
+    tile.classList.add('copied');
+    setTimeout(()=>tile.classList.remove('copied'),1300);
+  }
+  toast('已复制 · '+KIND[kind]+'第 '+no+' 题 · '+it.ans);
+}
+
+/* ---------- events ---------- */
+$('.board-main').addEventListener('click', e=>{
+  const t=e.target.closest('.tile');
+  if(t){ copyItem(t.dataset.kind, parseInt(t.dataset.no,10), false); }
+});
+$('#dCopy').addEventListener('click', ()=>{ if(sel) copyItem(sel.kind, sel.no, true); });
+$('#dPrev').addEventListener('click', ()=>step(-1));
+$('#dNext').addEventListener('click', ()=>step(1));
+$('#dLink').addEventListener('click', ()=>{
+  if(!sel) return;
+  copyText(location.href.split('#')[0]+'#'+sel.kind+'-'+sel.no);
+  toast('已复制本题链接 · 可直接分享');
+});
+
+/* copy all */
+$$('.ghost[data-copyall]').forEach(btn=>{
+  btn.addEventListener('click', ()=>{
+    const kind=btn.dataset.copyall;
+    let text;
+    if(kind==='choice'){
+      const parts=DATA.choice.map(it=>pad(it.no)+' '+it.ans);
+      const rows=[];
+      for(let i=0;i<parts.length;i+=5) rows.push(parts.slice(i,i+5).join('　'));
+      text='选择题答案（1-40）\n'+rows.join('\n');
+    }else{
+      text='填空题答案（1-37）\n'+DATA.fill.map(it=>pad(it.no)+'. '+it.ans).join('\n');
+    }
+    copyText(text);
+    toast('已复制'+KIND[kind]+'全部 '+(kind==='choice'?40:37)+' 个答案');
+  });
+});
+
+/* ---------- search ---------- */
+const input=$('#search');
+function applyFilter(){
+  const q=input.value.trim().toLowerCase();
+  const terms=q?q.split(/\s+/):[];
+  let c=0,f=0;
+  $$('.tile').forEach(t=>{
+    const it=byKey[t.dataset.kind+'-'+t.dataset.no];
+    const hit = terms.length ? terms.every(w=>it._hay.indexOf(w)>=0) : true;
+    t.classList.toggle('hidden', !hit);
+    if(hit){ if(it.kind==='choice') c++; else f++; }
+  });
+  const total=c+f;
+  $('#cntChoice').innerHTML = terms.length ? '<b>'+c+'</b> / 40 题' : '<b>40</b> 题';
+  $('#cntFill').innerHTML = terms.length ? '<b>'+f+'</b> / 37 题' : '<b>37</b> 题';
+  $('#lookupMeta').innerHTML = terms.length
+    ? '找到 <b>'+total+'</b> 题（选择题 '+c+' · 填空题 '+f+'）'
+    : '共 <b>77</b> 题 · 点按任意卡片即可复制答案';
+  $('#nores').hidden = total!==0;
+  if(terms.length && total){
+    const cur=sel && $('.tile[data-kind="'+sel.kind+'"][data-no="'+sel.no+'"]');
+    if(!cur || cur.classList.contains('hidden')){
+      const first=visibleList()[0];
+      if(first) selectItem(first.kind,first.no,{scroll:false});
+    }
+  }
+  updateNav();
+}
+input.addEventListener('input', applyFilter);
+input.addEventListener('keydown', e=>{
+  if(e.key==='Enter'){
+    const vis=visibleList();
+    if(vis.length){
+      copyItem(vis[0].kind, vis[0].no, false);
+      input.blur();
+    }
+  }else if(e.key==='Escape'){
+    input.value=''; applyFilter(); input.blur();
+  }
+});
+
+/* ---------- theme ---------- */
+const LS_THEME='hlp12:theme2';
+const THEME_COLOR={dark:'#05060a',light:'#f7f2e7'};
+function applyTheme(t){
+  document.documentElement.dataset.theme=t;
+  $('#themeBtn').textContent = t==='dark' ? '☾' : '☀';
+  $('#metaTheme').setAttribute('content',THEME_COLOR[t]||THEME_COLOR.dark);
+  try{ localStorage.setItem(LS_THEME,t); }catch(e){}
+}
+let savedTheme=null; try{ savedTheme=localStorage.getItem(LS_THEME); }catch(e){}
+const sysLight = !!(window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches);
+applyTheme(savedTheme || (sysLight ? 'light' : 'dark'));
+$('#themeBtn').addEventListener('click', ()=>{
+  applyTheme(document.documentElement.dataset.theme==='dark' ? 'light' : 'dark');
+});
+
+/* ---------- keys ---------- */
+document.addEventListener('keydown', e=>{
+  const tag=(e.target.tagName||'').toLowerCase();
+  if(tag==='input'||tag==='textarea'||tag==='select'||e.ctrlKey||e.metaKey||e.altKey) return;
+  if(e.key==='/'){ e.preventDefault(); input.focus(); }
+  else if(e.key==='t'||e.key==='T'){ applyTheme(document.documentElement.dataset.theme==='dark'?'light':'dark'); }
+  else if(e.key==='ArrowLeft'||e.key==='ArrowRight'){ e.preventDefault(); step(e.key==='ArrowLeft'?-1:1); }
+  else if(e.key==='Escape'){ input.value=''; applyFilter(); }
+});
+
+/* ---------- print sheet ---------- */
+$('#printAll').innerHTML = '<div class="pa-head"><h1>高级语言程序设计 · 第12节作业 · 答案速查</h1><p>选择题 40 题 · 填空题 37 题 · 共 77 题</p></div>'
+  + all.map(it=>
+      '<div class="pa-item"><h3>'+(it.kind==='choice'?'选择题':'填空题')+' 第 '+it.no+' 题（'+it.score+' 分）</h3>'
+      + '<div class="pa-stem">'+esc(it.stem)+'</div>'
+      + (it.options ? it.options.map(o=>'<div class="pa-opt">'+(o.k===it.ans?'<b>':'')+esc(o.k)+'. '+esc(o.v)+(o.k===it.ans?' ✓</b>':'')+'</div>').join('') : '')
+      + '<div class="pa-ans">答案：'+esc(it.ans)+'</div>'
+      + '<div class="pa-expl">解析：'+esc(it.expl||'')+'</div></div>'
+    ).join('');
+
+/* ---------- init ---------- */
+applyFilter();
+const hashMatch=(location.hash||'').match(/^#(choice|fill)-(\d+)$/);
+if(hashMatch && byKey[hashMatch[1]+'-'+hashMatch[2]]) selectItem(hashMatch[1], parseInt(hashMatch[2],10));
+else selectItem('choice', 1);
+window.addEventListener('hashchange', ()=>{
+  const m=(location.hash||'').match(/^#(choice|fill)-(\d+)$/);
+  if(m && byKey[m[1]+'-'+m[2]]) selectItem(m[1], parseInt(m[2],10));
+});
+</script>
+<noscript><div style="padding:120px 24px;text-align:center">本页面需要启用 JavaScript 才能使用。</div></noscript>
+</body>
+</html>
